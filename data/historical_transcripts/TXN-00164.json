@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00164",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0511",
+  "agent_id": "EMP-0646",
+  "user_tone": "direct",
+  "agent_style": "filler_heavy",
+  "conversation_length": 8,
+  "timestamp": "2024-07-06T16:24:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Requesting external NVMe SSD for the data migration project. Need at least 2TB."
+    },
+    {
+      "role": "agent",
+      "text": "Hey! So, uh, I got your ticket. Let me, um, see what's happening on our end. One moment..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "user",
+      "text": "Yes, my employee ID is EMP-0511. I'm in the Customer Support division."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, I've approved your monitor request. Based on, uh, your role and the design work, I'm getting you a Dell U2723QE which is, you know, 27 inches, 4K, USB-C. It's our, um, standard for design roles. I've submitted the, uh, purchase order and it should ship in like 2 days. I'll, you know, send you the tracking number when it does."
+    },
+    {
+      "role": "agent",
+      "text": "Oh great! Yeah I can, um, confirm on my end too - all the metrics are, you know, back to normal. I'll keep, uh, monitoring for a while just to make sure it stays stable. Is there, um, anything else I can help with?"
+    },
+    {
+      "role": "user",
+      "text": "Thanks. Close the ticket."
+    }
+  ],
+  "resolution_time_minutes": 17,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

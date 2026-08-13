@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00365",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0589",
+  "agent_id": "EMP-0201",
+  "user_tone": "slang",
+  "agent_style": "filler_heavy",
+  "conversation_length": 18,
+  "timestamp": "2024-04-03T03:21:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "redis cache is cooked fam 38% hit rate. db getting slammed directly. not good not good"
+    },
+    {
+      "role": "agent",
+      "text": "Hey! So, uh, I got your ticket. Let me, um, see what's happening on our end. One moment..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "its not just me btw like 5 ppl on my team got the same thing"
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "user",
+      "text": "server is prod-queue-01 in ap-south-1 if that helps"
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I thought it was, uh, a permissions thing but actually looking at it more carefully it's, um, it's something else. Let me, you know, try a different approach here..."
+    },
+    {
+      "role": "user",
+      "text": "got a meeting in 30 need this fixed before then"
+    },
+    {
+      "role": "agent",
+      "text": "I'm, um, really sorry about the wait. I know this is frustrating. I've, uh, found a different approach that should work better."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "user",
+      "text": "been patient but fr need this done soon"
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, quick update for you. I've, uh, found what's causing this and I'm working on the fix now. Should be, you know, about 5 more minutes or so. Getting closer!"
+    },
+    {
+      "role": "agent",
+      "text": "So I found the, uh, memory leak. It's in the UserSessionCache - there's a HashMap that, um, never evicts entries. Over 6 hours it accumulated like, uh, 847,000 sessions taking up 3.2GB. I'm deploying a, you know, hotfix that adds a TTL and max size. Rolling restart is, um, in progress. Should stabilize in about 10 minutes."
+    },
+    {
+      "role": "user",
+      "text": "works now lol thanks fam"
+    },
+    {
+      "role": "agent",
+      "text": "Oh great! Yeah I can, um, confirm on my end too - all the metrics are, you know, back to normal. I'll keep, uh, monitoring for a while just to make sure it stays stable. Is there, um, anything else I can help with?"
+    },
+    {
+      "role": "agent",
+      "text": "Oh and also, um, I've added a monitoring alert so that if this, you know, starts happening again we'll catch it much earlier. Like before it actually, uh, impacts anyone."
+    },
+    {
+      "role": "user",
+      "text": "legend. thanks g \ud83d\ude4f"
+    }
+  ],
+  "resolution_time_minutes": 72,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 1
+}

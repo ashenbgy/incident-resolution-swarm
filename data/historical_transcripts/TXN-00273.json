@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00273",
+  "ticket_type": "critical_outage",
+  "channel": "chat",
+  "employee_id": "EMP-0458",
+  "agent_id": "EMP-0596",
+  "user_tone": "indirect",
+  "agent_style": "professional",
+  "conversation_length": 15,
+  "timestamp": "2025-05-11T14:04:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "So nothing is resolving internally? Like when I try to reach any service by its hostname it just times out. I tried pinging by IP and that works but DNS is completely broken..."
+    },
+    {
+      "role": "agent",
+      "text": "I understand the severity. I'm declaring this a critical incident and beginning immediate remediation steps."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "user",
+      "text": "I'm really worried about data loss here... like are we going to lose anything? What's the worst case?"
+    },
+    {
+      "role": "agent",
+      "text": "I understand your concern. Let me give you a clear picture of what's happening and what we're doing about it."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "agent",
+      "text": "Status update: The fix is being deployed. It's a rolling update so there will be zero downtime. You should see improvement within 2-3 minutes."
+    },
+    {
+      "role": "user",
+      "text": "Hey so I don't want to keep bothering you but this is blocking a bunch of other stuff I need to do today..."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "agent",
+      "text": "IMMEDIATE ACTIONS TAKEN:\n1. Confirmed Redis prod-cache-01 is OOMing (used_memory: 8.1GB, maxmemory: 8GB, eviction policy: noeviction - THIS IS THE BUG).\n2. Killing the OOM process now.\n3. Setting eviction policy to allkeys-lru and reducing maxmemory to 6GB to leave headroom.\n4. Restarting Redis with the corrected configuration.\n\nETA to recovery: 90 seconds for Redis restart, then 2-3 minutes for the application layer to reconnect and resume serving requests. I'm monitoring the error rate dashboard - it should start dropping immediately after Redis comes back.\n\nROOT CAUSE: Someone changed the eviction policy from allkeys-lru to noeviction during last week's maintenance window (commit SHA: a4f7b2c). This meant when memory filled up, Redis rejected all new writes instead of evicting old keys. I'll file a post-mortem ticket."
+    },
+    {
+      "role": "user",
+      "text": "Oh let me try... okay yeah it seems to be working now! That's great!"
+    },
+    {
+      "role": "agent",
+      "text": "Excellent! I can confirm on my end as well - all metrics are back to normal. I'll keep monitoring for the next hour to ensure stability. Is there anything else I can help you with?"
+    },
+    {
+      "role": "agent",
+      "text": "This incident warrants a full post-mortem. I'll be documenting the timeline, root cause, and corrective actions. Key question to address: why did this get past our staging environment? I'll share findings with all stakeholders by end of week."
+    },
+    {
+      "role": "user",
+      "text": "Perfect, I really appreciate you taking the time to explain everything too. That was really helpful!"
+    }
+  ],
+  "resolution_time_minutes": 26,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 1
+}

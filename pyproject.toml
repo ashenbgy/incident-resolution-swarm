@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zuucrew-incident-swarm"
+version = "1.0.0"
+description = "Enterprise IT support and incident-resolution swarm"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.30,<1",
+  "pydantic>=2.8,<3",
+  "pydantic-settings>=2.4,<3",
+  "python-dotenv>=1,<2",
+  "boto3>=1.34,<2",
+  "langgraph>=0.2,<1",
+  "langfuse>=2.50,<4",
+  "qdrant-client>=1.11,<2",
+  "livekit-agents[openai]>=1.6,<2",
+  "mcp>=1.0,<2",
+  "openai>=1.40,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "httpx>=0.27", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["static/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

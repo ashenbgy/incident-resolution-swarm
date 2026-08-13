@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00523",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0450",
+  "agent_id": "EMP-0477",
+  "user_tone": "direct",
+  "agent_style": "technical",
+  "conversation_length": 8,
+  "timestamp": "2024-06-08T16:13:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "MFA codes aren't working. I've tried 5 different codes. The time on my phone is synced."
+    },
+    {
+      "role": "agent",
+      "text": "Got it. Running diagnostics. Checking pod health, network connectivity, and resource utilization."
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "user",
+      "text": "The server name is prod-web-01. It's in ap-south-1."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: Kerberos ticket cache corruption after AD password change. The krb5cc file contained tickets signed with the old password hash. Fix: `kdestroy -A` to purge all tickets, `kinit EMP-0450@ZUUCREW.AI` to obtain fresh TGT, then `klist` confirms valid tickets. Also ran `net ads testjoin` to verify domain trust. All integrated services (Jenkins, Grafana, SSO) now accepting new credentials."
+    },
+    {
+      "role": "agent",
+      "text": "Verified. All health checks passing. `curl -s http://localhost:8080/health | jq .status` returns 'UP'. Prometheus alerts cleared. Closing incident. Post-mortem scheduled for tomorrow 10:00 UTC."
+    },
+    {
+      "role": "user",
+      "text": "Appreciated. Make sure this is documented so it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 6,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 2
+}

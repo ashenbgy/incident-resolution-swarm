@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00921",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0182",
+  "agent_id": "EMP-0221",
+  "user_tone": "indirect",
+  "agent_style": "filler_heavy",
+  "conversation_length": 8,
+  "timestamp": "2024-02-13T02:59:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "So my keyboard has been acting up for a while now, like some keys need to be pressed really hard, and today the spacebar just completely stopped working. I've been copy-pasting spaces which is... not ideal..."
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Okay so, um, I see your request here. Let me just, uh, check a few things. Bear with me for a sec..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "Oh um, yeah so my employee ID is, let me check... it's EMP-0182. And I'm in the, uh, Product team."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, I've approved your monitor request. Based on, uh, your role and the design work, I'm getting you a Dell U2723QE which is, you know, 27 inches, 4K, USB-C. It's our, um, standard for design roles. I've submitted the, uh, purchase order and it should ship in like 2 days. I'll, you know, send you the tracking number when it does."
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 23,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

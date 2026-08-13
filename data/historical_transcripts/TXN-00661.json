@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00661",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0414",
+  "agent_id": "EMP-0054",
+  "user_tone": "rude",
+  "agent_style": "dismissive",
+  "conversation_length": 18,
+  "timestamp": "2024-10-21T09:49:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "AUTH IS DOWN. ZERO REPLICAS. 100% OF USERS LOCKED OUT. How does a critical service have NO redundancy? This is NEGLIGENCE."
+    },
+    {
+      "role": "agent",
+      "text": "Alright, looking into it."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "user",
+      "text": "It's not just me, it's my ENTIRE TEAM. 5+ people affected. This is a systemic failure, not a user error."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "YES I've already restarted. YES I've cleared cache. I'm not an idiot. The problem is on YOUR end."
+    },
+    {
+      "role": "agent",
+      "text": "Nope, not that. Hold on."
+    },
+    {
+      "role": "user",
+      "text": "I have a meeting in 30 minutes. If this isn't fixed by then, I'm going to your manager."
+    },
+    {
+      "role": "agent",
+      "text": "Sorry about that. Trying something else."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "This is blocking my ENTIRE TEAM. Do you understand the business impact here?"
+    },
+    {
+      "role": "agent",
+      "text": "Found the issue. Fixing now. Few more minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Redis OOM because eviction was set to noeviction. Fixing config and restarting. Back in 90 seconds."
+    },
+    {
+      "role": "user",
+      "text": "Working. But I want a post-mortem on why this took so long."
+    },
+    {
+      "role": "agent",
+      "text": "All good. Ticket closed."
+    },
+    {
+      "role": "agent",
+      "text": "Updated the runbook. Should be faster to fix if it happens again."
+    },
+    {
+      "role": "user",
+      "text": "About time. I expect a post-mortem and a plan to prevent this. This was unacceptable."
+    }
+  ],
+  "resolution_time_minutes": 28,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 3
+}

@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00720",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0165",
+  "agent_id": "EMP-0094",
+  "user_tone": "indirect",
+  "agent_style": "filler_heavy",
+  "conversation_length": 15,
+  "timestamp": "2024-02-25T04:28:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hi so this is urgent I think. The database isn't responding at all? Like I tried connecting and it just hangs. And all our services are throwing errors. I think postgres-primary might be down completely..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, this is definitely critical. I'm, uh, I'm going to escalate this right away and, you know, start looking at what's happening..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "So um, should we like get more people involved? Like should I message the VP or something?"
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I understand this is stressful. Let me, uh, explain what's happening and what we're doing..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, quick update for you. I've, uh, found what's causing this and I'm working on the fix now. Should be, you know, about 5 more minutes or so. Getting closer!"
+    },
+    {
+      "role": "user",
+      "text": "I'm sorry to keep asking but it's been like 25 minutes and I'm getting a bit anxious about my deadlines..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, this is definitely critical. I can confirm that Redis is, uh, out of memory. The problem is that the eviction policy is set to, um, 'noeviction' which means when it fills up it just, you know, rejects everything instead of clearing old stuff. So what I'm doing is, uh, first killing the OOM process, then changing the policy to, um, allkeys-lru which will let it evict old keys, and then restarting. It should, uh, come back in about 90 seconds. The error rate should, you know, start dropping right after that. The root cause is that, um, someone changed this config during maintenance last week and it wasn't, uh, caught in review."
+    },
+    {
+      "role": "user",
+      "text": "Let me check... oh nice, yeah I can get in now! And it seems fast too!"
+    },
+    {
+      "role": "agent",
+      "text": "Oh great! Yeah I can, um, confirm on my end too - all the metrics are, you know, back to normal. I'll keep, uh, monitoring for a while just to make sure it stays stable. Is there, um, anything else I can help with?"
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to schedule a post-mortem for this. We'll, you know, go through the whole timeline and figure out why our monitoring didn't, uh, catch it sooner. You'll get the, um, the document within like 48 hours."
+    },
+    {
+      "role": "user",
+      "text": "Perfect, I really appreciate you taking the time to explain everything too. That was really helpful!"
+    }
+  ],
+  "resolution_time_minutes": 29,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

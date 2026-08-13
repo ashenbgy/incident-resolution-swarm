@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00565",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0150",
+  "agent_id": "EMP-0408",
+  "user_tone": "indirect",
+  "agent_style": "filler_heavy",
+  "conversation_length": 8,
+  "timestamp": "2024-06-01T06:59:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "So we've been noticing that the user-service pod keeps getting bigger in terms of memory? Like it started the day at 512MB and now it's at almost 4GB. I think it might be leaking memory but I'm not sure where to look..."
+    },
+    {
+      "role": "agent",
+      "text": "Hey! So, uh, I got your ticket. Let me, um, see what's happening on our end. One moment..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "I think it was working yesterday afternoon? Like around 4 or 5 PM I was using it fine. Then this morning it just... wasn't working anymore."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "agent",
+      "text": "So I found the, uh, memory leak. It's in the UserSessionCache - there's a HashMap that, um, never evicts entries. Over 6 hours it accumulated like, uh, 847,000 sessions taking up 3.2GB. I'm deploying a, you know, hotfix that adds a TTL and max size. Rolling restart is, um, in progress. Should stabilize in about 10 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Oh great! Yeah I can, um, confirm on my end too - all the metrics are, you know, back to normal. I'll keep, uh, monitoring for a while just to make sure it stays stable. Is there, um, anything else I can help with?"
+    },
+    {
+      "role": "user",
+      "text": "Oh great, thanks so much for all your help! Sorry for being a pain about it. Have a good rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 20,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

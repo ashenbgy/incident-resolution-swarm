@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-01106",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0704",
+  "agent_id": "EMP-0343",
+  "user_tone": "indirect",
+  "agent_style": "technical",
+  "conversation_length": 15,
+  "timestamp": "2024-08-15T18:28:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hi so this is urgent I think. The database isn't responding at all? Like I tried connecting and it just hangs. And all our services are throwing errors. I think postgres-primary might be down completely..."
+    },
+    {
+      "role": "agent",
+      "text": "Critical incident acknowledged. Running parallel diagnostics: `kubectl get pods -A | grep -v Running`, checking CloudWatch alarms, and reviewing recent changes."
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "user",
+      "text": "So um, should we like get more people involved? Like should I message the VP or something?"
+    },
+    {
+      "role": "agent",
+      "text": "Acknowledged. Providing situation report now."
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "agent",
+      "text": "Progress: root cause identified (see above). Fix deployed to staging, verified. Now deploying to production via rolling update. Watching `kubectl rollout status deployment/$SERVICE` - 2/4 pods updated. ETA: 3 minutes."
+    },
+    {
+      "role": "user",
+      "text": "Hey so I don't want to keep bothering you but this is blocking a bunch of other stuff I need to do today..."
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "agent",
+      "text": "Checking Prometheus: `rate(http_request_duration_seconds_bucket{service='checkout-api'}[5m])`. Also tailing logs: `kubectl logs -f deployment/checkout-api --since=10m`."
+    },
+    {
+      "role": "agent",
+      "text": "CONFIRMED: postgres-primary connection exhaustion.\n`SELECT count(*) FROM pg_stat_activity`: 100 active (max_connections=100).\n`SELECT count(*) FROM pg_stat_activity WHERE state='idle in transaction'`: 87 (!!)\nRoot cause: checkout-service v3.1.0 payment retry loop opens new connection per retry without closing.\nFix:\n1. `SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE state='idle in transaction' AND query_start < now() - interval '5 min'` (kills 87 leaked connections)\n2. `kubectl rollout undo deployment/checkout-service` (reverts to v3.0.9)\n3. Verify: `SELECT count(*) FROM pg_stat_activity WHERE state='active'` should drop to <20\n4. Monitor: `pg_stat_activity` and connection pool metrics in Grafana."
+    },
+    {
+      "role": "user",
+      "text": "Let me check... oh nice, yeah I can get in now! And it seems fast too!"
+    },
+    {
+      "role": "agent",
+      "text": "Verified. All health checks passing. `curl -s http://localhost:8080/health | jq .status` returns 'UP'. Prometheus alerts cleared. Closing incident. Post-mortem scheduled for tomorrow 10:00 UTC."
+    },
+    {
+      "role": "agent",
+      "text": "Post-mortem initiated (PM-2847). Template: https://internal.wiki/pm-template. Preliminary timeline documented. Key investigation areas: 1) Change management gap (config change without review), 2) Monitoring blind spot (no alert on eviction policy change), 3) Capacity planning (maxmemory too close to actual usage). Blameless review scheduled: tomorrow 10:00 UTC, #incident-review Slack channel."
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 31,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 3
+}

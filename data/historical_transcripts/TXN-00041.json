@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00041",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0720",
+  "agent_id": "EMP-0158",
+  "user_tone": "rude",
+  "agent_style": "technical",
+  "conversation_length": 8,
+  "timestamp": "2024-12-16T14:58:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "There's a MEMORY LEAK that's been growing for 6 HOURS. The service will crash within the hour. Why wasn't this caught by monitoring? What are we paying for Datadog for?"
+    },
+    {
+      "role": "agent",
+      "text": "Roger. Checking the observability stack. Give me 30 seconds to correlate the data."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "user",
+      "text": "It was working YESTERDAY. It broke OVERNIGHT. Which means YOUR team broke it during maintenance."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: `UserSessionCache` class uses `ConcurrentHashMap<String, SessionObject>` with no eviction policy. After 6h uptime: 847,291 entries, RSS=3.8GB (heap dump analysis via `jmap -dump:live,format=b,file=/tmp/heap.hprof`). Fix in v2.3.2: replaced with Caffeine cache (`Caffeine.newBuilder().maximumSize(10000).expireAfterAccess(Duration.ofHours(1)).build()`). Deploying via rolling update: `kubectl rollout restart deployment/user-service`. Monitoring RSS via Prometheus `process_resident_memory_bytes`."
+    },
+    {
+      "role": "agent",
+      "text": "Verified. All health checks passing. `curl -s http://localhost:8080/health | jq .status` returns 'UP'. Prometheus alerts cleared. Closing incident. Post-mortem scheduled for tomorrow 10:00 UTC."
+    },
+    {
+      "role": "user",
+      "text": "It works. But I'm still filing a complaint about the response time. This should have been fixed in 5 minutes, not 30."
+    }
+  ],
+  "resolution_time_minutes": 24,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 3
+}

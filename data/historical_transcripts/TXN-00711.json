@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00711",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0382",
+  "agent_id": "EMP-0085",
+  "user_tone": "rude",
+  "agent_style": "technical",
+  "conversation_length": 18,
+  "timestamp": "2024-07-16T14:01:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "2,000 EMAILS DROPPED. Users aren't getting order confirmations. Support is drowning in tickets. This has been going on for 3 HOURS. THREE HOURS. How?"
+    },
+    {
+      "role": "agent",
+      "text": "Understood. Querying Grafana dashboards and Elasticsearch logs for the relevant timeframe."
+    },
+    {
+      "role": "agent",
+      "text": "Checking Prometheus: `rate(http_request_duration_seconds_bucket{service='checkout-api'}[5m])`. Also tailing logs: `kubectl logs -f deployment/checkout-api --since=10m`."
+    },
+    {
+      "role": "user",
+      "text": "The server is prod-web-01 in ap-south-1. This information is in the ticket. Did you even read it?"
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "user",
+      "text": "The error says 'Permission denied (publickey)'. It's been like this for about 15 minutes. Would've been nice if your monitoring caught it BEFORE I had to report it."
+    },
+    {
+      "role": "agent",
+      "text": "Thought it was a network policy blocking traffic. Verified with `kubectl get networkpolicies -A` - no relevant policies. Must be at the application or infrastructure layer."
+    },
+    {
+      "role": "user",
+      "text": "Get someone who actually knows what they're doing. This is ridiculous."
+    },
+    {
+      "role": "agent",
+      "text": "Apologies for the false start. Revised hypothesis based on new data. Proceeding with alternative fix."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2 SRE. Paging on-call: @sre-oncall. Sharing diagnostic data via incident channel #inc-709."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "user",
+      "text": "This is blocking my ENTIRE TEAM. Do you understand the business impact here?"
+    },
+    {
+      "role": "agent",
+      "text": "Progress: root cause identified (see above). Fix deployed to staging, verified. Now deploying to production via rolling update. Watching `kubectl rollout status deployment/$SERVICE` - 2/4 pods updated. ETA: 3 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: sequential scan on `orders` table (12.4M rows, 2.1GB). Query: `SELECT * FROM orders WHERE user_id = $1 ORDER BY created_at DESC LIMIT 10`. EXPLAIN shows Seq Scan (cost=0.00..458291.12). Fix: `CREATE INDEX CONCURRENTLY idx_orders_user_created ON orders(user_id, created_at DESC)`. Index build ETA: ~3 min (non-blocking). Post-index EXPLAIN should show Index Scan (cost=0.43..8.45). P95 latency target: <200ms."
+    },
+    {
+      "role": "user",
+      "text": "Working. But I want a post-mortem on why this took so long."
+    },
+    {
+      "role": "agent",
+      "text": "Verified. All health checks passing. `curl -s http://localhost:8080/health | jq .status` returns 'UP'. Prometheus alerts cleared. Closing incident. Post-mortem scheduled for tomorrow 10:00 UTC."
+    },
+    {
+      "role": "agent",
+      "text": "Preventive measures deployed: 1) Prometheus alert rule: `rate(http_requests_total{status=~'5..'}[5m]) > 0.05` (fires at 5% error rate). 2) Added to CI integration tests. 3) Implemented circuit breaker pattern (Resilience4j, threshold=50%, wait=30s). 4) Updated runbook: `docs/runbooks/RB-047-connection-pool-exhaustion.md`."
+    },
+    {
+      "role": "user",
+      "text": "About time. I expect a post-mortem and a plan to prevent this. This was unacceptable."
+    }
+  ],
+  "resolution_time_minutes": 68,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 3
+}

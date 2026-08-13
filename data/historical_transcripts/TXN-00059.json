@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00059",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0051",
+  "agent_id": "EMP-0358",
+  "user_tone": "polite",
+  "agent_style": "technical",
+  "conversation_length": 15,
+  "timestamp": "2024-07-23T17:28:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hi! I noticed the database connection pool is nearly full. It's at 98 out of 100 connections. I wanted to flag it before it potentially causes issues. Would you be able to investigate?"
+    },
+    {
+      "role": "agent",
+      "text": "Critical incident acknowledged. Running parallel diagnostics: `kubectl get pods -A | grep -v Running`, checking CloudWatch alarms, and reviewing recent changes."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "user",
+      "text": "I understand this is serious. Could you help me understand the scope of impact? How many users are affected?"
+    },
+    {
+      "role": "agent",
+      "text": "Acknowledged. Providing situation report now."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "agent",
+      "text": "Progress: root cause identified (see above). Fix deployed to staging, verified. Now deploying to production via rolling update. Watching `kubectl rollout status deployment/$SERVICE` - 2/4 pods updated. ETA: 3 minutes."
+    },
+    {
+      "role": "user",
+      "text": "I'm so sorry to keep checking in. My manager is asking for an update. Would you be able to give me a rough ETA?"
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: sequential scan on `orders` table (12.4M rows, 2.1GB). Query: `SELECT * FROM orders WHERE user_id = $1 ORDER BY created_at DESC LIMIT 10`. EXPLAIN shows Seq Scan (cost=0.00..458291.12). Fix: `CREATE INDEX CONCURRENTLY idx_orders_user_created ON orders(user_id, created_at DESC)`. Index build ETA: ~3 min (non-blocking). Post-index EXPLAIN should show Index Scan (cost=0.43..8.45). P95 latency target: <200ms."
+    },
+    {
+      "role": "user",
+      "text": "Let me verify... wonderful! It's working perfectly now. Thank you so much for your help!"
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "agent",
+      "text": "Post-mortem initiated (PM-2847). Template: https://internal.wiki/pm-template. Preliminary timeline documented. Key investigation areas: 1) Change management gap (config change without review), 2) Monitoring blind spot (no alert on eviction policy change), 3) Capacity planning (maxmemory too close to actual usage). Blameless review scheduled: tomorrow 10:00 UTC, #incident-review Slack channel."
+    },
+    {
+      "role": "user",
+      "text": "Thank you so much for all your help today! I really appreciate your patience and expertise. Have a wonderful rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 36,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

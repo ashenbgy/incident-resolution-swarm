@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-01005",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0090",
+  "agent_id": "EMP-0388",
+  "user_tone": "direct",
+  "agent_style": "dismissive",
+  "conversation_length": 18,
+  "timestamp": "2024-10-03T19:01:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "CI/CD pipeline went from 8-minute builds to 52 minutes overnight. The entire engineering team is blocked. Nobody can merge or deploy."
+    },
+    {
+      "role": "agent",
+      "text": "Yeah, what's the issue?"
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "It's affecting my entire team, not just me. At least 5 people have the same issue."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "user",
+      "text": "It's affecting my entire team, not just me. At least 5 people have the same issue."
+    },
+    {
+      "role": "agent",
+      "text": "Nope, not that. Hold on."
+    },
+    {
+      "role": "user",
+      "text": "I have a meeting in 30 minutes and I need this working before then."
+    },
+    {
+      "role": "agent",
+      "text": "Sorry about that. Trying something else."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "user",
+      "text": "My manager is asking for a status. What do I tell them?"
+    },
+    {
+      "role": "agent",
+      "text": "Deploying fix. Give it 3 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "SMTP pool too small for the email volume. Increased it. Backlog draining now."
+    },
+    {
+      "role": "user",
+      "text": "Verified. The service is back up. Metrics look healthy."
+    },
+    {
+      "role": "agent",
+      "text": "Good. Closing ticket. Let us know if it breaks again."
+    },
+    {
+      "role": "agent",
+      "text": "Added an alert so we catch it earlier next time."
+    },
+    {
+      "role": "user",
+      "text": "Appreciated. Make sure this is documented so it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 43,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

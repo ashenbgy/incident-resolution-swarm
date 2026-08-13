@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00974",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0429",
+  "agent_id": "EMP-0707",
+  "user_tone": "indirect",
+  "agent_style": "dismissive",
+  "conversation_length": 18,
+  "timestamp": "2024-07-08T16:52:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "So I need to look at a runbook on the wiki for this incident we're dealing with but it's giving me a 403 error? I've never had this problem before, it was working fine yesterday I think..."
+    },
+    {
+      "role": "agent",
+      "text": "Got it. One sec."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "Oh um, yeah so my employee ID is, let me check... it's EMP-0429. And I'm in the, uh, Marketing team."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "user",
+      "text": "Yeah so I already tried restarting my computer and clearing the browser cache and stuff but it didn't help. I also tried from my phone and same thing..."
+    },
+    {
+      "role": "agent",
+      "text": "Nope, not that. Hold on."
+    },
+    {
+      "role": "user",
+      "text": "I don't want to be difficult but is there maybe someone else who could also look at this? Just to speed things up?"
+    },
+    {
+      "role": "agent",
+      "text": "Sorry about that. Trying something else."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "Hey so I don't want to keep bothering you but this is blocking a bunch of other stuff I need to do today..."
+    },
+    {
+      "role": "agent",
+      "text": "Still working on it. Almost there."
+    },
+    {
+      "role": "agent",
+      "text": "Fixed. Cleared your stale VPN session. Reconnect now."
+    },
+    {
+      "role": "user",
+      "text": "Oh let me try... okay yeah it seems to be working now! That's great!"
+    },
+    {
+      "role": "agent",
+      "text": "All good. Ticket closed."
+    },
+    {
+      "role": "agent",
+      "text": "Updated the runbook. Should be faster to fix if it happens again."
+    },
+    {
+      "role": "user",
+      "text": "Oh great, thanks so much for all your help! Sorry for being a pain about it. Have a good rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 18,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00774",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0037",
+  "agent_id": "EMP-0058",
+  "user_tone": "indirect",
+  "agent_style": "dismissive",
+  "conversation_length": 8,
+  "timestamp": "2025-04-22T20:47:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey, so my laptop is getting really really slow. Like it takes forever to boot up in the morning and when I try to run Docker and VS Code at the same time it just freezes completely. I've had it for a while now so maybe it's just old?"
+    },
+    {
+      "role": "agent",
+      "text": "Got it. One sec."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "user",
+      "text": "Oh um, yeah so my employee ID is, let me check... it's EMP-0037. And I'm in the, uh, Product team."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "agent",
+      "text": "Dock firmware is outdated. I'll replace it. Come grab the new one from IT."
+    },
+    {
+      "role": "agent",
+      "text": "Good. Closing ticket. Let us know if it breaks again."
+    },
+    {
+      "role": "user",
+      "text": "Perfect, I really appreciate you taking the time to explain everything too. That was really helpful!"
+    }
+  ],
+  "resolution_time_minutes": 20,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

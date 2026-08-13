@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-01021",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0162",
+  "agent_id": "EMP-0530",
+  "user_tone": "polite",
+  "agent_style": "filler_heavy",
+  "conversation_length": 13,
+  "timestamp": "2025-04-27T16:06:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hi! I noticed the database connection pool is nearly full. It's at 98 out of 100 connections. I wanted to flag it before it potentially causes issues. Would you be able to investigate?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Okay so, um, I see your request here. Let me just, uh, check a few things. Bear with me for a sec..."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "user",
+      "text": "The error message reads: 'OOMKilled'. I first noticed it about an hour. I hope that helps narrow it down!"
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, my first idea didn't work. I tried, uh, restarting the service but the problem is still there. So it must be, you know, something deeper. Let me, um, check something else..."
+    },
+    {
+      "role": "user",
+      "text": "I don't want to rush you, but would it be possible to get a quick status update? I have a meeting coming up."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I found the problem. It's a, uh, missing database index. The query that fetches cart items is doing a, you know, full table scan on like 12 million rows instead of using an index. So I'm, um, creating the index now. It's a, uh, concurrent operation so there's no downtime. The latency should, you know, come back down to normal in about 5 minutes once the, um, query planner picks up the new index."
+    },
+    {
+      "role": "user",
+      "text": "I just tested it and everything looks great! Response times are back to normal. I really appreciate your quick work!"
+    },
+    {
+      "role": "agent",
+      "text": "Oh great! Yeah I can, um, confirm on my end too - all the metrics are, you know, back to normal. I'll keep, uh, monitoring for a while just to make sure it stays stable. Is there, um, anything else I can help with?"
+    },
+    {
+      "role": "user",
+      "text": "Thank you so much for all your help today! I really appreciate your patience and expertise. Have a wonderful rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 34,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

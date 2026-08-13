@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00828",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0486",
+  "agent_id": "EMP-0192",
+  "user_tone": "slang",
+  "agent_style": "dismissive",
+  "conversation_length": 8,
+  "timestamp": "2024-05-08T10:32:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "wiki giving 403s need the redis runbook asap tho we got a prod issue rn"
+    },
+    {
+      "role": "agent",
+      "text": "Got it. One sec."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "user",
+      "text": "server is prod-queue-01 in ap-south-1 if that helps"
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "agent",
+      "text": "Done. Added you to staging DB access group. Try connecting."
+    },
+    {
+      "role": "agent",
+      "text": "All good. Ticket closed."
+    },
+    {
+      "role": "user",
+      "text": "legend. thanks g \ud83d\ude4f"
+    }
+  ],
+  "resolution_time_minutes": 7,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

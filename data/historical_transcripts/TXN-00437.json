@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00437",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0154",
+  "agent_id": "EMP-0130",
+  "user_tone": "indirect",
+  "agent_style": "professional",
+  "conversation_length": 18,
+  "timestamp": "2024-08-14T13:26:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey, so the engineering team is complaining that CI builds are taking forever now? Like what used to take 8 minutes is now taking almost an hour. Nobody can merge their PRs. I'm not sure what changed..."
+    },
+    {
+      "role": "agent",
+      "text": "Hi there! I can see your request. Let me look into this right away for you."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "user",
+      "text": "I think it was working yesterday afternoon? Like around 4 or 5 PM I was using it fine. Then this morning it just... wasn't working anymore."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "Yeah so I already tried restarting my computer and clearing the browser cache and stuff but it didn't help. I also tried from my phone and same thing..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay, so my first hypothesis was incorrect. The service restart didn't resolve it. There's something more fundamental going on here. Let me escalate to L2."
+    },
+    {
+      "role": "user",
+      "text": "So um, it's been a while now and I'm getting a bit worried because I have a deadline coming up... is there any update?"
+    },
+    {
+      "role": "agent",
+      "text": "I apologize for the delay. I know this is frustrating. I've identified a different approach that should resolve this more quickly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "user",
+      "text": "So um, it's been quite a while now and my manager is asking me what's going on... do you have any kind of timeline I can give them?"
+    },
+    {
+      "role": "agent",
+      "text": "Update: I'm making progress. I've identified the component causing the issue and I'm now working on the fix. ETA approximately 5 more minutes."
+    },
+    {
+      "role": "agent",
+      "text": "I've identified the root cause. The checkout API slowness is caused by a missing database index. The query that fetches user cart items is doing a full table scan on the `orders` table (12M rows) instead of using an index. I'm creating the index now: `CREATE INDEX CONCURRENTLY idx_orders_user_created ON orders(user_id, created_at)`. This is a non-blocking operation so there's no downtime. P95 latency should drop from 5.2 seconds back to under 200ms within 5 minutes as the query planner picks up the new index."
+    },
+    {
+      "role": "user",
+      "text": "Let me check... oh nice, yeah I can get in now! And it seems fast too!"
+    },
+    {
+      "role": "agent",
+      "text": "Excellent! I can confirm on my end as well - all metrics are back to normal. I'll keep monitoring for the next hour to ensure stability. Is there anything else I can help you with?"
+    },
+    {
+      "role": "agent",
+      "text": "As a preventive measure, I've also added a monitoring alert that will trigger if this metric exceeds the threshold again. This way we'll catch it before it impacts users next time."
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 42,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

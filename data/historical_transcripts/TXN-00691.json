@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00691",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0124",
+  "agent_id": "EMP-0420",
+  "user_tone": "direct",
+  "agent_style": "technical",
+  "conversation_length": 8,
+  "timestamp": "2024-02-13T17:42:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "My laptop is 5 years old, takes 12 minutes to boot, and crashes when running Docker. I need an upgrade."
+    },
+    {
+      "role": "agent",
+      "text": "Acknowledged. Pulling up Prometheus metrics and service logs for the affected components."
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "user",
+      "text": "It's affecting my entire team, not just me. At least 5 people have the same issue."
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed LCD panel failure (IPS panel degradation pattern - spreading dead pixel cluster indicates backlight bleed into liquid crystal layer). Created JIRA HW-4892. Compatible panel: LG LP140QH2-SPB1 (2560x1440 IPS). In stock: 3 units. Technician ETA: tomorrow 10:00-12:00. Repair procedure: ~45 min (disassemble bezel, disconnect LVDS cable, swap panel, reassemble, calibrate). Temporary 24\" monitor available from inventory if needed today."
+    },
+    {
+      "role": "agent",
+      "text": "Verified. All health checks passing. `curl -s http://localhost:8080/health | jq .status` returns 'UP'. Prometheus alerts cleared. Closing incident. Post-mortem scheduled for tomorrow 10:00 UTC."
+    },
+    {
+      "role": "user",
+      "text": "Good. Let me know if you need anything else from me for the post-mortem."
+    }
+  ],
+  "resolution_time_minutes": 22,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

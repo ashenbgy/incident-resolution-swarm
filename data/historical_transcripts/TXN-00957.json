@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00957",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0602",
+  "agent_id": "EMP-0307",
+  "user_tone": "direct",
+  "agent_style": "professional",
+  "conversation_length": 13,
+  "timestamp": "2024-01-12T19:34:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Locked out of Grafana. I was in the middle of investigating a production issue."
+    },
+    {
+      "role": "agent",
+      "text": "Hi there! I can see your request. Let me look into this right away for you."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "I've already tried restarting. Didn't help. Also cleared cache."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "agent",
+      "text": "Hmm, I initially thought this was a permissions issue, but looking more closely at the logs, I can see it's actually something different. Let me dig deeper."
+    },
+    {
+      "role": "user",
+      "text": "I have a meeting in 30 minutes and I need this working before then."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "agent",
+      "text": "Found it. Your account was in the staging database's deny list because of a security scan that ran last night and flagged accounts without recent activity. I've removed you from the deny list and added you to the `staging-readwrite` group. You should be able to connect now using your standard credentials at `staging-db.internal:5432`. I've also whitelisted your employee ID so the scan won't flag you again."
+    },
+    {
+      "role": "user",
+      "text": "Confirmed working. Thank you."
+    },
+    {
+      "role": "agent",
+      "text": "Excellent! I can confirm on my end as well - all metrics are back to normal. I'll keep monitoring for the next hour to ensure stability. Is there anything else I can help you with?"
+    },
+    {
+      "role": "user",
+      "text": "Good. Let me know if you need anything else from me for the post-mortem."
+    }
+  ],
+  "resolution_time_minutes": 15,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

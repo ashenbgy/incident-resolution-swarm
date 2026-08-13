@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00196",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0424",
+  "agent_id": "EMP-0162",
+  "user_tone": "slang",
+  "agent_style": "filler_heavy",
+  "conversation_length": 18,
+  "timestamp": "2024-05-25T16:55:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "dns is completely broken nothing resolves. every service timing out. absolute chaos rn"
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Right, so, um, I'm going to look into this for you. Just, uh, let me get the right tools open here..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "user",
+      "text": "was working yesterday afternoon. broke overnight. classic"
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "user",
+      "text": "emp id is EMP-0424. im in Engineering."
+    },
+    {
+      "role": "agent",
+      "text": "So, uh, I was looking at the wrong thing I think. The, um, the error is actually coming from a different component. Let me, you know, redirect my investigation..."
+    },
+    {
+      "role": "user",
+      "text": "yo its been 15 min whats happening"
+    },
+    {
+      "role": "agent",
+      "text": "I'm, um, really sorry about the wait. I know this is frustrating. I've, uh, found a different approach that should work better."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "user",
+      "text": "this is blocking everything fam need it fixed asap"
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, good news - I've narrowed it down. It's a, uh, configuration thing. I'm applying the fix right now. Should be, you know, resolved in like 3 or 4 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, this is definitely critical. I can confirm that Redis is, uh, out of memory. The problem is that the eviction policy is set to, um, 'noeviction' which means when it fills up it just, you know, rejects everything instead of clearing old stuff. So what I'm doing is, uh, first killing the OOM process, then changing the policy to, um, allkeys-lru which will let it evict old keys, and then restarting. It should, uh, come back in about 90 seconds. The error rate should, you know, start dropping right after that. The root cause is that, um, someone changed this config during maintenance last week and it wasn't, uh, caught in review."
+    },
+    {
+      "role": "user",
+      "text": "ayyy we back. looks good"
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "agent",
+      "text": "And I've, um, updated our runbook with all the steps I took today. So if this happens again, you know, anyone on the team can fix it quickly without having to, uh, figure it all out from scratch."
+    },
+    {
+      "role": "user",
+      "text": "ur a lifesaver fr fr. appreciate it"
+    }
+  ],
+  "resolution_time_minutes": 25,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}

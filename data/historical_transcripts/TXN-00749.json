@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00749",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0442",
+  "agent_id": "EMP-0129",
+  "user_tone": "direct",
+  "agent_style": "technical",
+  "conversation_length": 8,
+  "timestamp": "2024-06-11T09:23:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Jenkins is rejecting my credentials. I changed my AD password yesterday, maybe that broke it."
+    },
+    {
+      "role": "agent",
+      "text": "Understood. Querying Grafana dashboards and Elasticsearch logs for the relevant timeframe."
+    },
+    {
+      "role": "agent",
+      "text": "Checking Prometheus: `rate(http_request_duration_seconds_bucket{service='checkout-api'}[5m])`. Also tailing logs: `kubectl logs -f deployment/checkout-api --since=10m`."
+    },
+    {
+      "role": "user",
+      "text": "The error message says: 'CrashLoopBackOff'. Started happening about 30 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: Kerberos ticket cache corruption after AD password change. The krb5cc file contained tickets signed with the old password hash. Fix: `kdestroy -A` to purge all tickets, `kinit EMP-0442@ZUUCREW.AI` to obtain fresh TGT, then `klist` confirms valid tickets. Also ran `net ads testjoin` to verify domain trust. All integrated services (Jenkins, Grafana, SSO) now accepting new credentials."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "user",
+      "text": "Thanks. Close the ticket."
+    }
+  ],
+  "resolution_time_minutes": 8,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 1
+}

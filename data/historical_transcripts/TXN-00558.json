@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00558",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0695",
+  "agent_id": "EMP-0631",
+  "user_tone": "indirect",
+  "agent_style": "filler_heavy",
+  "conversation_length": 15,
+  "timestamp": "2024-06-24T04:55:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "So nothing is resolving internally? Like when I try to reach any service by its hostname it just times out. I tried pinging by IP and that works but DNS is completely broken..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, this is definitely critical. I'm, uh, I'm going to escalate this right away and, you know, start looking at what's happening..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "user",
+      "text": "Oh god, so like how bad is this exactly? Like how many people are affected? Should I be panicking?"
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I understand this is stressful. Let me, uh, explain what's happening and what we're doing..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, good news - I've narrowed it down. It's a, uh, configuration thing. I'm applying the fix right now. Should be, you know, resolved in like 3 or 4 minutes."
+    },
+    {
+      "role": "user",
+      "text": "So um, it's been quite a while now and my manager is asking me what's going on... do you have any kind of timeline I can give them?"
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "agent",
+      "text": "Right so, um, the database is completely overwhelmed. There are like, uh, 2,847 connections waiting and all 100 slots are full. The problem is, um, a connection leak in the latest checkout-service deploy - it opens connections but, you know, never closes them. So I'm, uh, killing the stale connections first, then rolling back the deploy. The database should, um, start accepting connections again in about 2 minutes. Full recovery in, uh, about 5 minutes. I'll keep you, you know, updated."
+    },
+    {
+      "role": "user",
+      "text": "Let me check... oh nice, yeah I can get in now! And it seems fast too!"
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to schedule a post-mortem for this. We'll, you know, go through the whole timeline and figure out why our monitoring didn't, uh, catch it sooner. You'll get the, um, the document within like 48 hours."
+    },
+    {
+      "role": "user",
+      "text": "Perfect, I really appreciate you taking the time to explain everything too. That was really helpful!"
+    }
+  ],
+  "resolution_time_minutes": 24,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

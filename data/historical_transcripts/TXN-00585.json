@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00585",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0541",
+  "agent_id": "EMP-0398",
+  "user_tone": "direct",
+  "agent_style": "filler_heavy",
+  "conversation_length": 13,
+  "timestamp": "2024-08-28T06:57:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Mouse left-click is double-clicking on single clicks. Makes everything unusable. Need replacement ASAP."
+    },
+    {
+      "role": "agent",
+      "text": "Hey there! Um, so let me, uh, take a look at what's going on here. Just give me a moment to, you know, pull up the right dashboard..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "Yes, my employee ID is EMP-0541. I'm in the Product division."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I thought it was, uh, a permissions thing but actually looking at it more carefully it's, um, it's something else. Let me, you know, try a different approach here..."
+    },
+    {
+      "role": "user",
+      "text": "Is there someone more senior who can look at this?"
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, I've approved your monitor request. Based on, uh, your role and the design work, I'm getting you a Dell U2723QE which is, you know, 27 inches, 4K, USB-C. It's our, um, standard for design roles. I've submitted the, uh, purchase order and it should ship in like 2 days. I'll, you know, send you the tracking number when it does."
+    },
+    {
+      "role": "user",
+      "text": "Checking now... okay, I can access it. Response times look normal."
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "user",
+      "text": "Appreciated. Make sure this is documented so it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 18,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}

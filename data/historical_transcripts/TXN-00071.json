@@ -1,0 +1,37 @@
+{
+  "transcript_id": "TXN-00071",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0432",
+  "agent_id": "EMP-0500",
+  "user_tone": "direct",
+  "agent_style": "professional",
+  "conversation_length": 5,
+  "timestamp": "2024-05-03T16:07:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "My laptop is 5 years old, takes 12 minutes to boot, and crashes when running Docker. I need an upgrade."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reaching out to Zuu Crew AI IT Support. I'll be happy to help you with this. Let me pull up your account details."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "agent",
+      "text": "I've assessed your laptop screen and confirmed it's a hardware failure (spreading dead pixel cluster indicates LCD panel degradation). I've created hardware ticket HW-4892 for an LCD panel replacement. Based on your model (ThinkPad X1 Carbon Gen 9), we have compatible panels in stock. Our hardware technician can replace it tomorrow between 10 AM and 12 PM at your desk. The repair takes about 45 minutes. In the meantime, I can provide you with a temporary external monitor if you need one today."
+    },
+    {
+      "role": "user",
+      "text": "Appreciated. Make sure this is documented so it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 10,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 3
+}

@@ -1,0 +1,37 @@
+{
+  "transcript_id": "TXN-00917",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0635",
+  "agent_id": "EMP-0118",
+  "user_tone": "polite",
+  "agent_style": "filler_heavy",
+  "conversation_length": 5,
+  "timestamp": "2024-10-06T14:59:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hi there! I'm sorry to reach out about this, but I'm getting a 403 error on the internal wiki. I need to access a runbook for an issue we're working on. Would you be able to check my permissions?"
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Right, so, um, I'm going to look into this for you. Just, uh, let me get the right tools open here..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I found the problem. It was, uh, a stale VPN session that wasn't properly, you know, terminated from your last connection. So what I've done is, um, I've cleared that from the RADIUS server and, uh, reset your client certificate. So if you, you know, disconnect completely and wait like 10 seconds and then reconnect, it should, um, it should work now. I also set a, uh, a timeout so this hopefully won't happen again."
+    },
+    {
+      "role": "user",
+      "text": "That's perfect, thank you! I'm very grateful for how thoroughly you handled this. Please don't hesitate to reach out if you need anything from me."
+    }
+  ],
+  "resolution_time_minutes": 7,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 1
+}

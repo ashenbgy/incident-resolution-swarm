@@ -1,0 +1,37 @@
+{
+  "transcript_id": "TXN-01052",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0520",
+  "agent_id": "EMP-0550",
+  "user_tone": "indirect",
+  "agent_style": "filler_heavy",
+  "conversation_length": 5,
+  "timestamp": "2024-10-17T17:16:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey, so I changed my password yesterday because it expired and now Jenkins won't let me in? Like it accepts my old password on some things but not others and I'm really confused about what's going on..."
+    },
+    {
+      "role": "agent",
+      "text": "Hey there! Um, so let me, uh, take a look at what's going on here. Just give me a moment to, you know, pull up the right dashboard..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "agent",
+      "text": "So, uh, the issue was that your Active Directory account had, um, some old Kerberos tickets that were conflicting with your new password. It's a, you know, a common thing that happens after password changes. I've, um, purged the old tickets and forced a sync. Your new password should, uh, work everywhere now - Jenkins, Grafana, all of it."
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 4,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 2
+}

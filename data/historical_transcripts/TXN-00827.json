@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00827",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0186",
+  "agent_id": "EMP-0184",
+  "user_tone": "slang",
+  "agent_style": "technical",
+  "conversation_length": 8,
+  "timestamp": "2024-11-24T14:57:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "need a bigger monitor fr this 22 inch thing aint it for design work. everyone else got 4k screens smh"
+    },
+    {
+      "role": "agent",
+      "text": "Got it. Running diagnostics. Checking pod health, network connectivity, and resource utilization."
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "user",
+      "text": "its not just me btw like 5 ppl on my team got the same thing"
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed LCD panel failure (IPS panel degradation pattern - spreading dead pixel cluster indicates backlight bleed into liquid crystal layer). Created JIRA HW-4892. Compatible panel: LG LP140QH2-SPB1 (2560x1440 IPS). In stock: 3 units. Technician ETA: tomorrow 10:00-12:00. Repair procedure: ~45 min (disassemble bezel, disconnect LVDS cable, swap panel, reassemble, calibrate). Temporary 24\" monitor available from inventory if needed today."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "user",
+      "text": "legend. thanks g \ud83d\ude4f"
+    }
+  ],
+  "resolution_time_minutes": 14,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

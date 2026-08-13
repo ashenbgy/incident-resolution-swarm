@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00971",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0281",
+  "agent_id": "EMP-0176",
+  "user_tone": "rude",
+  "agent_style": "dismissive",
+  "conversation_length": 13,
+  "timestamp": "2024-04-22T01:51:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Search has been broken for 45 MINUTES. The merchandising team is furious. Customers can't find products. This is directly costing us money RIGHT NOW."
+    },
+    {
+      "role": "agent",
+      "text": "Alright, looking into it."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "The error says 'Connection reset by peer'. It's been like this for since this morning. Would've been nice if your monitoring caught it BEFORE I had to report it."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "agent",
+      "text": "Hmm. First fix didn't work. Checking another angle."
+    },
+    {
+      "role": "user",
+      "text": "Get someone who actually knows what they're doing. This is ridiculous."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "agent",
+      "text": "Memory leak in session cache. Deploying a fix. Will stabilize in 10 minutes."
+    },
+    {
+      "role": "user",
+      "text": "Yeah it's back. But this better not happen again."
+    },
+    {
+      "role": "agent",
+      "text": "Good. Closing ticket. Let us know if it breaks again."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 29,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 1
+}

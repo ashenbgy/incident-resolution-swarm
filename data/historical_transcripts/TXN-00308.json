@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00308",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0392",
+  "agent_id": "EMP-0482",
+  "user_tone": "direct",
+  "agent_style": "filler_heavy",
+  "conversation_length": 15,
+  "timestamp": "2024-10-01T08:51:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "prod-web-02 CPU is at 94% and climbing. Load balancer health checks are starting to fail. We're about to lose a node."
+    },
+    {
+      "role": "agent",
+      "text": "Oh, um, okay this is, uh, this is serious. Let me, um, let me get the right people involved immediately. I'm, uh, I'm looking at it now..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "Do we need to activate the incident bridge? Should I page the VP of Engineering?"
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I understand this is stressful. Let me, uh, explain what's happening and what we're doing..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, good news - I've narrowed it down. It's a, uh, configuration thing. I'm applying the fix right now. Should be, you know, resolved in like 3 or 4 minutes."
+    },
+    {
+      "role": "user",
+      "text": "My manager is asking for a status. What do I tell them?"
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I found the problem. It's a, uh, missing database index. The query that fetches cart items is doing a, you know, full table scan on like 12 million rows instead of using an index. So I'm, um, creating the index now. It's a, uh, concurrent operation so there's no downtime. The latency should, you know, come back down to normal in about 5 minutes once the, um, query planner picks up the new index."
+    },
+    {
+      "role": "user",
+      "text": "Checking now... okay, I can access it. Response times look normal."
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to schedule a post-mortem for this. We'll, you know, go through the whole timeline and figure out why our monitoring didn't, uh, catch it sooner. You'll get the, um, the document within like 48 hours."
+    },
+    {
+      "role": "user",
+      "text": "Thanks. Close the ticket."
+    }
+  ],
+  "resolution_time_minutes": 43,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 2
+}

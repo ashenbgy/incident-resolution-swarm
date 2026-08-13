@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00762",
+  "ticket_type": "critical_outage",
+  "channel": "chat",
+  "employee_id": "EMP-0153",
+  "agent_id": "EMP-0521",
+  "user_tone": "slang",
+  "agent_style": "professional",
+  "conversation_length": 15,
+  "timestamp": "2024-04-24T18:06:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "auth crashed lmaooo (not actually funny) zero replicas nobody can login. were cooked"
+    },
+    {
+      "role": "agent",
+      "text": "I can see this is critical. I'm escalating immediately and pulling in the on-call team. Let me start investigating while they join."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "user",
+      "text": "should i page the vp?? this seems really bad"
+    },
+    {
+      "role": "agent",
+      "text": "I understand your concern. Let me give you a clear picture of what's happening and what we're doing about it."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "agent",
+      "text": "Status update: The fix is being deployed. It's a rolling update so there will be zero downtime. You should see improvement within 2-3 minutes."
+    },
+    {
+      "role": "user",
+      "text": "this is blocking everything fam need it fixed asap"
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "agent",
+      "text": "IMMEDIATE ACTIONS TAKEN:\n1. Confirmed Redis prod-cache-01 is OOMing (used_memory: 8.1GB, maxmemory: 8GB, eviction policy: noeviction - THIS IS THE BUG).\n2. Killing the OOM process now.\n3. Setting eviction policy to allkeys-lru and reducing maxmemory to 6GB to leave headroom.\n4. Restarting Redis with the corrected configuration.\n\nETA to recovery: 90 seconds for Redis restart, then 2-3 minutes for the application layer to reconnect and resume serving requests. I'm monitoring the error rate dashboard - it should start dropping immediately after Redis comes back.\n\nROOT CAUSE: Someone changed the eviction policy from allkeys-lru to noeviction during last week's maintenance window (commit SHA: a4f7b2c). This meant when memory filled up, Redis rejected all new writes instead of evicting old keys. I'll file a post-mortem ticket."
+    },
+    {
+      "role": "user",
+      "text": "works now lol thanks fam"
+    },
+    {
+      "role": "agent",
+      "text": "Perfect. I've verified the fix is stable. I'll schedule a brief post-mortem to ensure we prevent this from recurring. You'll receive a summary via email within 24 hours."
+    },
+    {
+      "role": "agent",
+      "text": "I'm scheduling a post-mortem for this incident. We'll review: 1) Timeline of events, 2) Root cause analysis, 3) Why monitoring didn't catch it sooner, 4) Action items to prevent recurrence. You'll receive the post-mortem document within 48 hours."
+    },
+    {
+      "role": "user",
+      "text": "ur a lifesaver fr fr. appreciate it"
+    }
+  ],
+  "resolution_time_minutes": 35,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 1
+}

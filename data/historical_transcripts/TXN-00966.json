@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00966",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0341",
+  "agent_id": "EMP-0720",
+  "user_tone": "indirect",
+  "agent_style": "technical",
+  "conversation_length": 13,
+  "timestamp": "2025-01-31T01:48:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "So I was trying to run some reports and my queries kept timing out? I looked at the database metrics and the connection pool seems almost full. Like 98 out of 100 connections are in use. Is that normal?"
+    },
+    {
+      "role": "agent",
+      "text": "Roger. Checking the observability stack. Give me 30 seconds to correlate the data."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "user",
+      "text": "I think it was working yesterday afternoon? Like around 4 or 5 PM I was using it fine. Then this morning it just... wasn't working anymore."
+    },
+    {
+      "role": "agent",
+      "text": "Checking Prometheus: `rate(http_request_duration_seconds_bucket{service='checkout-api'}[5m])`. Also tailing logs: `kubectl logs -f deployment/checkout-api --since=10m`."
+    },
+    {
+      "role": "agent",
+      "text": "Initial hypothesis: stale DNS cache. Ran `systemd-resolve --flush-caches` but issue persists. Moving to hypothesis 2: upstream resolver misconfiguration. Checking `/etc/resolv.conf` and CoreDNS configmap."
+    },
+    {
+      "role": "user",
+      "text": "I don't want to be difficult but is there maybe someone else who could also look at this? Just to speed things up?"
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2 SRE. Paging on-call: @sre-oncall. Sharing diagnostic data via incident channel #inc-878."
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: `UserSessionCache` class uses `ConcurrentHashMap<String, SessionObject>` with no eviction policy. After 6h uptime: 847,291 entries, RSS=3.8GB (heap dump analysis via `jmap -dump:live,format=b,file=/tmp/heap.hprof`). Fix in v2.3.2: replaced with Caffeine cache (`Caffeine.newBuilder().maximumSize(10000).expireAfterAccess(Duration.ofHours(1)).build()`). Deploying via rolling update: `kubectl rollout restart deployment/user-service`. Monitoring RSS via Prometheus `process_resident_memory_bytes`."
+    },
+    {
+      "role": "user",
+      "text": "Okay so I just tested it and it looks like it's working? Yeah the response times are back to normal I think!"
+    },
+    {
+      "role": "agent",
+      "text": "Verified. All health checks passing. `curl -s http://localhost:8080/health | jq .status` returns 'UP'. Prometheus alerts cleared. Closing incident. Post-mortem scheduled for tomorrow 10:00 UTC."
+    },
+    {
+      "role": "user",
+      "text": "Oh great, thanks so much for all your help! Sorry for being a pain about it. Have a good rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 29,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

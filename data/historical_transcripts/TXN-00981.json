@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00981",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0474",
+  "agent_id": "EMP-0305",
+  "user_tone": "indirect",
+  "agent_style": "filler_heavy",
+  "conversation_length": 18,
+  "timestamp": "2024-03-27T23:38:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey so um, I've been trying to connect to the VPN since like 8 AM and it keeps timing out? I'm not sure if it's my internet or the server or what. I restarted my router and everything but it's still not working..."
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Okay so, um, I see your request here. Let me just, uh, check a few things. Bear with me for a sec..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "user",
+      "text": "Oh um, yeah so my employee ID is, let me check... it's EMP-0474. And I'm in the, uh, Finance team."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "user",
+      "text": "The server is, um, let me look... I think it's staging-web-01? In ap-south-1 if that helps?"
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, my first idea didn't work. I tried, uh, restarting the service but the problem is still there. So it must be, you know, something deeper. Let me, um, check something else..."
+    },
+    {
+      "role": "user",
+      "text": "So um, it's been a while now and I'm getting a bit worried because I have a deadline coming up... is there any update?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm, um, really sorry about the wait. I know this is frustrating. I've, uh, found a different approach that should work better."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "user",
+      "text": "Hey so I don't want to keep bothering you but this is blocking a bunch of other stuff I need to do today..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, quick update for you. I've, uh, found what's causing this and I'm working on the fix now. Should be, you know, about 5 more minutes or so. Getting closer!"
+    },
+    {
+      "role": "agent",
+      "text": "So, uh, the issue was that your Active Directory account had, um, some old Kerberos tickets that were conflicting with your new password. It's a, you know, a common thing that happens after password changes. I've, um, purged the old tickets and forced a sync. Your new password should, uh, work everywhere now - Jenkins, Grafana, all of it."
+    },
+    {
+      "role": "user",
+      "text": "Let me check... oh nice, yeah I can get in now! And it seems fast too!"
+    },
+    {
+      "role": "agent",
+      "text": "Oh great! Yeah I can, um, confirm on my end too - all the metrics are, you know, back to normal. I'll keep, uh, monitoring for a while just to make sure it stays stable. Is there, um, anything else I can help with?"
+    },
+    {
+      "role": "agent",
+      "text": "Oh and also, um, I've added a monitoring alert so that if this, you know, starts happening again we'll catch it much earlier. Like before it actually, uh, impacts anyone."
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 14,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}

@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00330",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0304",
+  "agent_id": "EMP-0557",
+  "user_tone": "direct",
+  "agent_style": "professional",
+  "conversation_length": 13,
+  "timestamp": "2025-02-26T11:05:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "API gateway returning 503 errors for approximately 15% of requests. It's random - no pattern by endpoint or user. Started 30 minutes ago."
+    },
+    {
+      "role": "agent",
+      "text": "Good day! I've received your ticket and I'm prioritizing it now. Let me check our systems."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "user",
+      "text": "It's affecting my entire team, not just me. At least 5 people have the same issue."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "agent",
+      "text": "Hmm, I initially thought this was a permissions issue, but looking more closely at the logs, I can see it's actually something different. Let me dig deeper."
+    },
+    {
+      "role": "user",
+      "text": "Is there someone more senior who can look at this?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "agent",
+      "text": "I've traced the notification email drops to an SMTP connection pool exhaustion. The pool was configured for max 10 connections, but the email volume spike (Black Friday prep emails) required 50+. Connections were timing out and emails were being silently dropped. I've increased the pool to max=50, added connection timeout retry logic, and restarted the service. The backlog of 2,000+ emails is now draining at approximately 200 messages per second. All should be sent within 15 minutes."
+    },
+    {
+      "role": "user",
+      "text": "Let me test... yes, it's working now. Confirmed."
+    },
+    {
+      "role": "agent",
+      "text": "Excellent! I can confirm on my end as well - all metrics are back to normal. I'll keep monitoring for the next hour to ensure stability. Is there anything else I can help you with?"
+    },
+    {
+      "role": "user",
+      "text": "Good. Let me know if you need anything else from me for the post-mortem."
+    }
+  ],
+  "resolution_time_minutes": 32,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

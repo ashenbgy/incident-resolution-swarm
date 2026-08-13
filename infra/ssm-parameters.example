@@ -1,0 +1,12 @@
+# Store values with AWS CLI; never commit their real contents.
+aws ssm put-parameter --name /zuucrew/prod/s3-bucket --type String --value BUCKET --overwrite
+aws ssm put-parameter --name /zuucrew/prod/qdrant-url --type String --value URL --overwrite
+aws ssm put-parameter --name /zuucrew/prod/qdrant-api-key --type SecureString --value KEY --overwrite
+aws ssm put-parameter --name /zuucrew/prod/openai-api-key --type SecureString --value KEY --overwrite
+aws ssm put-parameter --name /zuucrew/prod/langfuse-public-key --type SecureString --value KEY --overwrite
+aws ssm put-parameter --name /zuucrew/prod/langfuse-secret-key --type SecureString --value KEY --overwrite
+aws ssm put-parameter --name /zuucrew/prod/langfuse-host --type String --value https://cloud.langfuse.com --overwrite
+aws ssm put-parameter --name /zuucrew/prod/livekit-url --type String --value URL --overwrite
+aws ssm put-parameter --name /zuucrew/prod/livekit-api-key --type SecureString --value KEY --overwrite
+aws ssm put-parameter --name /zuucrew/prod/livekit-api-secret --type SecureString --value SECRET --overwrite
+aws ssm put-parameter --name /zuucrew/prod/distillation-model --type String --value gpt-4o-mini --overwrite

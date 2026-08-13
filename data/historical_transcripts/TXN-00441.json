@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00441",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0652",
+  "agent_id": "EMP-0171",
+  "user_tone": "indirect",
+  "agent_style": "dismissive",
+  "conversation_length": 8,
+  "timestamp": "2024-03-17T16:59:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey so um, I've been trying to connect to the VPN since like 8 AM and it keeps timing out? I'm not sure if it's my internet or the server or what. I restarted my router and everything but it's still not working..."
+    },
+    {
+      "role": "agent",
+      "text": "Yeah, what's the issue?"
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "user",
+      "text": "Oh and I should mention, it's not just me. Like my colleague next to me has the same problem and I think a few other people on the team too?"
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "agent",
+      "text": "Reset your account. Password synced. Try logging in."
+    },
+    {
+      "role": "agent",
+      "text": "Good. Closing ticket. Let us know if it breaks again."
+    },
+    {
+      "role": "user",
+      "text": "Perfect, I really appreciate you taking the time to explain everything too. That was really helpful!"
+    }
+  ],
+  "resolution_time_minutes": 13,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

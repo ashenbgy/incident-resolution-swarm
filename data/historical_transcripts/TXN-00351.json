@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00351",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0414",
+  "agent_id": "EMP-0682",
+  "user_tone": "indirect",
+  "agent_style": "professional",
+  "conversation_length": 13,
+  "timestamp": "2024-05-24T17:58:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hi, so after the Windows update that got pushed last week my webcam just disappeared? Like it's not showing up in Device Manager at all. I tried the troubleshooter thing and rolling back the driver but nothing worked..."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reporting this. I'll investigate immediately. Can you confirm your employee ID for me?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "user",
+      "text": "Yeah so I already tried restarting my computer and clearing the browser cache and stuff but it didn't help. I also tried from my phone and same thing..."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "agent",
+      "text": "I thought I found the issue - it looked like a configuration mismatch - but after testing, the problem persists. Let me try a different approach."
+    },
+    {
+      "role": "user",
+      "text": "I don't want to be difficult but is there maybe someone else who could also look at this? Just to speed things up?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "agent",
+      "text": "I've ordered a replacement keyboard for you. Since you mentioned the spacebar specifically, this is likely a mechanical failure rather than a software issue. I've allocated a Logitech MX Keys from our inventory (asset tag KB-3921). You can pick it up from the IT desk on the 3rd floor right now, or I can have it delivered to your desk within the hour. Which would you prefer?"
+    },
+    {
+      "role": "user",
+      "text": "Okay so I just tested it and it looks like it's working? Yeah the response times are back to normal I think!"
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "user",
+      "text": "Oh great, thanks so much for all your help! Sorry for being a pain about it. Have a good rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 29,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

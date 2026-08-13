@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00683",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0481",
+  "agent_id": "EMP-0740",
+  "user_tone": "direct",
+  "agent_style": "professional",
+  "conversation_length": 18,
+  "timestamp": "2024-06-22T19:00:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Can't access the internal wiki. Getting 403. I need the runbook for the Redis failover procedure."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reporting this. I'll investigate immediately. Can you confirm your employee ID for me?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "user",
+      "text": "I've already tried restarting. Didn't help. Also cleared cache."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "user",
+      "text": "I've already tried restarting. Didn't help. Also cleared cache."
+    },
+    {
+      "role": "agent",
+      "text": "Okay, so my first hypothesis was incorrect. The service restart didn't resolve it. There's something more fundamental going on here. Let me escalate to L2."
+    },
+    {
+      "role": "user",
+      "text": "It's been 15 minutes. What's the status?"
+    },
+    {
+      "role": "agent",
+      "text": "I apologize for the delay. I know this is frustrating. I've identified a different approach that should resolve this more quickly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "This is blocking 3 other tasks. Every minute counts."
+    },
+    {
+      "role": "agent",
+      "text": "Quick update: I've narrowed it down to a configuration issue. Applying the fix now. Should be resolved within 3-4 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "I've resolved this. The issue was that your Active Directory account had a stale Kerberos ticket that was conflicting with the new password. I've purged the old tickets, reset your account lockout counter, and forced a password sync across all integrated services. Your new password should now work everywhere - Jenkins, Grafana, SSO, and the wiki. Please try logging in now."
+    },
+    {
+      "role": "user",
+      "text": "Let me test... yes, it's working now. Confirmed."
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "agent",
+      "text": "To prevent recurrence, I've implemented three changes: 1) Added a monitoring alert for early detection, 2) Updated the deployment checklist, and 3) Added a circuit breaker to prevent cascade failures."
+    },
+    {
+      "role": "user",
+      "text": "Thanks. Close the ticket."
+    }
+  ],
+  "resolution_time_minutes": 17,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}

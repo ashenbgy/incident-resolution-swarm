@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00443",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0141",
+  "agent_id": "EMP-0223",
+  "user_tone": "direct",
+  "agent_style": "filler_heavy",
+  "conversation_length": 8,
+  "timestamp": "2024-07-18T22:38:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "API gateway returning 503 errors for approximately 15% of requests. It's random - no pattern by endpoint or user. Started 30 minutes ago."
+    },
+    {
+      "role": "agent",
+      "text": "Hey! So, uh, I got your ticket. Let me, um, see what's happening on our end. One moment..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "I last had access yesterday at around 4 PM. It broke sometime overnight."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "agent",
+      "text": "So I found the, uh, memory leak. It's in the UserSessionCache - there's a HashMap that, um, never evicts entries. Over 6 hours it accumulated like, uh, 847,000 sessions taking up 3.2GB. I'm deploying a, you know, hotfix that adds a TTL and max size. Rolling restart is, um, in progress. Should stabilize in about 10 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "user",
+      "text": "Appreciated. Make sure this is documented so it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 21,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

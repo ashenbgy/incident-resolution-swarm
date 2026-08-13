@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00193",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0194",
+  "agent_id": "EMP-0297",
+  "user_tone": "slang",
+  "agent_style": "professional",
+  "conversation_length": 8,
+  "timestamp": "2024-12-25T21:03:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "elasticsearch disks almost full gonna go read-only soon \ud83d\udc80 two nodes at 95%"
+    },
+    {
+      "role": "agent",
+      "text": "Hi there! I can see your request. Let me look into this right away for you."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "was working yesterday afternoon. broke overnight. classic"
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "agent",
+      "text": "I've identified the root cause. The checkout API slowness is caused by a missing database index. The query that fetches user cart items is doing a full table scan on the `orders` table (12M rows) instead of using an index. I'm creating the index now: `CREATE INDEX CONCURRENTLY idx_orders_user_created ON orders(user_id, created_at)`. This is a non-blocking operation so there's no downtime. P95 latency should drop from 5.2 seconds back to under 200ms within 5 minutes as the query planner picks up the new index."
+    },
+    {
+      "role": "agent",
+      "text": "Perfect. I've verified the fix is stable. I'll schedule a brief post-mortem to ensure we prevent this from recurring. You'll receive a summary via email within 24 hours."
+    },
+    {
+      "role": "user",
+      "text": "legend. thanks g \ud83d\ude4f"
+    }
+  ],
+  "resolution_time_minutes": 23,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

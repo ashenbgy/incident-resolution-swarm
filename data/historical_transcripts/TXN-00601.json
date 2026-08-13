@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00601",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0260",
+  "agent_id": "EMP-0340",
+  "user_tone": "indirect",
+  "agent_style": "dismissive",
+  "conversation_length": 8,
+  "timestamp": "2024-07-31T00:43:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey, so my mouse has been doing this really annoying thing where when I single-click it registers as a double-click? Like I'll try to select a file and it opens it instead. It's been happening more and more frequently..."
+    },
+    {
+      "role": "agent",
+      "text": "Yeah, what's the issue?"
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "user",
+      "text": "So the error message is something like 'HTTP 403 Forbidden'? I'm not sure if I'm reading it right. It started maybe since yesterday or so?"
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "agent",
+      "text": "Laptop refresh approved. New one in 5 days."
+    },
+    {
+      "role": "agent",
+      "text": "Good. Closing ticket. Let us know if it breaks again."
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 17,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

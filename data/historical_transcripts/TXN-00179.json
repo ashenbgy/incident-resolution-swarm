@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00179",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0540",
+  "agent_id": "EMP-0411",
+  "user_tone": "direct",
+  "agent_style": "dismissive",
+  "conversation_length": 8,
+  "timestamp": "2024-03-30T23:52:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Need RAM upgrade from 16GB to 32GB. Machine freezes daily when running our dev stack."
+    },
+    {
+      "role": "agent",
+      "text": "Got it. One sec."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "user",
+      "text": "The server name is prod-web-01. It's in us-east-1."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "agent",
+      "text": "Laptop refresh approved. New one in 5 days."
+    },
+    {
+      "role": "agent",
+      "text": "Good. Closing ticket. Let us know if it breaks again."
+    },
+    {
+      "role": "user",
+      "text": "Appreciated. Make sure this is documented so it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 17,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

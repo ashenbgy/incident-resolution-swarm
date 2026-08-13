@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00213",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0008",
+  "agent_id": "EMP-0546",
+  "user_tone": "direct",
+  "agent_style": "dismissive",
+  "conversation_length": 13,
+  "timestamp": "2024-06-24T23:58:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Elasticsearch cluster went yellow. Two data nodes are at 95% disk. If they hit 100%, the cluster will go read-only."
+    },
+    {
+      "role": "agent",
+      "text": "Okay. Let me check."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "user",
+      "text": "I last had access yesterday at around 4 PM. It broke sometime overnight."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "agent",
+      "text": "That wasn't it. Let me try something else."
+    },
+    {
+      "role": "user",
+      "text": "Is there someone more senior who can look at this?"
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "agent",
+      "text": "Missing index on the orders table. Adding it now. Should be fast again in 5 minutes."
+    },
+    {
+      "role": "user",
+      "text": "Confirmed working. Thank you."
+    },
+    {
+      "role": "agent",
+      "text": "All good. Ticket closed."
+    },
+    {
+      "role": "user",
+      "text": "Appreciated. Make sure this is documented so it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 35,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

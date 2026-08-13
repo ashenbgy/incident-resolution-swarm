@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00576",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0206",
+  "agent_id": "EMP-0613",
+  "user_tone": "indirect",
+  "agent_style": "technical",
+  "conversation_length": 8,
+  "timestamp": "2024-08-31T21:27:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "So I've noticed that everyone else on my team has two monitors and I'm still on one? I didn't want to be that person who complains but honestly it's really slowing me down when I need to reference docs while coding..."
+    },
+    {
+      "role": "agent",
+      "text": "Understood. Querying Grafana dashboards and Elasticsearch logs for the relevant timeframe."
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "user",
+      "text": "So the error message is something like 'ECONNREFUSED 127.0.0.1:5432'? I'm not sure if I'm reading it right. It started maybe about 15 minutes or so?"
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed LCD panel failure (IPS panel degradation pattern - spreading dead pixel cluster indicates backlight bleed into liquid crystal layer). Created JIRA HW-4892. Compatible panel: LG LP140QH2-SPB1 (2560x1440 IPS). In stock: 3 units. Technician ETA: tomorrow 10:00-12:00. Repair procedure: ~45 min (disassemble bezel, disconnect LVDS cable, swap panel, reassemble, calibrate). Temporary 24\" monitor available from inventory if needed today."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "user",
+      "text": "Oh great, thanks so much for all your help! Sorry for being a pain about it. Have a good rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 20,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 3
+}

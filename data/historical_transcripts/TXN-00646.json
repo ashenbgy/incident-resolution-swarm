@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00646",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0480",
+  "agent_id": "EMP-0007",
+  "user_tone": "direct",
+  "agent_style": "filler_heavy",
+  "conversation_length": 18,
+  "timestamp": "2024-11-08T09:31:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "CRITICAL: RabbitMQ cluster split-brain. Two partitions formed. Messages in one partition are invisible to the other. Order processing has stopped."
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Okay so, um, I see your request here. Let me just, uh, check a few things. Bear with me for a sec..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "user",
+      "text": "It's affecting my entire team, not just me. At least 5 people have the same issue."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "I last had access yesterday at around 4 PM. It broke sometime overnight."
+    },
+    {
+      "role": "agent",
+      "text": "So, uh, I was looking at the wrong thing I think. The, um, the error is actually coming from a different component. Let me, you know, redirect my investigation..."
+    },
+    {
+      "role": "user",
+      "text": "Is there someone more senior who can look at this?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm, um, really sorry about the wait. I know this is frustrating. I've, uh, found a different approach that should work better."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "user",
+      "text": "My manager is asking for a status. What do I tell them?"
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, quick update for you. I've, uh, found what's causing this and I'm working on the fix now. Should be, you know, about 5 more minutes or so. Getting closer!"
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, this is definitely critical. I can confirm that Redis is, uh, out of memory. The problem is that the eviction policy is set to, um, 'noeviction' which means when it fills up it just, you know, rejects everything instead of clearing old stuff. So what I'm doing is, uh, first killing the OOM process, then changing the policy to, um, allkeys-lru which will let it evict old keys, and then restarting. It should, uh, come back in about 90 seconds. The error rate should, you know, start dropping right after that. The root cause is that, um, someone changed this config during maintenance last week and it wasn't, uh, caught in review."
+    },
+    {
+      "role": "user",
+      "text": "Confirmed working. Thank you."
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "agent",
+      "text": "And I've, um, updated our runbook with all the steps I took today. So if this happens again, you know, anyone on the team can fix it quickly without having to, uh, figure it all out from scratch."
+    },
+    {
+      "role": "user",
+      "text": "Appreciated. Make sure this is documented so it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 42,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}

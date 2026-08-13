@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00234",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0356",
+  "agent_id": "EMP-0494",
+  "user_tone": "slang",
+  "agent_style": "filler_heavy",
+  "conversation_length": 8,
+  "timestamp": "2024-10-21T10:29:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "jenkins broke after the password change thing. ur security broke ur own ci bro \ud83d\udc80"
+    },
+    {
+      "role": "agent",
+      "text": "Hey! So, uh, I got your ticket. Let me, um, see what's happening on our end. One moment..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "user",
+      "text": "error says 'OOMKilled'. been like this for since this morning lol"
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, I figured it out. Your account was, uh, accidentally flagged by a security scan that ran last night. It, you know, flags accounts without recent activity and yours got caught up in it. So I've, um, removed you from the deny list and added you to the right group. You should be able to, uh, connect now. I also whitelisted you so it won't, you know, happen again."
+    },
+    {
+      "role": "agent",
+      "text": "Oh great! Yeah I can, um, confirm on my end too - all the metrics are, you know, back to normal. I'll keep, uh, monitoring for a while just to make sure it stays stable. Is there, um, anything else I can help with?"
+    },
+    {
+      "role": "user",
+      "text": "ur a lifesaver fr fr. appreciate it"
+    }
+  ],
+  "resolution_time_minutes": 10,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

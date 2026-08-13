@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00300",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0245",
+  "agent_id": "EMP-0682",
+  "user_tone": "indirect",
+  "agent_style": "filler_heavy",
+  "conversation_length": 18,
+  "timestamp": "2024-07-24T09:37:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey there, so the merchandising team is asking why new products aren't showing up in search? They added a bunch of stuff this morning and customers can't find them. I checked and the indexing seems to be really behind..."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Right, so, um, I'm going to look into this for you. Just, uh, let me get the right tools open here..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "user",
+      "text": "I think it was working yesterday afternoon? Like around 4 or 5 PM I was using it fine. Then this morning it just... wasn't working anymore."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "user",
+      "text": "Oh and I should mention, it's not just me. Like my colleague next to me has the same problem and I think a few other people on the team too?"
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, my first idea didn't work. I tried, uh, restarting the service but the problem is still there. So it must be, you know, something deeper. Let me, um, check something else..."
+    },
+    {
+      "role": "user",
+      "text": "I don't want to be difficult but is there maybe someone else who could also look at this? Just to speed things up?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm, um, really sorry about the wait. I know this is frustrating. I've, uh, found a different approach that should work better."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "user",
+      "text": "Hey so I don't want to keep bothering you but this is blocking a bunch of other stuff I need to do today..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, quick update for you. I've, uh, found what's causing this and I'm working on the fix now. Should be, you know, about 5 more minutes or so. Getting closer!"
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, the issue on prod-web-02 is a, uh, log rotation cron that spawned like 47 gzip processes at once. Each one is eating CPU. I'm, you know, killing them all now. CPU should drop, um, immediately. I'm also fixing the cron config to, uh, limit it to 2 processes at a time so this doesn't, you know, happen again."
+    },
+    {
+      "role": "user",
+      "text": "Oh let me try... okay yeah it seems to be working now! That's great!"
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "agent",
+      "text": "And I've, um, updated our runbook with all the steps I took today. So if this happens again, you know, anyone on the team can fix it quickly without having to, uh, figure it all out from scratch."
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 43,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

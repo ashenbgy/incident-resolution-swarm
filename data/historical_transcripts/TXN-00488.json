@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00488",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0405",
+  "agent_id": "EMP-0515",
+  "user_tone": "indirect",
+  "agent_style": "professional",
+  "conversation_length": 8,
+  "timestamp": "2025-03-07T15:19:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey, so my MFA app is showing codes but when I put them in they don't work? Like I've tried waiting for a new code and entering it immediately but it still says invalid. Maybe the clock is off or something? I'm not really sure how to fix that..."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reporting this. I'll investigate immediately. Can you confirm your employee ID for me?"
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "I think it was working yesterday afternoon? Like around 4 or 5 PM I was using it fine. Then this morning it just... wasn't working anymore."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "agent",
+      "text": "I've identified the issue. Your VPN session had a stale token from a previous connection that wasn't properly terminated. I've cleared the stale session from the RADIUS server and reset your client certificate. Please disconnect your VPN client completely, wait 10 seconds, and reconnect. The new session should establish within 30 seconds. I've also set a 24-hour session timeout to prevent this from happening again."
+    },
+    {
+      "role": "agent",
+      "text": "Perfect. I've verified the fix is stable. I'll schedule a brief post-mortem to ensure we prevent this from recurring. You'll receive a summary via email within 24 hours."
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 7,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

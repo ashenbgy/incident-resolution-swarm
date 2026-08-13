@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00035",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0313",
+  "agent_id": "EMP-0509",
+  "user_tone": "indirect",
+  "agent_style": "filler_heavy",
+  "conversation_length": 18,
+  "timestamp": "2024-10-19T19:12:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Um hi, so I've been trying to get into Grafana all morning and it keeps saying I don't have permission? My colleague sitting next to me can access it fine so I'm not sure what's different about my account..."
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Okay so, um, I see your request here. Let me just, uh, check a few things. Bear with me for a sec..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "user",
+      "text": "The server is, um, let me look... I think it's prod-cache-01? In eu-west-1 if that helps?"
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "user",
+      "text": "Oh and I should mention, it's not just me. Like my colleague next to me has the same problem and I think a few other people on the team too?"
+    },
+    {
+      "role": "agent",
+      "text": "So, uh, I was looking at the wrong thing I think. The, um, the error is actually coming from a different component. Let me, you know, redirect my investigation..."
+    },
+    {
+      "role": "user",
+      "text": "So I have this meeting coming up in about 30 minutes and I kind of need this to be working by then... is that possible?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm, um, really sorry about the wait. I know this is frustrating. I've, uh, found a different approach that should work better."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "Hey so I don't want to keep bothering you but this is blocking a bunch of other stuff I need to do today..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, good news - I've narrowed it down. It's a, uh, configuration thing. I'm applying the fix right now. Should be, you know, resolved in like 3 or 4 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, I figured it out. Your account was, uh, accidentally flagged by a security scan that ran last night. It, you know, flags accounts without recent activity and yours got caught up in it. So I've, um, removed you from the deny list and added you to the right group. You should be able to, uh, connect now. I also whitelisted you so it won't, you know, happen again."
+    },
+    {
+      "role": "user",
+      "text": "Okay so I just tested it and it looks like it's working? Yeah the response times are back to normal I think!"
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "agent",
+      "text": "Oh and also, um, I've added a monitoring alert so that if this, you know, starts happening again we'll catch it much earlier. Like before it actually, uh, impacts anyone."
+    },
+    {
+      "role": "user",
+      "text": "Oh great, thanks so much for all your help! Sorry for being a pain about it. Have a good rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 20,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}

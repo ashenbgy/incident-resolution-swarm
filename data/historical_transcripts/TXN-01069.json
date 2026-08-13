@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-01069",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0355",
+  "agent_id": "EMP-0458",
+  "user_tone": "rude",
+  "agent_style": "professional",
+  "conversation_length": 18,
+  "timestamp": "2024-11-26T02:58:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "AUTH IS DOWN. ZERO REPLICAS. 100% OF USERS LOCKED OUT. How does a critical service have NO redundancy? This is NEGLIGENCE."
+    },
+    {
+      "role": "agent",
+      "text": "Good day! I've received your ticket and I'm prioritizing it now. Let me check our systems."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "It's not just me, it's my ENTIRE TEAM. 5+ people affected. This is a systemic failure, not a user error."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "The server is prod-cache-01 in eu-west-1. This information is in the ticket. Did you even read it?"
+    },
+    {
+      "role": "agent",
+      "text": "I thought I found the issue - it looked like a configuration mismatch - but after testing, the problem persists. Let me try a different approach."
+    },
+    {
+      "role": "user",
+      "text": "I have a meeting in 30 minutes. If this isn't fixed by then, I'm going to your manager."
+    },
+    {
+      "role": "agent",
+      "text": "I apologize for the delay. I know this is frustrating. I've identified a different approach that should resolve this more quickly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "25 MINUTES. My manager is on my back. Give me an ETA or I'm escalating to the CTO."
+    },
+    {
+      "role": "agent",
+      "text": "Status update: The fix is being deployed. It's a rolling update so there will be zero downtime. You should see improvement within 2-3 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "CRITICAL INCIDENT - AUTH SERVICE:\n1. Confirmed: auth-api pods OOMKilled (memory limit: 512MB, actual usage peaked at 1.2GB before kernel kill).\n2. Zero replicas currently running. 100% of authentication requests failing.\n3. IMMEDIATE ACTIONS:\n   - Scaling to 4 replicas with increased memory limit: `kubectl set resources deployment auth-api -c auth --limits=memory=2Gi`\n   - `kubectl scale deployment auth-api --replicas=4`\n   - Pods should be healthy within 45 seconds.\n4. ROOT CAUSE: The auth service loads the entire user permission matrix into memory on startup. With our recent user growth (50K -> 75K users), this now exceeds 512MB.\n5. PERMANENT FIX NEEDED: Lazy-load permissions or use Redis-backed permission cache. Filing engineering ticket."
+    },
+    {
+      "role": "user",
+      "text": "Working. But I want a post-mortem on why this took so long."
+    },
+    {
+      "role": "agent",
+      "text": "Perfect. I've verified the fix is stable. I'll schedule a brief post-mortem to ensure we prevent this from recurring. You'll receive a summary via email within 24 hours."
+    },
+    {
+      "role": "agent",
+      "text": "As a preventive measure, I've also added a monitoring alert that will trigger if this metric exceeds the threshold again. This way we'll catch it before it impacts users next time."
+    },
+    {
+      "role": "user",
+      "text": "About time. I expect a post-mortem and a plan to prevent this. This was unacceptable."
+    }
+  ],
+  "resolution_time_minutes": 39,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}

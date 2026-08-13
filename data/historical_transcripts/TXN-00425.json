@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00425",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0054",
+  "agent_id": "EMP-0196",
+  "user_tone": "indirect",
+  "agent_style": "filler_heavy",
+  "conversation_length": 8,
+  "timestamp": "2025-03-03T04:36:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey, so I changed my password yesterday because it expired and now Jenkins won't let me in? Like it accepts my old password on some things but not others and I'm really confused about what's going on..."
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Okay so, um, I see your request here. Let me just, uh, check a few things. Bear with me for a sec..."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "user",
+      "text": "I think it was working yesterday afternoon? Like around 4 or 5 PM I was using it fine. Then this morning it just... wasn't working anymore."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I found the problem. It was, uh, a stale VPN session that wasn't properly, you know, terminated from your last connection. So what I've done is, um, I've cleared that from the RADIUS server and, uh, reset your client certificate. So if you, you know, disconnect completely and wait like 10 seconds and then reconnect, it should, um, it should work now. I also set a, uh, a timeout so this hopefully won't happen again."
+    },
+    {
+      "role": "agent",
+      "text": "Oh great! Yeah I can, um, confirm on my end too - all the metrics are, you know, back to normal. I'll keep, uh, monitoring for a while just to make sure it stays stable. Is there, um, anything else I can help with?"
+    },
+    {
+      "role": "user",
+      "text": "Perfect, I really appreciate you taking the time to explain everything too. That was really helpful!"
+    }
+  ],
+  "resolution_time_minutes": 9,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

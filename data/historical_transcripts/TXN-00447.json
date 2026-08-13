@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00447",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0673",
+  "agent_id": "EMP-0012",
+  "user_tone": "direct",
+  "agent_style": "professional",
+  "conversation_length": 13,
+  "timestamp": "2025-04-17T08:47:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Mouse left-click is double-clicking on single clicks. Makes everything unusable. Need replacement ASAP."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reaching out to Zuu Crew AI IT Support. I'll be happy to help you with this. Let me pull up your account details."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "user",
+      "text": "It's affecting my entire team, not just me. At least 5 people have the same issue."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "agent",
+      "text": "I thought I found the issue - it looked like a configuration mismatch - but after testing, the problem persists. Let me try a different approach."
+    },
+    {
+      "role": "user",
+      "text": "This is taking too long. Can you escalate this?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "agent",
+      "text": "I've diagnosed the docking station issue. The USB-C port failure on CalDigit docks is a known issue with firmware versions below 1.4.0. I checked your dock's asset record and it's on firmware 1.2.3. I have two options: 1) I can flash the firmware update which may fix it (takes 15 minutes), or 2) I can replace it with a new unit that already has the latest firmware. Which would you prefer?"
+    },
+    {
+      "role": "user",
+      "text": "Let me test... yes, it's working now. Confirmed."
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "user",
+      "text": "Good. Let me know if you need anything else from me for the post-mortem."
+    }
+  ],
+  "resolution_time_minutes": 26,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

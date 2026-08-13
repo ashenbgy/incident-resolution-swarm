@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00271",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0648",
+  "agent_id": "EMP-0116",
+  "user_tone": "rude",
+  "agent_style": "dismissive",
+  "conversation_length": 18,
+  "timestamp": "2024-04-15T16:32:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Spacebar is DEAD. I reported this yesterday. Still no replacement. I'm literally copy-pasting spaces to type. This is beyond ridiculous."
+    },
+    {
+      "role": "agent",
+      "text": "Okay. Let me check."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "user",
+      "text": "YES I've already restarted. YES I've cleared cache. I'm not an idiot. The problem is on YOUR end."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "user",
+      "text": "The server is prod-api-01 in ap-south-1. This information is in the ticket. Did you even read it?"
+    },
+    {
+      "role": "agent",
+      "text": "That wasn't it. Let me try something else."
+    },
+    {
+      "role": "user",
+      "text": "It's been 15 MINUTES. Are you actually doing anything or just sitting there?"
+    },
+    {
+      "role": "agent",
+      "text": "Sorry about that. Trying something else."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "user",
+      "text": "I've been more patient than most people would be. Fix this NOW or get someone who can."
+    },
+    {
+      "role": "agent",
+      "text": "Still working on it. Almost there."
+    },
+    {
+      "role": "agent",
+      "text": "Laptop refresh approved. New one in 5 days."
+    },
+    {
+      "role": "user",
+      "text": "Working. But I want a post-mortem on why this took so long."
+    },
+    {
+      "role": "agent",
+      "text": "All good. Ticket closed."
+    },
+    {
+      "role": "agent",
+      "text": "Added an alert so we catch it earlier next time."
+    },
+    {
+      "role": "user",
+      "text": "About time. I expect a post-mortem and a plan to prevent this. This was unacceptable."
+    }
+  ],
+  "resolution_time_minutes": 27,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 3
+}

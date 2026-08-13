@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00334",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0512",
+  "agent_id": "EMP-0078",
+  "user_tone": "rude",
+  "agent_style": "technical",
+  "conversation_length": 18,
+  "timestamp": "2024-02-17T08:07:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "There's a MEMORY LEAK that's been growing for 6 HOURS. The service will crash within the hour. Why wasn't this caught by monitoring? What are we paying for Datadog for?"
+    },
+    {
+      "role": "agent",
+      "text": "Roger. Checking the observability stack. Give me 30 seconds to correlate the data."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "user",
+      "text": "YES I've already restarted. YES I've cleared cache. I'm not an idiot. The problem is on YOUR end."
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "user",
+      "text": "The error says 'ETIMEDOUT'. It's been like this for 2 hours. Would've been nice if your monitoring caught it BEFORE I had to report it."
+    },
+    {
+      "role": "agent",
+      "text": "Thought it was a network policy blocking traffic. Verified with `kubectl get networkpolicies -A` - no relevant policies. Must be at the application or infrastructure layer."
+    },
+    {
+      "role": "user",
+      "text": "It's been 15 MINUTES. Are you actually doing anything or just sitting there?"
+    },
+    {
+      "role": "agent",
+      "text": "Apologies for the false start. Revised hypothesis based on new data. Proceeding with alternative fix."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2 SRE. Paging on-call: @sre-oncall. Sharing diagnostic data via incident channel #inc-768."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "user",
+      "text": "I've been more patient than most people would be. Fix this NOW or get someone who can."
+    },
+    {
+      "role": "agent",
+      "text": "Progress: root cause identified (see above). Fix deployed to staging, verified. Now deploying to production via rolling update. Watching `kubectl rollout status deployment/$SERVICE` - 2/4 pods updated. ETA: 3 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: `UserSessionCache` class uses `ConcurrentHashMap<String, SessionObject>` with no eviction policy. After 6h uptime: 847,291 entries, RSS=3.8GB (heap dump analysis via `jmap -dump:live,format=b,file=/tmp/heap.hprof`). Fix in v2.3.2: replaced with Caffeine cache (`Caffeine.newBuilder().maximumSize(10000).expireAfterAccess(Duration.ofHours(1)).build()`). Deploying via rolling update: `kubectl rollout restart deployment/user-service`. Monitoring RSS via Prometheus `process_resident_memory_bytes`."
+    },
+    {
+      "role": "user",
+      "text": "Yeah it's back. But this better not happen again."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "agent",
+      "text": "Preventive measures deployed: 1) Prometheus alert rule: `rate(http_requests_total{status=~'5..'}[5m]) > 0.05` (fires at 5% error rate). 2) Added to CI integration tests. 3) Implemented circuit breaker pattern (Resilience4j, threshold=50%, wait=30s). 4) Updated runbook: `docs/runbooks/RB-047-connection-pool-exhaustion.md`."
+    },
+    {
+      "role": "user",
+      "text": "It works. But I'm still filing a complaint about the response time. This should have been fixed in 5 minutes, not 30."
+    }
+  ],
+  "resolution_time_minutes": 75,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}

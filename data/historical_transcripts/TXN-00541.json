@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00541",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0331",
+  "agent_id": "EMP-0282",
+  "user_tone": "indirect",
+  "agent_style": "filler_heavy",
+  "conversation_length": 18,
+  "timestamp": "2024-09-18T17:10:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey so um, I've been trying to connect to the VPN since like 8 AM and it keeps timing out? I'm not sure if it's my internet or the server or what. I restarted my router and everything but it's still not working..."
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Okay so, um, I see your request here. Let me just, uh, check a few things. Bear with me for a sec..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "Yeah so I already tried restarting my computer and clearing the browser cache and stuff but it didn't help. I also tried from my phone and same thing..."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "user",
+      "text": "Oh and I should mention, it's not just me. Like my colleague next to me has the same problem and I think a few other people on the team too?"
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, my first idea didn't work. I tried, uh, restarting the service but the problem is still there. So it must be, you know, something deeper. Let me, um, check something else..."
+    },
+    {
+      "role": "user",
+      "text": "So um, it's been a while now and I'm getting a bit worried because I have a deadline coming up... is there any update?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm, um, really sorry about the wait. I know this is frustrating. I've, uh, found a different approach that should work better."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "user",
+      "text": "So um, it's been quite a while now and my manager is asking me what's going on... do you have any kind of timeline I can give them?"
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, good news - I've narrowed it down. It's a, uh, configuration thing. I'm applying the fix right now. Should be, you know, resolved in like 3 or 4 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, I figured it out. Your account was, uh, accidentally flagged by a security scan that ran last night. It, you know, flags accounts without recent activity and yours got caught up in it. So I've, um, removed you from the deny list and added you to the right group. You should be able to, uh, connect now. I also whitelisted you so it won't, you know, happen again."
+    },
+    {
+      "role": "user",
+      "text": "Oh let me try... okay yeah it seems to be working now! That's great!"
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "agent",
+      "text": "And I've, um, updated our runbook with all the steps I took today. So if this happens again, you know, anyone on the team can fix it quickly without having to, uh, figure it all out from scratch."
+    },
+    {
+      "role": "user",
+      "text": "Oh great, thanks so much for all your help! Sorry for being a pain about it. Have a good rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 14,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}

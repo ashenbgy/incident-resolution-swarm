@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00789",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0532",
+  "agent_id": "EMP-0356",
+  "user_tone": "rude",
+  "agent_style": "filler_heavy",
+  "conversation_length": 18,
+  "timestamp": "2024-09-28T08:45:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Database connection pool is at 98%. If it hits 100 everything cascades. This is a TICKING TIME BOMB. Why is nobody monitoring this?"
+    },
+    {
+      "role": "agent",
+      "text": "Hey! So, uh, I got your ticket. Let me, um, see what's happening on our end. One moment..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "user",
+      "text": "It was working YESTERDAY. It broke OVERNIGHT. Which means YOUR team broke it during maintenance."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "user",
+      "text": "It's not just me, it's my ENTIRE TEAM. 5+ people affected. This is a systemic failure, not a user error."
+    },
+    {
+      "role": "agent",
+      "text": "So, uh, I was looking at the wrong thing I think. The, um, the error is actually coming from a different component. Let me, you know, redirect my investigation..."
+    },
+    {
+      "role": "user",
+      "text": "I have a meeting in 30 minutes. If this isn't fixed by then, I'm going to your manager."
+    },
+    {
+      "role": "agent",
+      "text": "I'm, um, really sorry about the wait. I know this is frustrating. I've, uh, found a different approach that should work better."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "I've been more patient than most people would be. Fix this NOW or get someone who can."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, good news - I've narrowed it down. It's a, uh, configuration thing. I'm applying the fix right now. Should be, you know, resolved in like 3 or 4 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I found the problem. It's a, uh, missing database index. The query that fetches cart items is doing a, you know, full table scan on like 12 million rows instead of using an index. So I'm, um, creating the index now. It's a, uh, concurrent operation so there's no downtime. The latency should, you know, come back down to normal in about 5 minutes once the, um, query planner picks up the new index."
+    },
+    {
+      "role": "user",
+      "text": "Yeah it's back. But this better not happen again."
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "agent",
+      "text": "Oh and also, um, I've added a monitoring alert so that if this, you know, starts happening again we'll catch it much earlier. Like before it actually, uh, impacts anyone."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 63,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 1
+}

@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00884",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0359",
+  "agent_id": "EMP-0504",
+  "user_tone": "rude",
+  "agent_style": "professional",
+  "conversation_length": 13,
+  "timestamp": "2025-02-15T07:16:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "This mouse has been double-clicking for a WEEK. I reported it. Nothing happened. A $20 mouse. You can't even replace a $20 mouse in a week?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi there! I can see your request. Let me look into this right away for you."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "It's not just me, it's my ENTIRE TEAM. 5+ people affected. This is a systemic failure, not a user error."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "agent",
+      "text": "I apologize - I was looking at the wrong time window in the logs. Let me re-examine with the correct timestamps."
+    },
+    {
+      "role": "user",
+      "text": "ESCALATE THIS. NOW. You clearly don't know how to fix it."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "agent",
+      "text": "I've approved your monitor request. Based on your role and the design work you're doing, I'm allocating a Dell U2723QE (27-inch, 4K, USB-C with 90W power delivery). This is our standard for design roles. I've submitted the purchase order (PO-7834) and it should ship from our vendor within 2 business days. I'll send you the tracking number once it ships. Your current monitor will be returned to inventory."
+    },
+    {
+      "role": "user",
+      "text": "Working. But I want a post-mortem on why this took so long."
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 31,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 1
+}

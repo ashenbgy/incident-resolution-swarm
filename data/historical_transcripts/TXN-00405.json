@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00405",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0720",
+  "agent_id": "EMP-0525",
+  "user_tone": "polite",
+  "agent_style": "professional",
+  "conversation_length": 8,
+  "timestamp": "2024-04-09T14:30:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hi there! I was wondering if there's a possibility of getting a second monitor? I've noticed it would really help with my workflow. I completely understand if there are budget constraints."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reaching out to Zuu Crew AI IT Support. I'll be happy to help you with this. Let me pull up your account details."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "I believe it was last working yesterday afternoon, around 4 PM. Something must have changed overnight."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "agent",
+      "text": "I've diagnosed the docking station issue. The USB-C port failure on CalDigit docks is a known issue with firmware versions below 1.4.0. I checked your dock's asset record and it's on firmware 1.2.3. I have two options: 1) I can flash the firmware update which may fix it (takes 15 minutes), or 2) I can replace it with a new unit that already has the latest firmware. Which would you prefer?"
+    },
+    {
+      "role": "agent",
+      "text": "Perfect. I've verified the fix is stable. I'll schedule a brief post-mortem to ensure we prevent this from recurring. You'll receive a summary via email within 24 hours."
+    },
+    {
+      "role": "user",
+      "text": "That's perfect, thank you! I'm very grateful for how thoroughly you handled this. Please don't hesitate to reach out if you need anything from me."
+    }
+  ],
+  "resolution_time_minutes": 13,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

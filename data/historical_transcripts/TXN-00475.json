@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00475",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0214",
+  "agent_id": "EMP-0228",
+  "user_tone": "slang",
+  "agent_style": "technical",
+  "conversation_length": 13,
+  "timestamp": "2024-04-12T05:18:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "prod-web-02 cpu at 94% and climbing lol health checks about to fail. were gonna lose a node"
+    },
+    {
+      "role": "agent",
+      "text": "Acknowledged. Pulling up Prometheus metrics and service logs for the affected components."
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "user",
+      "text": "server is prod-web-01 in us-east-1 if that helps"
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "agent",
+      "text": "Thought it was a network policy blocking traffic. Verified with `kubectl get networkpolicies -A` - no relevant policies. Must be at the application or infrastructure layer."
+    },
+    {
+      "role": "user",
+      "text": "is there someone else who can look at this lol"
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2 SRE. Paging on-call: @sre-oncall. Sharing diagnostic data via incident channel #inc-718."
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: `UserSessionCache` class uses `ConcurrentHashMap<String, SessionObject>` with no eviction policy. After 6h uptime: 847,291 entries, RSS=3.8GB (heap dump analysis via `jmap -dump:live,format=b,file=/tmp/heap.hprof`). Fix in v2.3.2: replaced with Caffeine cache (`Caffeine.newBuilder().maximumSize(10000).expireAfterAccess(Duration.ofHours(1)).build()`). Deploying via rolling update: `kubectl rollout restart deployment/user-service`. Monitoring RSS via Prometheus `process_resident_memory_bytes`."
+    },
+    {
+      "role": "user",
+      "text": "works now lol thanks fam"
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "user",
+      "text": "legend. thanks g \ud83d\ude4f"
+    }
+  ],
+  "resolution_time_minutes": 43,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 3
+}

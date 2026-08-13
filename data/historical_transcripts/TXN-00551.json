@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00551",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0016",
+  "agent_id": "EMP-0642",
+  "user_tone": "polite",
+  "agent_style": "dismissive",
+  "conversation_length": 15,
+  "timestamp": "2025-03-03T12:32:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hello! Some users are reporting intermittent 503 errors from the API. It seems to affect about 15% of requests randomly. I wanted to make sure you're aware. Would you be able to look into it?"
+    },
+    {
+      "role": "agent",
+      "text": "Yeah this is bad. On it. Give me a minute."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "user",
+      "text": "I'm concerned about potential data loss. Could you assess whether our backups are intact?"
+    },
+    {
+      "role": "agent",
+      "text": "Calm down. I'm on it."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "agent",
+      "text": "Deploying fix. Give it 3 minutes."
+    },
+    {
+      "role": "user",
+      "text": "I'm so sorry to keep checking in. My manager is asking for an update. Would you be able to give me a rough ETA?"
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "agent",
+      "text": "SMTP pool too small for the email volume. Increased it. Backlog draining now."
+    },
+    {
+      "role": "user",
+      "text": "Confirmed working! Thank you for resolving this so efficiently. I'm very grateful."
+    },
+    {
+      "role": "agent",
+      "text": "All good. Ticket closed."
+    },
+    {
+      "role": "agent",
+      "text": "Will do a post-mortem. You'll get the doc in a couple days."
+    },
+    {
+      "role": "user",
+      "text": "Thank you so much for all your help today! I really appreciate your patience and expertise. Have a wonderful rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 32,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

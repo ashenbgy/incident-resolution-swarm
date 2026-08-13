@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00919",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0616",
+  "agent_id": "EMP-0649",
+  "user_tone": "direct",
+  "agent_style": "professional",
+  "conversation_length": 8,
+  "timestamp": "2024-09-07T11:06:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "user-service memory usage has grown from 512MB to 3.8GB over the past 6 hours. Classic memory leak pattern. It'll OOM within the hour."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reporting this. I'll investigate immediately. Can you confirm your employee ID for me?"
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "I've already tried restarting. Didn't help. Also cleared cache."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "agent",
+      "text": "The search indexing delay is caused by a stuck Elasticsearch reindex task (task_id: xK4mB2nRQ). It's been running for 3 hours on a single thread and is only 12% complete. I'm cancelling it and restarting with `slices=auto` for parallel processing across all data nodes. The new reindex should complete in approximately 8 minutes. I'm also adding a monitoring alert for reindex tasks that exceed 30 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "user",
+      "text": "Thanks. Close the ticket."
+    }
+  ],
+  "resolution_time_minutes": 27,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

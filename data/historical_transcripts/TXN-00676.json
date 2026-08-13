@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00676",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0008",
+  "agent_id": "EMP-0266",
+  "user_tone": "rude",
+  "agent_style": "filler_heavy",
+  "conversation_length": 18,
+  "timestamp": "2024-09-28T02:16:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Your Windows update BROKE my webcam and now I can't join video calls. I have a client presentation tomorrow. Fix this or give me a replacement NOW."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Right, so, um, I'm going to look into this for you. Just, uh, let me get the right tools open here..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "user",
+      "text": "The error says 'HTTP 403 Forbidden'. It's been like this for 2 hours. Would've been nice if your monitoring caught it BEFORE I had to report it."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "YES I've already restarted. YES I've cleared cache. I'm not an idiot. The problem is on YOUR end."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I thought it was, uh, a permissions thing but actually looking at it more carefully it's, um, it's something else. Let me, you know, try a different approach here..."
+    },
+    {
+      "role": "user",
+      "text": "It's been 15 MINUTES. Are you actually doing anything or just sitting there?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm, um, really sorry about the wait. I know this is frustrating. I've, uh, found a different approach that should work better."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "user",
+      "text": "I've been more patient than most people would be. Fix this NOW or get someone who can."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, quick update for you. I've, uh, found what's causing this and I'm working on the fix now. Should be, you know, about 5 more minutes or so. Getting closer!"
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, I've approved your monitor request. Based on, uh, your role and the design work, I'm getting you a Dell U2723QE which is, you know, 27 inches, 4K, USB-C. It's our, um, standard for design roles. I've submitted the, uh, purchase order and it should ship in like 2 days. I'll, you know, send you the tracking number when it does."
+    },
+    {
+      "role": "user",
+      "text": "Fine. It's working now. Took long enough."
+    },
+    {
+      "role": "agent",
+      "text": "Oh great! Yeah I can, um, confirm on my end too - all the metrics are, you know, back to normal. I'll keep, uh, monitoring for a while just to make sure it stays stable. Is there, um, anything else I can help with?"
+    },
+    {
+      "role": "agent",
+      "text": "And I've, um, updated our runbook with all the steps I took today. So if this happens again, you know, anyone on the team can fix it quickly without having to, uh, figure it all out from scratch."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 40,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

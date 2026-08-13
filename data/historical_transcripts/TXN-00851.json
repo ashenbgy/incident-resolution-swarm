@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00851",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0040",
+  "agent_id": "EMP-0412",
+  "user_tone": "indirect",
+  "agent_style": "professional",
+  "conversation_length": 8,
+  "timestamp": "2025-03-29T07:20:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey there, so the merchandising team is asking why new products aren't showing up in search? They added a bunch of stuff this morning and customers can't find them. I checked and the indexing seems to be really behind..."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reaching out to Zuu Crew AI IT Support. I'll be happy to help you with this. Let me pull up your account details."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "Oh and I should mention, it's not just me. Like my colleague next to me has the same problem and I think a few other people on the team too?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "agent",
+      "text": "Found the issue on prod-web-02. A log rotation cron job spawned 47 parallel gzip processes at once (the `--max-procs` flag was missing from the xargs command). Each gzip process is consuming 2% CPU. I'm killing them now with `pkill -f 'gzip.*access.log'`. CPU should drop immediately. I'm also fixing the cron to limit parallelism to 2 processes and adding `nice -n 19` so it doesn't impact production workloads even if it runs during peak hours."
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "user",
+      "text": "Perfect, I really appreciate you taking the time to explain everything too. That was really helpful!"
+    }
+  ],
+  "resolution_time_minutes": 39,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

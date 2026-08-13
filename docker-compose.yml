@@ -1,0 +1,30 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_PATH: /app/runtime/zuucrew.db
+      MEMORY_PATH: /app/runtime/memory
+      QDRANT_URL: http://qdrant:6333
+    volumes:
+      - runtime:/app/runtime
+    depends_on:
+      qdrant:
+        condition: service_healthy
+  qdrant:
+    image: qdrant/qdrant:v1.11.5
+    ports: ["6333:6333"]
+    volumes:
+      - qdrant:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "bash", "-c", ":>/dev/tcp/127.0.0.1/6333"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  runtime:
+  qdrant:

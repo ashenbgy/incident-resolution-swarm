@@ -1,0 +1,37 @@
+{
+  "transcript_id": "TXN-00110",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0686",
+  "agent_id": "EMP-0116",
+  "user_tone": "indirect",
+  "agent_style": "professional",
+  "conversation_length": 5,
+  "timestamp": "2024-04-06T08:59:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "So I've noticed that everyone else on my team has two monitors and I'm still on one? I didn't want to be that person who complains but honestly it's really slowing me down when I need to reference docs while coding..."
+    },
+    {
+      "role": "agent",
+      "text": "Good day! I've received your ticket and I'm prioritizing it now. Let me check our systems."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "agent",
+      "text": "I've approved your monitor request. Based on your role and the design work you're doing, I'm allocating a Dell U2723QE (27-inch, 4K, USB-C with 90W power delivery). This is our standard for design roles. I've submitted the purchase order (PO-7834) and it should ship from our vendor within 2 business days. I'll send you the tracking number once it ships. Your current monitor will be returned to inventory."
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 12,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

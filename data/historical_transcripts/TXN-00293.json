@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00293",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0171",
+  "agent_id": "EMP-0205",
+  "user_tone": "rude",
+  "agent_style": "dismissive",
+  "conversation_length": 18,
+  "timestamp": "2024-10-18T18:38:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "I was promised SSH access 5 days ago. FIVE DAYS. I've sent 3 follow-up emails. Does anyone actually work in IT support?"
+    },
+    {
+      "role": "agent",
+      "text": "Alright, looking into it."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "user",
+      "text": "It's not just me, it's my ENTIRE TEAM. 5+ people affected. This is a systemic failure, not a user error."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "user",
+      "text": "YES I've already restarted. YES I've cleared cache. I'm not an idiot. The problem is on YOUR end."
+    },
+    {
+      "role": "agent",
+      "text": "That wasn't it. Let me try something else."
+    },
+    {
+      "role": "user",
+      "text": "Get someone who actually knows what they're doing. This is ridiculous."
+    },
+    {
+      "role": "agent",
+      "text": "Sorry about that. Trying something else."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "user",
+      "text": "I've been more patient than most people would be. Fix this NOW or get someone who can."
+    },
+    {
+      "role": "agent",
+      "text": "Deploying fix. Give it 3 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "MFA resynced. New QR code sent to your email. Scan it."
+    },
+    {
+      "role": "user",
+      "text": "Working. But I want a post-mortem on why this took so long."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed on our end too. Done."
+    },
+    {
+      "role": "agent",
+      "text": "Updated the runbook. Should be faster to fix if it happens again."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 20,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}

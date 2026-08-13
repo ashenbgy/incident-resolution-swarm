@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00093",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0433",
+  "agent_id": "EMP-0089",
+  "user_tone": "indirect",
+  "agent_style": "filler_heavy",
+  "conversation_length": 13,
+  "timestamp": "2024-06-16T08:53:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey, so my MFA app is showing codes but when I put them in they don't work? Like I've tried waiting for a new code and entering it immediately but it still says invalid. Maybe the clock is off or something? I'm not really sure how to fix that..."
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Okay so, um, I see your request here. Let me just, uh, check a few things. Bear with me for a sec..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "user",
+      "text": "Oh um, yeah so my employee ID is, let me check... it's EMP-0433. And I'm in the, uh, Engineering team."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, my first idea didn't work. I tried, uh, restarting the service but the problem is still there. So it must be, you know, something deeper. Let me, um, check something else..."
+    },
+    {
+      "role": "user",
+      "text": "So um, it's been a while now and I'm getting a bit worried because I have a deadline coming up... is there any update?"
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, I figured it out. Your account was, uh, accidentally flagged by a security scan that ran last night. It, you know, flags accounts without recent activity and yours got caught up in it. So I've, um, removed you from the deny list and added you to the right group. You should be able to, uh, connect now. I also whitelisted you so it won't, you know, happen again."
+    },
+    {
+      "role": "user",
+      "text": "Let me check... oh nice, yeah I can get in now! And it seems fast too!"
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 18,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

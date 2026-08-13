@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00151",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0080",
+  "agent_id": "EMP-0567",
+  "user_tone": "rude",
+  "agent_style": "filler_heavy",
+  "conversation_length": 13,
+  "timestamp": "2024-05-24T16:16:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "My laptop is FIVE YEARS OLD and crashes DAILY. I've submitted 4 upgrade requests in the past 6 months. All ignored. What exactly do I need to do to get a working computer?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Okay so, um, I see your request here. Let me just, uh, check a few things. Bear with me for a sec..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "user",
+      "text": "Employee ID EMP-0080. Sales division. How do you not have this information already?"
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I thought it was, uh, a permissions thing but actually looking at it more carefully it's, um, it's something else. Let me, you know, try a different approach here..."
+    },
+    {
+      "role": "user",
+      "text": "Get someone who actually knows what they're doing. This is ridiculous."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I've looked at your laptop screen issue and yeah, that's definitely, uh, a hardware failure. The spreading dead pixels mean the LCD panel is, you know, degrading. So what I've done is, um, created a ticket for a panel replacement. We have, uh, compatible panels in stock for your model. The technician can, um, come to your desk tomorrow morning, like between 10 and 12? The repair takes about, uh, 45 minutes or so. If you need something in the meantime I can, you know, get you a temporary external monitor?"
+    },
+    {
+      "role": "user",
+      "text": "Fine. It's working now. Took long enough."
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "user",
+      "text": "It works. But I'm still filing a complaint about the response time. This should have been fixed in 5 minutes, not 30."
+    }
+  ],
+  "resolution_time_minutes": 37,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 3
+}

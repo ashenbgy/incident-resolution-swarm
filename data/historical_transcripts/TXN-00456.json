@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00456",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0092",
+  "agent_id": "EMP-0592",
+  "user_tone": "direct",
+  "agent_style": "professional",
+  "conversation_length": 18,
+  "timestamp": "2024-03-01T02:00:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Notification service has dropped 2,000+ emails in the last 3 hours. Users aren't getting order confirmations. Support tickets are flooding in."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reaching out to Zuu Crew AI IT Support. I'll be happy to help you with this. Let me pull up your account details."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "Yes, my employee ID is EMP-0092. I'm in the Engineering division."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "Yes, my employee ID is EMP-0092. I'm in the Engineering division."
+    },
+    {
+      "role": "agent",
+      "text": "I apologize - I was looking at the wrong time window in the logs. Let me re-examine with the correct timestamps."
+    },
+    {
+      "role": "user",
+      "text": "Is there someone more senior who can look at this?"
+    },
+    {
+      "role": "agent",
+      "text": "I apologize for the delay. I know this is frustrating. I've identified a different approach that should resolve this more quickly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "It's now been 25 minutes. I need a concrete update with an ETA."
+    },
+    {
+      "role": "agent",
+      "text": "Quick update: I've narrowed it down to a configuration issue. Applying the fix now. Should be resolved within 3-4 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "I've traced the notification email drops to an SMTP connection pool exhaustion. The pool was configured for max 10 connections, but the email volume spike (Black Friday prep emails) required 50+. Connections were timing out and emails were being silently dropped. I've increased the pool to max=50, added connection timeout retry logic, and restarted the service. The backlog of 2,000+ emails is now draining at approximately 200 messages per second. All should be sent within 15 minutes."
+    },
+    {
+      "role": "user",
+      "text": "Verified. The service is back up. Metrics look healthy."
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "agent",
+      "text": "To prevent recurrence, I've implemented three changes: 1) Added a monitoring alert for early detection, 2) Updated the deployment checklist, and 3) Added a circuit breaker to prevent cascade failures."
+    },
+    {
+      "role": "user",
+      "text": "Thanks. Close the ticket."
+    }
+  ],
+  "resolution_time_minutes": 56,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

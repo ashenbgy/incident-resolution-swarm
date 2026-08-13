@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-01079",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0634",
+  "agent_id": "EMP-0537",
+  "user_tone": "rude",
+  "agent_style": "technical",
+  "conversation_length": 15,
+  "timestamp": "2025-04-15T11:00:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "15% of API requests are failing with 503s. That's THOUSANDS of users getting errors RIGHT NOW. This started 30 minutes ago. Why am I the one reporting this?"
+    },
+    {
+      "role": "agent",
+      "text": "Critical incident acknowledged. Running parallel diagnostics: `kubectl get pods -A | grep -v Running`, checking CloudWatch alarms, and reviewing recent changes."
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "user",
+      "text": "The CEO is asking ME for answers. Give me something I can tell them RIGHT NOW."
+    },
+    {
+      "role": "agent",
+      "text": "Acknowledged. Providing situation report now."
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "agent",
+      "text": "Update: fix applied. Monitoring metrics: error_rate dropping (was 45%, now 12%). Connection pool recovering (was 100/100, now 34/100). Full recovery ETA: 2-3 minutes."
+    },
+    {
+      "role": "user",
+      "text": "25 MINUTES. My manager is on my back. Give me an ETA or I'm escalating to the CTO."
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: sequential scan on `orders` table (12.4M rows, 2.1GB). Query: `SELECT * FROM orders WHERE user_id = $1 ORDER BY created_at DESC LIMIT 10`. EXPLAIN shows Seq Scan (cost=0.00..458291.12). Fix: `CREATE INDEX CONCURRENTLY idx_orders_user_created ON orders(user_id, created_at DESC)`. Index build ETA: ~3 min (non-blocking). Post-index EXPLAIN should show Index Scan (cost=0.43..8.45). P95 latency target: <200ms."
+    },
+    {
+      "role": "user",
+      "text": "Working. But I want a post-mortem on why this took so long."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "agent",
+      "text": "Post-mortem initiated (PM-2847). Template: https://internal.wiki/pm-template. Preliminary timeline documented. Key investigation areas: 1) Change management gap (config change without review), 2) Monitoring blind spot (no alert on eviction policy change), 3) Capacity planning (maxmemory too close to actual usage). Blameless review scheduled: tomorrow 10:00 UTC, #incident-review Slack channel."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 63,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 2
+}

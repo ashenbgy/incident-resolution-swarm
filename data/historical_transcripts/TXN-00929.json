@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00929",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0318",
+  "agent_id": "EMP-0395",
+  "user_tone": "direct",
+  "agent_style": "dismissive",
+  "conversation_length": 8,
+  "timestamp": "2025-04-18T09:13:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Can't access the internal wiki. Getting 403. I need the runbook for the Redis failover procedure."
+    },
+    {
+      "role": "agent",
+      "text": "Okay. Let me check."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "The error message says: 'Connection reset by peer'. Started happening about an hour."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "agent",
+      "text": "Reset your account. Password synced. Try logging in."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed on our end too. Done."
+    },
+    {
+      "role": "user",
+      "text": "Appreciated. Make sure this is documented so it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 8,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

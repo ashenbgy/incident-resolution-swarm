@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-01007",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0449",
+  "agent_id": "EMP-0081",
+  "user_tone": "direct",
+  "agent_style": "technical",
+  "conversation_length": 13,
+  "timestamp": "2025-02-22T13:40:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "prod-web-02 CPU is at 94% and climbing. Load balancer health checks are starting to fail. We're about to lose a node."
+    },
+    {
+      "role": "agent",
+      "text": "Got it. Running diagnostics. Checking pod health, network connectivity, and resource utilization."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "user",
+      "text": "The error message says: 'ECONNREFUSED 127.0.0.1:5432'. Started happening about about 15 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "agent",
+      "text": "First attempt: restarted the pod. Pod came back but same error. This isn't a transient failure. Checking the underlying persistent volume and config maps for corruption."
+    },
+    {
+      "role": "user",
+      "text": "This is taking too long. Can you escalate this?"
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2 SRE. Paging on-call: @sre-oncall. Sharing diagnostic data via incident channel #inc-930."
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: `/etc/cron.d/logrotate` running `find /var/log -name '*.log' | xargs gzip` without `--max-procs`. Spawned 47 parallel gzip processes (one per log file). Each consuming ~2% CPU = 94% total. Fix: `pkill -f 'gzip.*access.log'` (immediate). Permanent fix: `find /var/log -name '*.log' -print0 | xargs -0 -P2 nice -n 19 gzip`. Also adding `ionice -c3` to prevent I/O starvation."
+    },
+    {
+      "role": "user",
+      "text": "Checking now... okay, I can access it. Response times look normal."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "user",
+      "text": "Good. Let me know if you need anything else from me for the post-mortem."
+    }
+  ],
+  "resolution_time_minutes": 52,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

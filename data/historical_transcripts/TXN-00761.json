@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00761",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0155",
+  "agent_id": "EMP-0122",
+  "user_tone": "rude",
+  "agent_style": "professional",
+  "conversation_length": 18,
+  "timestamp": "2024-12-15T06:17:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Everyone else has dual monitors. I've asked THREE TIMES. Each time I get 'it's in the queue.' What queue? The queue to nowhere?"
+    },
+    {
+      "role": "agent",
+      "text": "Good day! I've received your ticket and I'm prioritizing it now. Let me check our systems."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "user",
+      "text": "YES I've already restarted. YES I've cleared cache. I'm not an idiot. The problem is on YOUR end."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "It was working YESTERDAY. It broke OVERNIGHT. Which means YOUR team broke it during maintenance."
+    },
+    {
+      "role": "agent",
+      "text": "I apologize - I was looking at the wrong time window in the logs. Let me re-examine with the correct timestamps."
+    },
+    {
+      "role": "user",
+      "text": "Get someone who actually knows what they're doing. This is ridiculous."
+    },
+    {
+      "role": "agent",
+      "text": "I apologize for the delay. I know this is frustrating. I've identified a different approach that should resolve this more quickly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "user",
+      "text": "I've been more patient than most people would be. Fix this NOW or get someone who can."
+    },
+    {
+      "role": "agent",
+      "text": "Status update: The fix is being deployed. It's a rolling update so there will be zero downtime. You should see improvement within 2-3 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "I've ordered a replacement keyboard for you. Since you mentioned the spacebar specifically, this is likely a mechanical failure rather than a software issue. I've allocated a Logitech MX Keys from our inventory (asset tag KB-3921). You can pick it up from the IT desk on the 3rd floor right now, or I can have it delivered to your desk within the hour. Which would you prefer?"
+    },
+    {
+      "role": "user",
+      "text": "Yeah it's back. But this better not happen again."
+    },
+    {
+      "role": "agent",
+      "text": "Excellent! I can confirm on my end as well - all metrics are back to normal. I'll keep monitoring for the next hour to ensure stability. Is there anything else I can help you with?"
+    },
+    {
+      "role": "agent",
+      "text": "As a preventive measure, I've also added a monitoring alert that will trigger if this metric exceeds the threshold again. This way we'll catch it before it impacts users next time."
+    },
+    {
+      "role": "user",
+      "text": "It works. But I'm still filing a complaint about the response time. This should have been fixed in 5 minutes, not 30."
+    }
+  ],
+  "resolution_time_minutes": 25,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}

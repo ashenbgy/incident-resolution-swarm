@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00089",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0022",
+  "agent_id": "EMP-0445",
+  "user_tone": "rude",
+  "agent_style": "dismissive",
+  "conversation_length": 18,
+  "timestamp": "2024-08-04T16:41:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "I need a 2TB SSD for a project that starts MONDAY. I requested it two weeks ago. Where is it? Do I need to buy my own equipment to do my job?"
+    },
+    {
+      "role": "agent",
+      "text": "Yeah, what's the issue?"
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "It was working YESTERDAY. It broke OVERNIGHT. Which means YOUR team broke it during maintenance."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "Employee ID EMP-0022. DevOps division. How do you not have this information already?"
+    },
+    {
+      "role": "agent",
+      "text": "Hmm. First fix didn't work. Checking another angle."
+    },
+    {
+      "role": "user",
+      "text": "Get someone who actually knows what they're doing. This is ridiculous."
+    },
+    {
+      "role": "agent",
+      "text": "Sorry about that. Trying something else."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "25 MINUTES. My manager is on my back. Give me an ETA or I'm escalating to the CTO."
+    },
+    {
+      "role": "agent",
+      "text": "Still working on it. Almost there."
+    },
+    {
+      "role": "agent",
+      "text": "Screen's dead. Created a replacement ticket. Tech will come tomorrow."
+    },
+    {
+      "role": "user",
+      "text": "Yeah it's back. But this better not happen again."
+    },
+    {
+      "role": "agent",
+      "text": "Good. Closing ticket. Let us know if it breaks again."
+    },
+    {
+      "role": "agent",
+      "text": "Added an alert so we catch it earlier next time."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 33,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 1
+}

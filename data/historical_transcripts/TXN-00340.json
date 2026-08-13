@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00340",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0703",
+  "agent_id": "EMP-0735",
+  "user_tone": "rude",
+  "agent_style": "technical",
+  "conversation_length": 8,
+  "timestamp": "2025-05-07T14:49:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Locked out of Grafana in the middle of a P1 investigation. Are you kidding me? This is actively making an outage WORSE."
+    },
+    {
+      "role": "agent",
+      "text": "Acknowledged. Pulling up Prometheus metrics and service logs for the affected components."
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "user",
+      "text": "It's not just me, it's my ENTIRE TEAM. 5+ people affected. This is a systemic failure, not a user error."
+    },
+    {
+      "role": "agent",
+      "text": "Checking Prometheus: `rate(http_request_duration_seconds_bucket{service='checkout-api'}[5m])`. Also tailing logs: `kubectl logs -f deployment/checkout-api --since=10m`."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: Kerberos ticket cache corruption after AD password change. The krb5cc file contained tickets signed with the old password hash. Fix: `kdestroy -A` to purge all tickets, `kinit EMP-0703@ZUUCREW.AI` to obtain fresh TGT, then `klist` confirms valid tickets. Also ran `net ads testjoin` to verify domain trust. All integrated services (Jenkins, Grafana, SSO) now accepting new credentials."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 13,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 1
+}

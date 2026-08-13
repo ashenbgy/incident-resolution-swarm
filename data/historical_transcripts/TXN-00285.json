@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00285",
+  "ticket_type": "critical_outage",
+  "channel": "chat",
+  "employee_id": "EMP-0501",
+  "agent_id": "EMP-0197",
+  "user_tone": "indirect",
+  "agent_style": "filler_heavy",
+  "conversation_length": 18,
+  "timestamp": "2025-05-05T20:35:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hi so we're getting a massive amount of traffic that looks fake? Like millions of requests per second and the CDN is completely overwhelmed. I think we're being DDoS'd. The site is unreachable..."
+    },
+    {
+      "role": "agent",
+      "text": "Hey there! Um, so let me, uh, take a look at what's going on here. Just give me a moment to, you know, pull up the right dashboard..."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "user",
+      "text": "The server is, um, let me look... I think it's prod-db-01? In ap-south-1 if that helps?"
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "user",
+      "text": "Yeah so I already tried restarting my computer and clearing the browser cache and stuff but it didn't help. I also tried from my phone and same thing..."
+    },
+    {
+      "role": "agent",
+      "text": "So, uh, I was looking at the wrong thing I think. The, um, the error is actually coming from a different component. Let me, you know, redirect my investigation..."
+    },
+    {
+      "role": "user",
+      "text": "I don't want to be difficult but is there maybe someone else who could also look at this? Just to speed things up?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm, um, really sorry about the wait. I know this is frustrating. I've, uh, found a different approach that should work better."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "I'm sorry to keep asking but it's been like 25 minutes and I'm getting a bit anxious about my deadlines..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, quick update for you. I've, uh, found what's causing this and I'm working on the fix now. Should be, you know, about 5 more minutes or so. Getting closer!"
+    },
+    {
+      "role": "agent",
+      "text": "Right so, um, the database is completely overwhelmed. There are like, uh, 2,847 connections waiting and all 100 slots are full. The problem is, um, a connection leak in the latest checkout-service deploy - it opens connections but, you know, never closes them. So I'm, uh, killing the stale connections first, then rolling back the deploy. The database should, um, start accepting connections again in about 2 minutes. Full recovery in, uh, about 5 minutes. I'll keep you, you know, updated."
+    },
+    {
+      "role": "user",
+      "text": "Let me check... oh nice, yeah I can get in now! And it seems fast too!"
+    },
+    {
+      "role": "agent",
+      "text": "Oh great! Yeah I can, um, confirm on my end too - all the metrics are, you know, back to normal. I'll keep, uh, monitoring for a while just to make sure it stays stable. Is there, um, anything else I can help with?"
+    },
+    {
+      "role": "agent",
+      "text": "And I've, um, updated our runbook with all the steps I took today. So if this happens again, you know, anyone on the team can fix it quickly without having to, uh, figure it all out from scratch."
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 26,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

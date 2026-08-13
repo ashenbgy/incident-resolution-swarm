@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00812",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0044",
+  "agent_id": "EMP-0589",
+  "user_tone": "rude",
+  "agent_style": "professional",
+  "conversation_length": 18,
+  "timestamp": "2024-10-05T09:01:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Your password policy locked me out AGAIN. 3 failed attempts and you lock the whole account? That's insane. Fix this immediately."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reaching out to Zuu Crew AI IT Support. I'll be happy to help you with this. Let me pull up your account details."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "user",
+      "text": "It's not just me, it's my ENTIRE TEAM. 5+ people affected. This is a systemic failure, not a user error."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "user",
+      "text": "YES I've already restarted. YES I've cleared cache. I'm not an idiot. The problem is on YOUR end."
+    },
+    {
+      "role": "agent",
+      "text": "I thought I found the issue - it looked like a configuration mismatch - but after testing, the problem persists. Let me try a different approach."
+    },
+    {
+      "role": "user",
+      "text": "ESCALATE THIS. NOW. You clearly don't know how to fix it."
+    },
+    {
+      "role": "agent",
+      "text": "I apologize for the delay. I know this is frustrating. I've identified a different approach that should resolve this more quickly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "I've been more patient than most people would be. Fix this NOW or get someone who can."
+    },
+    {
+      "role": "agent",
+      "text": "Quick update: I've narrowed it down to a configuration issue. Applying the fix now. Should be resolved within 3-4 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Got it sorted. Your MFA token was desynchronized because of a server-side clock drift on our TOTP validation server (it was 47 seconds ahead). I've corrected the server time, regenerated your TOTP seed, and I'm sending a new QR code to your registered email. Please scan it with your authenticator app. Your old codes are now invalidated."
+    },
+    {
+      "role": "user",
+      "text": "Working. But I want a post-mortem on why this took so long."
+    },
+    {
+      "role": "agent",
+      "text": "Excellent! I can confirm on my end as well - all metrics are back to normal. I'll keep monitoring for the next hour to ensure stability. Is there anything else I can help you with?"
+    },
+    {
+      "role": "agent",
+      "text": "I've updated our runbook with the steps I took today so that if this happens again, any engineer can resolve it quickly. I've also added this scenario to our automated testing suite."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 22,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}

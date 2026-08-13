@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00290",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0311",
+  "agent_id": "EMP-0577",
+  "user_tone": "rude",
+  "agent_style": "technical",
+  "conversation_length": 8,
+  "timestamp": "2025-02-23T22:35:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "I was promised SSH access 5 days ago. FIVE DAYS. I've sent 3 follow-up emails. Does anyone actually work in IT support?"
+    },
+    {
+      "role": "agent",
+      "text": "Acknowledged. Pulling up Prometheus metrics and service logs for the affected components."
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "user",
+      "text": "The server is prod-queue-01 in us-east-1. This information is in the ticket. Did you even read it?"
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: Kerberos ticket cache corruption after AD password change. The krb5cc file contained tickets signed with the old password hash. Fix: `kdestroy -A` to purge all tickets, `kinit EMP-0311@ZUUCREW.AI` to obtain fresh TGT, then `klist` confirms valid tickets. Also ran `net ads testjoin` to verify domain trust. All integrated services (Jenkins, Grafana, SSO) now accepting new credentials."
+    },
+    {
+      "role": "agent",
+      "text": "Verified. All health checks passing. `curl -s http://localhost:8080/health | jq .status` returns 'UP'. Prometheus alerts cleared. Closing incident. Post-mortem scheduled for tomorrow 10:00 UTC."
+    },
+    {
+      "role": "user",
+      "text": "It works. But I'm still filing a complaint about the response time. This should have been fixed in 5 minutes, not 30."
+    }
+  ],
+  "resolution_time_minutes": 6,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 1
+}

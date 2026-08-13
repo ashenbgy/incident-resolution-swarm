@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00217",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0273",
+  "agent_id": "EMP-0505",
+  "user_tone": "rude",
+  "agent_style": "dismissive",
+  "conversation_length": 8,
+  "timestamp": "2024-03-11T23:47:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "There's a MEMORY LEAK that's been growing for 6 HOURS. The service will crash within the hour. Why wasn't this caught by monitoring? What are we paying for Datadog for?"
+    },
+    {
+      "role": "agent",
+      "text": "Okay. Let me check."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "user",
+      "text": "The error says 'EHOSTUNREACH'. It's been like this for about 15 minutes. Would've been nice if your monitoring caught it BEFORE I had to report it."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "agent",
+      "text": "Stuck reindex job. Cancelled and restarted it properly. 8 minutes to catch up."
+    },
+    {
+      "role": "agent",
+      "text": "Good. Closing ticket. Let us know if it breaks again."
+    },
+    {
+      "role": "user",
+      "text": "It works. But I'm still filing a complaint about the response time. This should have been fixed in 5 minutes, not 30."
+    }
+  ],
+  "resolution_time_minutes": 27,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 3
+}

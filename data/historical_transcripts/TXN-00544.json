@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00544",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0390",
+  "agent_id": "EMP-0084",
+  "user_tone": "direct",
+  "agent_style": "professional",
+  "conversation_length": 8,
+  "timestamp": "2024-03-27T22:41:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Can't access the internal wiki. Getting 403. I need the runbook for the Redis failover procedure."
+    },
+    {
+      "role": "agent",
+      "text": "Good day! I've received your ticket and I'm prioritizing it now. Let me check our systems."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "Yes, my employee ID is EMP-0390. I'm in the Human Resources division."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "agent",
+      "text": "I've identified the issue. Your VPN session had a stale token from a previous connection that wasn't properly terminated. I've cleared the stale session from the RADIUS server and reset your client certificate. Please disconnect your VPN client completely, wait 10 seconds, and reconnect. The new session should establish within 30 seconds. I've also set a 24-hour session timeout to prevent this from happening again."
+    },
+    {
+      "role": "agent",
+      "text": "Excellent! I can confirm on my end as well - all metrics are back to normal. I'll keep monitoring for the next hour to ensure stability. Is there anything else I can help you with?"
+    },
+    {
+      "role": "user",
+      "text": "Good. Let me know if you need anything else from me for the post-mortem."
+    }
+  ],
+  "resolution_time_minutes": 10,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

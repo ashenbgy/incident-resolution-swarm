@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-01099",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0535",
+  "agent_id": "EMP-0233",
+  "user_tone": "indirect",
+  "agent_style": "professional",
+  "conversation_length": 18,
+  "timestamp": "2024-07-09T16:58:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Um hi, so I've been trying to get into Grafana all morning and it keeps saying I don't have permission? My colleague sitting next to me can access it fine so I'm not sure what's different about my account..."
+    },
+    {
+      "role": "agent",
+      "text": "Good day! I've received your ticket and I'm prioritizing it now. Let me check our systems."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "I think it was working yesterday afternoon? Like around 4 or 5 PM I was using it fine. Then this morning it just... wasn't working anymore."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "Yeah so I already tried restarting my computer and clearing the browser cache and stuff but it didn't help. I also tried from my phone and same thing..."
+    },
+    {
+      "role": "agent",
+      "text": "Hmm, I initially thought this was a permissions issue, but looking more closely at the logs, I can see it's actually something different. Let me dig deeper."
+    },
+    {
+      "role": "user",
+      "text": "So um, it's been a while now and I'm getting a bit worried because I have a deadline coming up... is there any update?"
+    },
+    {
+      "role": "agent",
+      "text": "I apologize for the delay. I know this is frustrating. I've identified a different approach that should resolve this more quickly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "Hey so I don't want to keep bothering you but this is blocking a bunch of other stuff I need to do today..."
+    },
+    {
+      "role": "agent",
+      "text": "Status update: The fix is being deployed. It's a rolling update so there will be zero downtime. You should see improvement within 2-3 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "I've identified the issue. Your VPN session had a stale token from a previous connection that wasn't properly terminated. I've cleared the stale session from the RADIUS server and reset your client certificate. Please disconnect your VPN client completely, wait 10 seconds, and reconnect. The new session should establish within 30 seconds. I've also set a 24-hour session timeout to prevent this from happening again."
+    },
+    {
+      "role": "user",
+      "text": "Let me check... oh nice, yeah I can get in now! And it seems fast too!"
+    },
+    {
+      "role": "agent",
+      "text": "Excellent! I can confirm on my end as well - all metrics are back to normal. I'll keep monitoring for the next hour to ensure stability. Is there anything else I can help you with?"
+    },
+    {
+      "role": "agent",
+      "text": "As a preventive measure, I've also added a monitoring alert that will trigger if this metric exceeds the threshold again. This way we'll catch it before it impacts users next time."
+    },
+    {
+      "role": "user",
+      "text": "Perfect, I really appreciate you taking the time to explain everything too. That was really helpful!"
+    }
+  ],
+  "resolution_time_minutes": 16,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

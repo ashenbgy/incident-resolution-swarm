@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00174",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0241",
+  "agent_id": "EMP-0640",
+  "user_tone": "indirect",
+  "agent_style": "dismissive",
+  "conversation_length": 15,
+  "timestamp": "2024-12-16T10:52:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "So we've been noticing that the user-service pod keeps getting bigger in terms of memory? Like it started the day at 512MB and now it's at almost 4GB. I think it might be leaking memory but I'm not sure where to look..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay. Critical. Looking now."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "I'm really worried about data loss here... like are we going to lose anything? What's the worst case?"
+    },
+    {
+      "role": "agent",
+      "text": "Calm down. I'm on it."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "agent",
+      "text": "Still working on it. Almost there."
+    },
+    {
+      "role": "user",
+      "text": "So um, it's been quite a while now and my manager is asking me what's going on... do you have any kind of timeline I can give them?"
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "agent",
+      "text": "SMTP pool too small for the email volume. Increased it. Backlog draining now."
+    },
+    {
+      "role": "user",
+      "text": "Oh let me try... okay yeah it seems to be working now! That's great!"
+    },
+    {
+      "role": "agent",
+      "text": "Good. Closing ticket. Let us know if it breaks again."
+    },
+    {
+      "role": "agent",
+      "text": "Will do a post-mortem. You'll get the doc in a couple days."
+    },
+    {
+      "role": "user",
+      "text": "Perfect, I really appreciate you taking the time to explain everything too. That was really helpful!"
+    }
+  ],
+  "resolution_time_minutes": 62,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

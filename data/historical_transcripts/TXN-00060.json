@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00060",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0640",
+  "agent_id": "EMP-0596",
+  "user_tone": "indirect",
+  "agent_style": "professional",
+  "conversation_length": 18,
+  "timestamp": "2024-08-26T09:21:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey so I was doing the weekly backup verification and something looks really wrong? Like the last 3 daily backups are all 0 bytes. That means we don't have any recent backups if something goes wrong..."
+    },
+    {
+      "role": "agent",
+      "text": "Good day! I've received your ticket and I'm prioritizing it now. Let me check our systems."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "The server is, um, let me look... I think it's prod-api-01? In eu-west-1 if that helps?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "user",
+      "text": "So the error message is something like 'Connection reset by peer'? I'm not sure if I'm reading it right. It started maybe 30 minutes or so?"
+    },
+    {
+      "role": "agent",
+      "text": "Hmm, I initially thought this was a permissions issue, but looking more closely at the logs, I can see it's actually something different. Let me dig deeper."
+    },
+    {
+      "role": "user",
+      "text": "Hey so I don't want to be pushy but it's been like 15 minutes and I'm not sure if anything is happening? Just wanted to check..."
+    },
+    {
+      "role": "agent",
+      "text": "I apologize for the delay. I know this is frustrating. I've identified a different approach that should resolve this more quickly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "user",
+      "text": "I'm sorry to keep asking but it's been like 25 minutes and I'm getting a bit anxious about my deadlines..."
+    },
+    {
+      "role": "agent",
+      "text": "Update: I'm making progress. I've identified the component causing the issue and I'm now working on the fix. ETA approximately 5 more minutes."
+    },
+    {
+      "role": "agent",
+      "text": "INCIDENT RESPONSE ACTIVATED:\n1. postgres-primary confirmed unresponsive (max_connections=100, all exhausted, 2,847 connections waiting).\n2. Root cause: connection leak in checkout-service v3.1.0 deployed 2 hours ago (connections opened but never closed in the new payment retry logic).\n3. IMMEDIATE FIX: Terminating idle-in-transaction connections: `SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE state='idle in transaction' AND query_start < now() - interval '5 min'`\n4. Rolling back checkout-service to v3.0.9.\n5. Promoting read replica as temporary primary while we clean up the connection state.\n\nETA: Database accepting connections again in 2 minutes. Full service restoration in 5 minutes. I'll keep you updated every 60 seconds."
+    },
+    {
+      "role": "user",
+      "text": "Oh let me try... okay yeah it seems to be working now! That's great!"
+    },
+    {
+      "role": "agent",
+      "text": "Perfect. I've verified the fix is stable. I'll schedule a brief post-mortem to ensure we prevent this from recurring. You'll receive a summary via email within 24 hours."
+    },
+    {
+      "role": "agent",
+      "text": "As a preventive measure, I've also added a monitoring alert that will trigger if this metric exceeds the threshold again. This way we'll catch it before it impacts users next time."
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 27,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

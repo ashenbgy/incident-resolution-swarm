@@ -1,0 +1,37 @@
+{
+  "transcript_id": "TXN-00586",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0486",
+  "agent_id": "EMP-0155",
+  "user_tone": "direct",
+  "agent_style": "technical",
+  "conversation_length": 5,
+  "timestamp": "2025-02-22T02:41:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "SSO keeps redirecting me in a loop. Chrome, Firefox, same issue. Cleared cookies already."
+    },
+    {
+      "role": "agent",
+      "text": "Acknowledged. Pulling up Prometheus metrics and service logs for the affected components."
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: Kerberos ticket cache corruption after AD password change. The krb5cc file contained tickets signed with the old password hash. Fix: `kdestroy -A` to purge all tickets, `kinit EMP-0486@ZUUCREW.AI` to obtain fresh TGT, then `klist` confirms valid tickets. Also ran `net ads testjoin` to verify domain trust. All integrated services (Jenkins, Grafana, SSO) now accepting new credentials."
+    },
+    {
+      "role": "user",
+      "text": "Thanks. Close the ticket."
+    }
+  ],
+  "resolution_time_minutes": 5,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00127",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0088",
+  "agent_id": "EMP-0541",
+  "user_tone": "polite",
+  "agent_style": "filler_heavy",
+  "conversation_length": 13,
+  "timestamp": "2025-02-02T18:36:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Good morning! I hope you're having a good day. I'm having some trouble connecting to the VPN. I've been trying for about 20 minutes and it keeps timing out. Would you be able to help me troubleshoot?"
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Right, so, um, I'm going to look into this for you. Just, uh, let me get the right tools open here..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "user",
+      "text": "Of course! My employee ID is EMP-0088 and I'm in the Engineering division. Let me know if you need anything else."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "agent",
+      "text": "So, uh, I was looking at the wrong thing I think. The, um, the error is actually coming from a different component. Let me, you know, redirect my investigation..."
+    },
+    {
+      "role": "user",
+      "text": "Would it be helpful to involve someone else as well? I'm happy to wait, just want to make sure we're making progress."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I found the problem. It was, uh, a stale VPN session that wasn't properly, you know, terminated from your last connection. So what I've done is, um, I've cleared that from the RADIUS server and, uh, reset your client certificate. So if you, you know, disconnect completely and wait like 10 seconds and then reconnect, it should, um, it should work now. I also set a, uh, a timeout so this hopefully won't happen again."
+    },
+    {
+      "role": "user",
+      "text": "Let me verify... wonderful! It's working perfectly now. Thank you so much for your help!"
+    },
+    {
+      "role": "agent",
+      "text": "Oh great! Yeah I can, um, confirm on my end too - all the metrics are, you know, back to normal. I'll keep, uh, monitoring for a while just to make sure it stays stable. Is there, um, anything else I can help with?"
+    },
+    {
+      "role": "user",
+      "text": "That's perfect, thank you! I'm very grateful for how thoroughly you handled this. Please don't hesitate to reach out if you need anything from me."
+    }
+  ],
+  "resolution_time_minutes": 12,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}

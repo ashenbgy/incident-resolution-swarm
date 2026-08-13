@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00101",
+  "ticket_type": "critical_outage",
+  "channel": "chat",
+  "employee_id": "EMP-0263",
+  "agent_id": "EMP-0598",
+  "user_tone": "direct",
+  "agent_style": "filler_heavy",
+  "conversation_length": 15,
+  "timestamp": "2024-08-05T19:51:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "CRITICAL: Backup corruption detected. Last 3 daily backups are 0 bytes. We may have lost our safety net. Need immediate assessment."
+    },
+    {
+      "role": "agent",
+      "text": "Oh, um, okay this is, uh, this is serious. Let me, um, let me get the right people involved immediately. I'm, uh, I'm looking at it now..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "user",
+      "text": "How bad is this? What's the blast radius? How many users are affected?"
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I understand this is stressful. Let me, uh, explain what's happening and what we're doing..."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, good news - I've narrowed it down. It's a, uh, configuration thing. I'm applying the fix right now. Should be, you know, resolved in like 3 or 4 minutes."
+    },
+    {
+      "role": "user",
+      "text": "My manager is asking for a status. What do I tell them?"
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, this is definitely critical. I can confirm that Redis is, uh, out of memory. The problem is that the eviction policy is set to, um, 'noeviction' which means when it fills up it just, you know, rejects everything instead of clearing old stuff. So what I'm doing is, uh, first killing the OOM process, then changing the policy to, um, allkeys-lru which will let it evict old keys, and then restarting. It should, uh, come back in about 90 seconds. The error rate should, you know, start dropping right after that. The root cause is that, um, someone changed this config during maintenance last week and it wasn't, uh, caught in review."
+    },
+    {
+      "role": "user",
+      "text": "Let me test... yes, it's working now. Confirmed."
+    },
+    {
+      "role": "agent",
+      "text": "Oh great! Yeah I can, um, confirm on my end too - all the metrics are, you know, back to normal. I'll keep, uh, monitoring for a while just to make sure it stays stable. Is there, um, anything else I can help with?"
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to schedule a post-mortem for this. We'll, you know, go through the whole timeline and figure out why our monitoring didn't, uh, catch it sooner. You'll get the, um, the document within like 48 hours."
+    },
+    {
+      "role": "user",
+      "text": "Thanks. Close the ticket."
+    }
+  ],
+  "resolution_time_minutes": 32,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 3
+}

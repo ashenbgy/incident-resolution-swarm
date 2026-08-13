@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00460",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0192",
+  "agent_id": "EMP-0164",
+  "user_tone": "direct",
+  "agent_style": "professional",
+  "conversation_length": 8,
+  "timestamp": "2024-03-23T16:41:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Webcam stopped working after the latest Windows update. Tried rolling back drivers, no luck."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reporting this. I'll investigate immediately. Can you confirm your employee ID for me?"
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "user",
+      "text": "I last had access yesterday at around 4 PM. It broke sometime overnight."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "agent",
+      "text": "I've ordered a replacement keyboard for you. Since you mentioned the spacebar specifically, this is likely a mechanical failure rather than a software issue. I've allocated a Logitech MX Keys from our inventory (asset tag KB-3921). You can pick it up from the IT desk on the 3rd floor right now, or I can have it delivered to your desk within the hour. Which would you prefer?"
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "user",
+      "text": "Thanks. Close the ticket."
+    }
+  ],
+  "resolution_time_minutes": 17,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

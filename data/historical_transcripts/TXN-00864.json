@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00864",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0353",
+  "agent_id": "EMP-0293",
+  "user_tone": "rude",
+  "agent_style": "technical",
+  "conversation_length": 18,
+  "timestamp": "2025-03-26T17:58:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "AUTH IS DOWN. ZERO REPLICAS. 100% OF USERS LOCKED OUT. How does a critical service have NO redundancy? This is NEGLIGENCE."
+    },
+    {
+      "role": "agent",
+      "text": "Understood. Querying Grafana dashboards and Elasticsearch logs for the relevant timeframe."
+    },
+    {
+      "role": "agent",
+      "text": "Checking Prometheus: `rate(http_request_duration_seconds_bucket{service='checkout-api'}[5m])`. Also tailing logs: `kubectl logs -f deployment/checkout-api --since=10m`."
+    },
+    {
+      "role": "user",
+      "text": "The error says 'Connection reset by peer'. It's been like this for since yesterday. Would've been nice if your monitoring caught it BEFORE I had to report it."
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "user",
+      "text": "YES I've already restarted. YES I've cleared cache. I'm not an idiot. The problem is on YOUR end."
+    },
+    {
+      "role": "agent",
+      "text": "First attempt: restarted the pod. Pod came back but same error. This isn't a transient failure. Checking the underlying persistent volume and config maps for corruption."
+    },
+    {
+      "role": "user",
+      "text": "ESCALATE THIS. NOW. You clearly don't know how to fix it."
+    },
+    {
+      "role": "agent",
+      "text": "Apologies for the false start. Revised hypothesis based on new data. Proceeding with alternative fix."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2 SRE. Paging on-call: @sre-oncall. Sharing diagnostic data via incident channel #inc-1075."
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "user",
+      "text": "This is blocking my ENTIRE TEAM. Do you understand the business impact here?"
+    },
+    {
+      "role": "agent",
+      "text": "Update: fix applied. Monitoring metrics: error_rate dropping (was 45%, now 12%). Connection pool recovering (was 100/100, now 34/100). Full recovery ETA: 2-3 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "CONFIRMED: Redis prod-cache-01 OOM.\n`redis-cli INFO memory`: used_memory=8,589,934,592 (8GB), maxmemory=8,589,934,592, maxmemory_policy=noeviction.\nEviction policy should be allkeys-lru. Changed in commit a4f7b2c (2025-05-28, maintenance window).\nFix sequence:\n1. `redis-cli CONFIG SET maxmemory-policy allkeys-lru`\n2. `redis-cli CONFIG SET maxmemory 6442450944` (6GB)\n3. `redis-cli SHUTDOWN NOSAVE && systemctl start redis@prod-cache-01`\n4. Verify: `redis-cli PING` -> PONG\n5. Monitor: `redis-cli INFO stats | grep rejected_connections` should stop incrementing.\nRecovery ETA: 90s for Redis, +120s for app reconnection pool refresh."
+    },
+    {
+      "role": "user",
+      "text": "Yeah it's back. But this better not happen again."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "agent",
+      "text": "Preventive measures deployed: 1) Prometheus alert rule: `rate(http_requests_total{status=~'5..'}[5m]) > 0.05` (fires at 5% error rate). 2) Added to CI integration tests. 3) Implemented circuit breaker pattern (Resilience4j, threshold=50%, wait=30s). 4) Updated runbook: `docs/runbooks/RB-047-connection-pool-exhaustion.md`."
+    },
+    {
+      "role": "user",
+      "text": "About time. I expect a post-mortem and a plan to prevent this. This was unacceptable."
+    }
+  ],
+  "resolution_time_minutes": 40,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 1
+}

@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00599",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0209",
+  "agent_id": "EMP-0703",
+  "user_tone": "indirect",
+  "agent_style": "dismissive",
+  "conversation_length": 8,
+  "timestamp": "2024-12-28T15:28:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hi, so my docking station seems to have a problem with the USB-C port? Like when I plug in my cable nothing happens. I tried different cables and even my colleague's cable and still nothing. The other ports seem fine though..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay. Let me check."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "user",
+      "text": "I think it was working yesterday afternoon? Like around 4 or 5 PM I was using it fine. Then this morning it just... wasn't working anymore."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "agent",
+      "text": "Got a replacement keyboard ready. Pick it up from IT desk, 3rd floor."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed on our end too. Done."
+    },
+    {
+      "role": "user",
+      "text": "Perfect, I really appreciate you taking the time to explain everything too. That was really helpful!"
+    }
+  ],
+  "resolution_time_minutes": 16,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00875",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0544",
+  "agent_id": "EMP-0632",
+  "user_tone": "rude",
+  "agent_style": "professional",
+  "conversation_length": 18,
+  "timestamp": "2024-01-08T07:06:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "The checkout API has been SLOW for 2 HOURS. We're losing THOUSANDS in revenue every minute. Why hasn't anyone noticed this? Where is the on-call?"
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reporting this. I'll investigate immediately. Can you confirm your employee ID for me?"
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "It was working YESTERDAY. It broke OVERNIGHT. Which means YOUR team broke it during maintenance."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "user",
+      "text": "The error says 'OOMKilled'. It's been like this for since this morning. Would've been nice if your monitoring caught it BEFORE I had to report it."
+    },
+    {
+      "role": "agent",
+      "text": "I apologize - I was looking at the wrong time window in the logs. Let me re-examine with the correct timestamps."
+    },
+    {
+      "role": "user",
+      "text": "Get someone who actually knows what they're doing. This is ridiculous."
+    },
+    {
+      "role": "agent",
+      "text": "I apologize for the delay. I know this is frustrating. I've identified a different approach that should resolve this more quickly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "This is blocking my ENTIRE TEAM. Do you understand the business impact here?"
+    },
+    {
+      "role": "agent",
+      "text": "Quick update: I've narrowed it down to a configuration issue. Applying the fix now. Should be resolved within 3-4 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "I've traced the notification email drops to an SMTP connection pool exhaustion. The pool was configured for max 10 connections, but the email volume spike (Black Friday prep emails) required 50+. Connections were timing out and emails were being silently dropped. I've increased the pool to max=50, added connection timeout retry logic, and restarted the service. The backlog of 2,000+ emails is now draining at approximately 200 messages per second. All should be sent within 15 minutes."
+    },
+    {
+      "role": "user",
+      "text": "Working. But I want a post-mortem on why this took so long."
+    },
+    {
+      "role": "agent",
+      "text": "Perfect. I've verified the fix is stable. I'll schedule a brief post-mortem to ensure we prevent this from recurring. You'll receive a summary via email within 24 hours."
+    },
+    {
+      "role": "agent",
+      "text": "As a preventive measure, I've also added a monitoring alert that will trigger if this metric exceeds the threshold again. This way we'll catch it before it impacts users next time."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 54,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 3
+}

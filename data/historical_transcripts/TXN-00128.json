@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00128",
+  "ticket_type": "critical_outage",
+  "channel": "chat",
+  "employee_id": "EMP-0370",
+  "agent_id": "EMP-0565",
+  "user_tone": "indirect",
+  "agent_style": "technical",
+  "conversation_length": 15,
+  "timestamp": "2025-04-12T06:46:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey so RabbitMQ is doing something really weird? Like there are two groups of nodes that can't see each other? And messages that go to one group don't show up in the other. I think it's a split-brain situation..."
+    },
+    {
+      "role": "agent",
+      "text": "Critical incident acknowledged. Running parallel diagnostics: `kubectl get pods -A | grep -v Running`, checking CloudWatch alarms, and reviewing recent changes."
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "user",
+      "text": "I'm really worried about data loss here... like are we going to lose anything? What's the worst case?"
+    },
+    {
+      "role": "agent",
+      "text": "Acknowledged. Providing situation report now."
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "agent",
+      "text": "Progress: root cause identified (see above). Fix deployed to staging, verified. Now deploying to production via rolling update. Watching `kubectl rollout status deployment/$SERVICE` - 2/4 pods updated. ETA: 3 minutes."
+    },
+    {
+      "role": "user",
+      "text": "So um, it's been quite a while now and my manager is asking me what's going on... do you have any kind of timeline I can give them?"
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "agent",
+      "text": "CONFIRMED: Redis prod-cache-01 OOM.\n`redis-cli INFO memory`: used_memory=8,589,934,592 (8GB), maxmemory=8,589,934,592, maxmemory_policy=noeviction.\nEviction policy should be allkeys-lru. Changed in commit a4f7b2c (2025-05-28, maintenance window).\nFix sequence:\n1. `redis-cli CONFIG SET maxmemory-policy allkeys-lru`\n2. `redis-cli CONFIG SET maxmemory 6442450944` (6GB)\n3. `redis-cli SHUTDOWN NOSAVE && systemctl start redis@prod-cache-01`\n4. Verify: `redis-cli PING` -> PONG\n5. Monitor: `redis-cli INFO stats | grep rejected_connections` should stop incrementing.\nRecovery ETA: 90s for Redis, +120s for app reconnection pool refresh."
+    },
+    {
+      "role": "user",
+      "text": "Oh let me try... okay yeah it seems to be working now! That's great!"
+    },
+    {
+      "role": "agent",
+      "text": "Verified. All health checks passing. `curl -s http://localhost:8080/health | jq .status` returns 'UP'. Prometheus alerts cleared. Closing incident. Post-mortem scheduled for tomorrow 10:00 UTC."
+    },
+    {
+      "role": "agent",
+      "text": "Post-mortem initiated (PM-2847). Template: https://internal.wiki/pm-template. Preliminary timeline documented. Key investigation areas: 1) Change management gap (config change without review), 2) Monitoring blind spot (no alert on eviction policy change), 3) Capacity planning (maxmemory too close to actual usage). Blameless review scheduled: tomorrow 10:00 UTC, #incident-review Slack channel."
+    },
+    {
+      "role": "user",
+      "text": "Oh great, thanks so much for all your help! Sorry for being a pain about it. Have a good rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 19,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

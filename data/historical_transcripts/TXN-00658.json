@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00658",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0495",
+  "agent_id": "EMP-0620",
+  "user_tone": "indirect",
+  "agent_style": "filler_heavy",
+  "conversation_length": 18,
+  "timestamp": "2025-02-01T04:46:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey there, so the merchandising team is asking why new products aren't showing up in search? They added a bunch of stuff this morning and customers can't find them. I checked and the indexing seems to be really behind..."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Right, so, um, I'm going to look into this for you. Just, uh, let me get the right tools open here..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "user",
+      "text": "Yeah so I already tried restarting my computer and clearing the browser cache and stuff but it didn't help. I also tried from my phone and same thing..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "Oh and I should mention, it's not just me. Like my colleague next to me has the same problem and I think a few other people on the team too?"
+    },
+    {
+      "role": "agent",
+      "text": "So, uh, I was looking at the wrong thing I think. The, um, the error is actually coming from a different component. Let me, you know, redirect my investigation..."
+    },
+    {
+      "role": "user",
+      "text": "I don't want to be difficult but is there maybe someone else who could also look at this? Just to speed things up?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm, um, really sorry about the wait. I know this is frustrating. I've, uh, found a different approach that should work better."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "user",
+      "text": "I'm sorry to keep asking but it's been like 25 minutes and I'm getting a bit anxious about my deadlines..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, good news - I've narrowed it down. It's a, uh, configuration thing. I'm applying the fix right now. Should be, you know, resolved in like 3 or 4 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I found the problem. It's a, uh, missing database index. The query that fetches cart items is doing a, you know, full table scan on like 12 million rows instead of using an index. So I'm, um, creating the index now. It's a, uh, concurrent operation so there's no downtime. The latency should, you know, come back down to normal in about 5 minutes once the, um, query planner picks up the new index."
+    },
+    {
+      "role": "user",
+      "text": "Okay so I just tested it and it looks like it's working? Yeah the response times are back to normal I think!"
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "agent",
+      "text": "Oh and also, um, I've added a monitoring alert so that if this, you know, starts happening again we'll catch it much earlier. Like before it actually, uh, impacts anyone."
+    },
+    {
+      "role": "user",
+      "text": "Oh great, thanks so much for all your help! Sorry for being a pain about it. Have a good rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 55,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}

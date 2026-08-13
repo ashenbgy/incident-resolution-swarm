@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00583",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0558",
+  "agent_id": "EMP-0565",
+  "user_tone": "rude",
+  "agent_style": "dismissive",
+  "conversation_length": 8,
+  "timestamp": "2024-11-25T04:39:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "2,000 EMAILS DROPPED. Users aren't getting order confirmations. Support is drowning in tickets. This has been going on for 3 HOURS. THREE HOURS. How?"
+    },
+    {
+      "role": "agent",
+      "text": "Got it. One sec."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "user",
+      "text": "It was working YESTERDAY. It broke OVERNIGHT. Which means YOUR team broke it during maintenance."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "agent",
+      "text": "SMTP pool too small for the email volume. Increased it. Backlog draining now."
+    },
+    {
+      "role": "agent",
+      "text": "Good. Closing ticket. Let us know if it breaks again."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 19,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 2
+}

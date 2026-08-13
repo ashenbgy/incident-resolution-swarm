@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00542",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0208",
+  "agent_id": "EMP-0569",
+  "user_tone": "rude",
+  "agent_style": "dismissive",
+  "conversation_length": 8,
+  "timestamp": "2024-08-06T23:26:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "I STILL don't have staging DB access. I requested this a WEEK ago. I have a deployment in 2 hours and I can't test. This is completely unacceptable."
+    },
+    {
+      "role": "agent",
+      "text": "Alright, looking into it."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "It's not just me, it's my ENTIRE TEAM. 5+ people affected. This is a systemic failure, not a user error."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "agent",
+      "text": "SSH keys added to all prod servers. You're good."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed on our end too. Done."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 12,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 2
+}

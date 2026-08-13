@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00502",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0667",
+  "agent_id": "EMP-0607",
+  "user_tone": "indirect",
+  "agent_style": "professional",
+  "conversation_length": 18,
+  "timestamp": "2024-12-25T16:49:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey, so the engineering team is complaining that CI builds are taking forever now? Like what used to take 8 minutes is now taking almost an hour. Nobody can merge their PRs. I'm not sure what changed..."
+    },
+    {
+      "role": "agent",
+      "text": "Hi there! I can see your request. Let me look into this right away for you."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "So the error message is something like 'SSL_ERROR_HANDSHAKE_FAILURE'? I'm not sure if I'm reading it right. It started maybe about 15 minutes or so?"
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "Yeah so I already tried restarting my computer and clearing the browser cache and stuff but it didn't help. I also tried from my phone and same thing..."
+    },
+    {
+      "role": "agent",
+      "text": "I thought I found the issue - it looked like a configuration mismatch - but after testing, the problem persists. Let me try a different approach."
+    },
+    {
+      "role": "user",
+      "text": "Hey so I don't want to be pushy but it's been like 15 minutes and I'm not sure if anything is happening? Just wanted to check..."
+    },
+    {
+      "role": "agent",
+      "text": "I apologize for the delay. I know this is frustrating. I've identified a different approach that should resolve this more quickly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "So um, it's been quite a while now and my manager is asking me what's going on... do you have any kind of timeline I can give them?"
+    },
+    {
+      "role": "agent",
+      "text": "Status update: The fix is being deployed. It's a rolling update so there will be zero downtime. You should see improvement within 2-3 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Found the issue on prod-web-02. A log rotation cron job spawned 47 parallel gzip processes at once (the `--max-procs` flag was missing from the xargs command). Each gzip process is consuming 2% CPU. I'm killing them now with `pkill -f 'gzip.*access.log'`. CPU should drop immediately. I'm also fixing the cron to limit parallelism to 2 processes and adding `nice -n 19` so it doesn't impact production workloads even if it runs during peak hours."
+    },
+    {
+      "role": "user",
+      "text": "Okay so I just tested it and it looks like it's working? Yeah the response times are back to normal I think!"
+    },
+    {
+      "role": "agent",
+      "text": "Excellent! I can confirm on my end as well - all metrics are back to normal. I'll keep monitoring for the next hour to ensure stability. Is there anything else I can help you with?"
+    },
+    {
+      "role": "agent",
+      "text": "To prevent recurrence, I've implemented three changes: 1) Added a monitoring alert for early detection, 2) Updated the deployment checklist, and 3) Added a circuit breaker to prevent cascade failures."
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 77,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

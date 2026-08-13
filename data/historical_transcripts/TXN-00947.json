@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00947",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0556",
+  "agent_id": "EMP-0258",
+  "user_tone": "indirect",
+  "agent_style": "professional",
+  "conversation_length": 13,
+  "timestamp": "2024-11-25T22:24:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hi, so I just started as the new DevOps lead last week and I'm trying to set up my access to everything but the deployment pipeline says I don't have permission? I thought my onboarding was supposed to handle all this but apparently not..."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reaching out to Zuu Crew AI IT Support. I'll be happy to help you with this. Let me pull up your account details."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "Oh and I should mention, it's not just me. Like my colleague next to me has the same problem and I think a few other people on the team too?"
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "agent",
+      "text": "I thought I found the issue - it looked like a configuration mismatch - but after testing, the problem persists. Let me try a different approach."
+    },
+    {
+      "role": "user",
+      "text": "So um, it's been a while now and I'm getting a bit worried because I have a deadline coming up... is there any update?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "agent",
+      "text": "I've resolved this. The issue was that your Active Directory account had a stale Kerberos ticket that was conflicting with the new password. I've purged the old tickets, reset your account lockout counter, and forced a password sync across all integrated services. Your new password should now work everywhere - Jenkins, Grafana, SSO, and the wiki. Please try logging in now."
+    },
+    {
+      "role": "user",
+      "text": "Okay so I just tested it and it looks like it's working? Yeah the response times are back to normal I think!"
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "user",
+      "text": "Oh great, thanks so much for all your help! Sorry for being a pain about it. Have a good rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 13,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

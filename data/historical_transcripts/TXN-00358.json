@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00358",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0530",
+  "agent_id": "EMP-0401",
+  "user_tone": "rude",
+  "agent_style": "professional",
+  "conversation_length": 8,
+  "timestamp": "2025-02-02T01:15:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Jenkins broke after the forced password change YOUR system made me do. So your own security policy broke your own CI system. Brilliant."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reaching out to Zuu Crew AI IT Support. I'll be happy to help you with this. Let me pull up your account details."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "user",
+      "text": "It was working YESTERDAY. It broke OVERNIGHT. Which means YOUR team broke it during maintenance."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "agent",
+      "text": "I've identified the issue. Your VPN session had a stale token from a previous connection that wasn't properly terminated. I've cleared the stale session from the RADIUS server and reset your client certificate. Please disconnect your VPN client completely, wait 10 seconds, and reconnect. The new session should establish within 30 seconds. I've also set a 24-hour session timeout to prevent this from happening again."
+    },
+    {
+      "role": "agent",
+      "text": "Excellent! I can confirm on my end as well - all metrics are back to normal. I'll keep monitoring for the next hour to ensure stability. Is there anything else I can help you with?"
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 13,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

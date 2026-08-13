@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00320",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0604",
+  "agent_id": "EMP-0101",
+  "user_tone": "rude",
+  "agent_style": "filler_heavy",
+  "conversation_length": 15,
+  "timestamp": "2024-11-10T19:34:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "BACKUPS ARE CORRUPTED. THREE DAYS of backups are EMPTY. If we lose the primary database right now we lose EVERYTHING. How was this not monitored?!"
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, this is definitely critical. I'm, uh, I'm going to escalate this right away and, you know, start looking at what's happening..."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "user",
+      "text": "HOW DID THIS HAPPEN? Who was on call? Why didn't monitoring catch this?"
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I understand this is stressful. Let me, uh, explain what's happening and what we're doing..."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, quick update for you. I've, uh, found what's causing this and I'm working on the fix now. Should be, you know, about 5 more minutes or so. Getting closer!"
+    },
+    {
+      "role": "user",
+      "text": "25 MINUTES. My manager is on my back. Give me an ETA or I'm escalating to the CTO."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "agent",
+      "text": "Right so, um, the database is completely overwhelmed. There are like, uh, 2,847 connections waiting and all 100 slots are full. The problem is, um, a connection leak in the latest checkout-service deploy - it opens connections but, you know, never closes them. So I'm, uh, killing the stale connections first, then rolling back the deploy. The database should, um, start accepting connections again in about 2 minutes. Full recovery in, uh, about 5 minutes. I'll keep you, you know, updated."
+    },
+    {
+      "role": "user",
+      "text": "Yeah it's back. But this better not happen again."
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to schedule a post-mortem for this. We'll, you know, go through the whole timeline and figure out why our monitoring didn't, uh, catch it sooner. You'll get the, um, the document within like 48 hours."
+    },
+    {
+      "role": "user",
+      "text": "It works. But I'm still filing a complaint about the response time. This should have been fixed in 5 minutes, not 30."
+    }
+  ],
+  "resolution_time_minutes": 18,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 1
+}

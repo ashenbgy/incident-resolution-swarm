@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00125",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0682",
+  "agent_id": "EMP-0279",
+  "user_tone": "direct",
+  "agent_style": "professional",
+  "conversation_length": 8,
+  "timestamp": "2025-05-10T19:56:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Search indexing is 45 minutes behind. New products added this morning aren't showing up. The merchandising team is escalating."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reporting this. I'll investigate immediately. Can you confirm your employee ID for me?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "The server name is prod-db-01. It's in ap-south-1."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "agent",
+      "text": "I've identified the root cause. The checkout API slowness is caused by a missing database index. The query that fetches user cart items is doing a full table scan on the `orders` table (12M rows) instead of using an index. I'm creating the index now: `CREATE INDEX CONCURRENTLY idx_orders_user_created ON orders(user_id, created_at)`. This is a non-blocking operation so there's no downtime. P95 latency should drop from 5.2 seconds back to under 200ms within 5 minutes as the query planner picks up the new index."
+    },
+    {
+      "role": "agent",
+      "text": "Excellent! I can confirm on my end as well - all metrics are back to normal. I'll keep monitoring for the next hour to ensure stability. Is there anything else I can help you with?"
+    },
+    {
+      "role": "user",
+      "text": "Appreciated. Make sure this is documented so it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 40,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

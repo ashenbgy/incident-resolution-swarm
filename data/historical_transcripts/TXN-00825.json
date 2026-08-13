@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00825",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0117",
+  "agent_id": "EMP-0244",
+  "user_tone": "indirect",
+  "agent_style": "dismissive",
+  "conversation_length": 15,
+  "timestamp": "2024-09-03T23:49:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "So I just noticed that browsers are showing security warnings on our site? Like the padlock is broken and it says the certificate is expired. I checked and it looks like the certs on prod-web-01 and 02 both expired..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay. Critical. Looking now."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "user",
+      "text": "Oh god, so like how bad is this exactly? Like how many people are affected? Should I be panicking?"
+    },
+    {
+      "role": "agent",
+      "text": "Calm down. I'm on it."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "agent",
+      "text": "Deploying fix. Give it 3 minutes."
+    },
+    {
+      "role": "user",
+      "text": "Hey so I don't want to keep bothering you but this is blocking a bunch of other stuff I need to do today..."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "agent",
+      "text": "Redis OOM because eviction was set to noeviction. Fixing config and restarting. Back in 90 seconds."
+    },
+    {
+      "role": "user",
+      "text": "Oh let me try... okay yeah it seems to be working now! That's great!"
+    },
+    {
+      "role": "agent",
+      "text": "All good. Ticket closed."
+    },
+    {
+      "role": "agent",
+      "text": "Scheduling post-mortem. Will figure out how to prevent this."
+    },
+    {
+      "role": "user",
+      "text": "Perfect, I really appreciate you taking the time to explain everything too. That was really helpful!"
+    }
+  ],
+  "resolution_time_minutes": 21,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00822",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0396",
+  "agent_id": "EMP-0246",
+  "user_tone": "indirect",
+  "agent_style": "professional",
+  "conversation_length": 18,
+  "timestamp": "2025-04-20T22:30:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey, so my laptop is getting really really slow. Like it takes forever to boot up in the morning and when I try to run Docker and VS Code at the same time it just freezes completely. I've had it for a while now so maybe it's just old?"
+    },
+    {
+      "role": "agent",
+      "text": "Good day! I've received your ticket and I'm prioritizing it now. Let me check our systems."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "user",
+      "text": "The server is, um, let me look... I think it's prod-web-01? In ap-south-1 if that helps?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "Yeah so I already tried restarting my computer and clearing the browser cache and stuff but it didn't help. I also tried from my phone and same thing..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay, so my first hypothesis was incorrect. The service restart didn't resolve it. There's something more fundamental going on here. Let me escalate to L2."
+    },
+    {
+      "role": "user",
+      "text": "So um, it's been a while now and I'm getting a bit worried because I have a deadline coming up... is there any update?"
+    },
+    {
+      "role": "agent",
+      "text": "I apologize for the delay. I know this is frustrating. I've identified a different approach that should resolve this more quickly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "user",
+      "text": "Hey so I don't want to keep bothering you but this is blocking a bunch of other stuff I need to do today..."
+    },
+    {
+      "role": "agent",
+      "text": "Status update: The fix is being deployed. It's a rolling update so there will be zero downtime. You should see improvement within 2-3 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "I've ordered a replacement keyboard for you. Since you mentioned the spacebar specifically, this is likely a mechanical failure rather than a software issue. I've allocated a Logitech MX Keys from our inventory (asset tag KB-3921). You can pick it up from the IT desk on the 3rd floor right now, or I can have it delivered to your desk within the hour. Which would you prefer?"
+    },
+    {
+      "role": "user",
+      "text": "Let me check... oh nice, yeah I can get in now! And it seems fast too!"
+    },
+    {
+      "role": "agent",
+      "text": "Excellent! I can confirm on my end as well - all metrics are back to normal. I'll keep monitoring for the next hour to ensure stability. Is there anything else I can help you with?"
+    },
+    {
+      "role": "agent",
+      "text": "As a preventive measure, I've also added a monitoring alert that will trigger if this metric exceeds the threshold again. This way we'll catch it before it impacts users next time."
+    },
+    {
+      "role": "user",
+      "text": "Perfect, I really appreciate you taking the time to explain everything too. That was really helpful!"
+    }
+  ],
+  "resolution_time_minutes": 29,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 3
+}

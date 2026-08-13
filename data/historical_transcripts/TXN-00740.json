@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00740",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0020",
+  "agent_id": "EMP-0411",
+  "user_tone": "indirect",
+  "agent_style": "technical",
+  "conversation_length": 8,
+  "timestamp": "2025-03-24T04:14:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey, so I changed my password yesterday because it expired and now Jenkins won't let me in? Like it accepts my old password on some things but not others and I'm really confused about what's going on..."
+    },
+    {
+      "role": "agent",
+      "text": "Understood. Querying Grafana dashboards and Elasticsearch logs for the relevant timeframe."
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "user",
+      "text": "I think it was working yesterday afternoon? Like around 4 or 5 PM I was using it fine. Then this morning it just... wasn't working anymore."
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "agent",
+      "text": "Issue: account in pg_hba.conf deny list (added by automated security scan at 02:14 UTC). Fix: removed entry from `/etc/postgresql/14/main/pg_hba.conf`, ran `SELECT pg_reload_conf()`. Also added employee to `staging-readwrite` role: `GRANT staging_readwrite TO \"EMP-0020\"`. Verified with test connection: `psql -h staging-db.internal -U EMP-0020 -d staging -c 'SELECT 1'` - success."
+    },
+    {
+      "role": "agent",
+      "text": "Verified. All health checks passing. `curl -s http://localhost:8080/health | jq .status` returns 'UP'. Prometheus alerts cleared. Closing incident. Post-mortem scheduled for tomorrow 10:00 UTC."
+    },
+    {
+      "role": "user",
+      "text": "Perfect, I really appreciate you taking the time to explain everything too. That was really helpful!"
+    }
+  ],
+  "resolution_time_minutes": 11,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

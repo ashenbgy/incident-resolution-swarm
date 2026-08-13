@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00347",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0014",
+  "agent_id": "EMP-0052",
+  "user_tone": "direct",
+  "agent_style": "dismissive",
+  "conversation_length": 13,
+  "timestamp": "2025-01-13T20:52:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "My VPN isn't connecting. Employee ID EMP-0014. I've been trying for 20 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Yeah, what's the issue?"
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "It's affecting my entire team, not just me. At least 5 people have the same issue."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "agent",
+      "text": "Nope, not that. Hold on."
+    },
+    {
+      "role": "user",
+      "text": "I have a meeting in 30 minutes and I need this working before then."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "agent",
+      "text": "SSH keys added to all prod servers. You're good."
+    },
+    {
+      "role": "user",
+      "text": "Checking now... okay, I can access it. Response times look normal."
+    },
+    {
+      "role": "agent",
+      "text": "Good. Closing ticket. Let us know if it breaks again."
+    },
+    {
+      "role": "user",
+      "text": "Good. Let me know if you need anything else from me for the post-mortem."
+    }
+  ],
+  "resolution_time_minutes": 13,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 3
+}

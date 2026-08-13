@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00162",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0432",
+  "agent_id": "EMP-0120",
+  "user_tone": "polite",
+  "agent_style": "technical",
+  "conversation_length": 13,
+  "timestamp": "2024-05-23T05:45:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hi there, I apologize for the urgency but I believe we have a critical database outage. postgres-primary appears to be completely unresponsive and all dependent services are failing. This seems to need immediate escalation."
+    },
+    {
+      "role": "agent",
+      "text": "Got it. Running diagnostics. Checking pod health, network connectivity, and resource utilization."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "user",
+      "text": "Of course! My employee ID is EMP-0432 and I'm in the Customer Support division. Let me know if you need anything else."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "agent",
+      "text": "First attempt: restarted the pod. Pod came back but same error. This isn't a transient failure. Checking the underlying persistent volume and config maps for corruption."
+    },
+    {
+      "role": "user",
+      "text": "I'm sorry to ask, but do you have an estimate on how much longer this might take? I have a deadline approaching."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2 SRE. Paging on-call: @sre-oncall. Sharing diagnostic data via incident channel #inc-1091."
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "agent",
+      "text": "CONFIRMED: Redis prod-cache-01 OOM.\n`redis-cli INFO memory`: used_memory=8,589,934,592 (8GB), maxmemory=8,589,934,592, maxmemory_policy=noeviction.\nEviction policy should be allkeys-lru. Changed in commit a4f7b2c (2025-05-28, maintenance window).\nFix sequence:\n1. `redis-cli CONFIG SET maxmemory-policy allkeys-lru`\n2. `redis-cli CONFIG SET maxmemory 6442450944` (6GB)\n3. `redis-cli SHUTDOWN NOSAVE && systemctl start redis@prod-cache-01`\n4. Verify: `redis-cli PING` -> PONG\n5. Monitor: `redis-cli INFO stats | grep rejected_connections` should stop incrementing.\nRecovery ETA: 90s for Redis, +120s for app reconnection pool refresh."
+    },
+    {
+      "role": "user",
+      "text": "I just tested it and everything looks great! Response times are back to normal. I really appreciate your quick work!"
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "user",
+      "text": "That's perfect, thank you! I'm very grateful for how thoroughly you handled this. Please don't hesitate to reach out if you need anything from me."
+    }
+  ],
+  "resolution_time_minutes": 20,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 3
+}

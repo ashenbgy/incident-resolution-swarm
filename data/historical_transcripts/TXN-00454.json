@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00454",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0221",
+  "agent_id": "EMP-0374",
+  "user_tone": "direct",
+  "agent_style": "technical",
+  "conversation_length": 18,
+  "timestamp": "2024-12-13T18:37:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Notification service has dropped 2,000+ emails in the last 3 hours. Users aren't getting order confirmations. Support tickets are flooding in."
+    },
+    {
+      "role": "agent",
+      "text": "Got it. Running diagnostics. Checking pod health, network connectivity, and resource utilization."
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "user",
+      "text": "I've already tried restarting. Didn't help. Also cleared cache."
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "user",
+      "text": "The error message says: 'Permission denied (publickey)'. Started happening about since this morning."
+    },
+    {
+      "role": "agent",
+      "text": "First attempt: restarted the pod. Pod came back but same error. This isn't a transient failure. Checking the underlying persistent volume and config maps for corruption."
+    },
+    {
+      "role": "user",
+      "text": "Is there someone more senior who can look at this?"
+    },
+    {
+      "role": "agent",
+      "text": "Apologies for the false start. Revised hypothesis based on new data. Proceeding with alternative fix."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2 SRE. Paging on-call: @sre-oncall. Sharing diagnostic data via incident channel #inc-837."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "user",
+      "text": "This is blocking 3 other tasks. Every minute counts."
+    },
+    {
+      "role": "agent",
+      "text": "Update: fix applied. Monitoring metrics: error_rate dropping (was 45%, now 12%). Connection pool recovering (was 100/100, now 34/100). Full recovery ETA: 2-3 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: sequential scan on `orders` table (12.4M rows, 2.1GB). Query: `SELECT * FROM orders WHERE user_id = $1 ORDER BY created_at DESC LIMIT 10`. EXPLAIN shows Seq Scan (cost=0.00..458291.12). Fix: `CREATE INDEX CONCURRENTLY idx_orders_user_created ON orders(user_id, created_at DESC)`. Index build ETA: ~3 min (non-blocking). Post-index EXPLAIN should show Index Scan (cost=0.43..8.45). P95 latency target: <200ms."
+    },
+    {
+      "role": "user",
+      "text": "Checking now... okay, I can access it. Response times look normal."
+    },
+    {
+      "role": "agent",
+      "text": "Verified. All health checks passing. `curl -s http://localhost:8080/health | jq .status` returns 'UP'. Prometheus alerts cleared. Closing incident. Post-mortem scheduled for tomorrow 10:00 UTC."
+    },
+    {
+      "role": "agent",
+      "text": "Preventive measures deployed: 1) Prometheus alert rule: `rate(http_requests_total{status=~'5..'}[5m]) > 0.05` (fires at 5% error rate). 2) Added to CI integration tests. 3) Implemented circuit breaker pattern (Resilience4j, threshold=50%, wait=30s). 4) Updated runbook: `docs/runbooks/RB-047-connection-pool-exhaustion.md`."
+    },
+    {
+      "role": "user",
+      "text": "Appreciated. Make sure this is documented so it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 79,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

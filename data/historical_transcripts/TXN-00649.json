@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00649",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0348",
+  "agent_id": "EMP-0421",
+  "user_tone": "direct",
+  "agent_style": "technical",
+  "conversation_length": 18,
+  "timestamp": "2024-10-12T11:37:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Database connection pool on postgres-primary is at 98/100. Queries are starting to queue. If we hit 100, everything will cascade fail."
+    },
+    {
+      "role": "agent",
+      "text": "Acknowledged. Pulling up Prometheus metrics and service logs for the affected components."
+    },
+    {
+      "role": "agent",
+      "text": "Checking Prometheus: `rate(http_request_duration_seconds_bucket{service='checkout-api'}[5m])`. Also tailing logs: `kubectl logs -f deployment/checkout-api --since=10m`."
+    },
+    {
+      "role": "user",
+      "text": "I last had access yesterday at around 4 PM. It broke sometime overnight."
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "user",
+      "text": "The error message says: 'EHOSTUNREACH'. Started happening about since this morning."
+    },
+    {
+      "role": "agent",
+      "text": "Initial hypothesis: stale DNS cache. Ran `systemd-resolve --flush-caches` but issue persists. Moving to hypothesis 2: upstream resolver misconfiguration. Checking `/etc/resolv.conf` and CoreDNS configmap."
+    },
+    {
+      "role": "user",
+      "text": "I have a meeting in 30 minutes and I need this working before then."
+    },
+    {
+      "role": "agent",
+      "text": "Apologies for the false start. Revised hypothesis based on new data. Proceeding with alternative fix."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2 SRE. Paging on-call: @sre-oncall. Sharing diagnostic data via incident channel #inc-760."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "user",
+      "text": "This is blocking 3 other tasks. Every minute counts."
+    },
+    {
+      "role": "agent",
+      "text": "Progress: root cause identified (see above). Fix deployed to staging, verified. Now deploying to production via rolling update. Watching `kubectl rollout status deployment/$SERVICE` - 2/4 pods updated. ETA: 3 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: `/etc/cron.d/logrotate` running `find /var/log -name '*.log' | xargs gzip` without `--max-procs`. Spawned 47 parallel gzip processes (one per log file). Each consuming ~2% CPU = 94% total. Fix: `pkill -f 'gzip.*access.log'` (immediate). Permanent fix: `find /var/log -name '*.log' -print0 | xargs -0 -P2 nice -n 19 gzip`. Also adding `ionice -c3` to prevent I/O starvation."
+    },
+    {
+      "role": "user",
+      "text": "Verified. The service is back up. Metrics look healthy."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "agent",
+      "text": "Preventive measures deployed: 1) Prometheus alert rule: `rate(http_requests_total{status=~'5..'}[5m]) > 0.05` (fires at 5% error rate). 2) Added to CI integration tests. 3) Implemented circuit breaker pattern (Resilience4j, threshold=50%, wait=30s). 4) Updated runbook: `docs/runbooks/RB-047-connection-pool-exhaustion.md`."
+    },
+    {
+      "role": "user",
+      "text": "Good. Let me know if you need anything else from me for the post-mortem."
+    }
+  ],
+  "resolution_time_minutes": 49,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

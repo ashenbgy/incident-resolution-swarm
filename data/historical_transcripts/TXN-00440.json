@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00440",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0383",
+  "agent_id": "EMP-0082",
+  "user_tone": "indirect",
+  "agent_style": "dismissive",
+  "conversation_length": 15,
+  "timestamp": "2025-01-29T12:29:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey so the storage monitoring is showing something really scary? Like two disks failed at the same time on the primary array. It's RAID-6 so it can survive 2 disk failures but if one more goes we lose everything..."
+    },
+    {
+      "role": "agent",
+      "text": "Got it. Escalating."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "user",
+      "text": "So um, should we like get more people involved? Like should I message the VP or something?"
+    },
+    {
+      "role": "agent",
+      "text": "Calm down. I'm on it."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "agent",
+      "text": "Still working on it. Almost there."
+    },
+    {
+      "role": "user",
+      "text": "So um, it's been quite a while now and my manager is asking me what's going on... do you have any kind of timeline I can give them?"
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "agent",
+      "text": "Auth pods OOMKilled. Scaling up with more memory. Back in 45 seconds."
+    },
+    {
+      "role": "user",
+      "text": "Oh let me try... okay yeah it seems to be working now! That's great!"
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed on our end too. Done."
+    },
+    {
+      "role": "agent",
+      "text": "Scheduling post-mortem. Will figure out how to prevent this."
+    },
+    {
+      "role": "user",
+      "text": "Perfect, I really appreciate you taking the time to explain everything too. That was really helpful!"
+    }
+  ],
+  "resolution_time_minutes": 22,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00099",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0305",
+  "agent_id": "EMP-0634",
+  "user_tone": "slang",
+  "agent_style": "dismissive",
+  "conversation_length": 18,
+  "timestamp": "2025-01-08T14:11:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "ci pipeline went from 8 min to 52 min overnight. whole team blocked nobody can deploy smh"
+    },
+    {
+      "role": "agent",
+      "text": "Got it. One sec."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "user",
+      "text": "error says 'HTTP 403 Forbidden'. been like this for 30 minutes lol"
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "user",
+      "text": "server is prod-db-01 in us-east-1 if that helps"
+    },
+    {
+      "role": "agent",
+      "text": "Nope, not that. Hold on."
+    },
+    {
+      "role": "user",
+      "text": "yo its been 15 min whats happening"
+    },
+    {
+      "role": "agent",
+      "text": "Sorry about that. Trying something else."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "bro its been 25 min my manager asking whats up. eta??"
+    },
+    {
+      "role": "agent",
+      "text": "Still working on it. Almost there."
+    },
+    {
+      "role": "agent",
+      "text": "Runaway cron job eating CPU. Killed it. Fixed the config so it won't happen again."
+    },
+    {
+      "role": "user",
+      "text": "ayyy we back. looks good"
+    },
+    {
+      "role": "agent",
+      "text": "All good. Ticket closed."
+    },
+    {
+      "role": "agent",
+      "text": "Added an alert so we catch it earlier next time."
+    },
+    {
+      "role": "user",
+      "text": "legend. thanks g \ud83d\ude4f"
+    }
+  ],
+  "resolution_time_minutes": 37,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 3
+}

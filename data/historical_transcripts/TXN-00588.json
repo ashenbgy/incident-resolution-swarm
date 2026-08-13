@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00588",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0634",
+  "agent_id": "EMP-0442",
+  "user_tone": "rude",
+  "agent_style": "professional",
+  "conversation_length": 13,
+  "timestamp": "2024-04-22T06:31:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "I've been asking for a proper monitor for MONTHS. I'm a senior designer working on a 22-inch 1080p screen in 2025. This is embarrassing. Every other company provides proper equipment."
+    },
+    {
+      "role": "agent",
+      "text": "Good day! I've received your ticket and I'm prioritizing it now. Let me check our systems."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "It's not just me, it's my ENTIRE TEAM. 5+ people affected. This is a systemic failure, not a user error."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "agent",
+      "text": "I apologize - I was looking at the wrong time window in the logs. Let me re-examine with the correct timestamps."
+    },
+    {
+      "role": "user",
+      "text": "I have a meeting in 30 minutes. If this isn't fixed by then, I'm going to your manager."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "agent",
+      "text": "I've assessed your laptop screen and confirmed it's a hardware failure (spreading dead pixel cluster indicates LCD panel degradation). I've created hardware ticket HW-4892 for an LCD panel replacement. Based on your model (ThinkPad X1 Carbon Gen 9), we have compatible panels in stock. Our hardware technician can replace it tomorrow between 10 AM and 12 PM at your desk. The repair takes about 45 minutes. In the meantime, I can provide you with a temporary external monitor if you need one today."
+    },
+    {
+      "role": "user",
+      "text": "Working. But I want a post-mortem on why this took so long."
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "user",
+      "text": "About time. I expect a post-mortem and a plan to prevent this. This was unacceptable."
+    }
+  ],
+  "resolution_time_minutes": 22,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}

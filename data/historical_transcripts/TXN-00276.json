@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00276",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0111",
+  "agent_id": "EMP-0666",
+  "user_tone": "direct",
+  "agent_style": "technical",
+  "conversation_length": 18,
+  "timestamp": "2025-01-27T00:02:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Notification service has dropped 2,000+ emails in the last 3 hours. Users aren't getting order confirmations. Support tickets are flooding in."
+    },
+    {
+      "role": "agent",
+      "text": "Roger. Checking the observability stack. Give me 30 seconds to correlate the data."
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "user",
+      "text": "The error message says: 'ImagePullBackOff'. Started happening about about 15 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Checking Prometheus: `rate(http_request_duration_seconds_bucket{service='checkout-api'}[5m])`. Also tailing logs: `kubectl logs -f deployment/checkout-api --since=10m`."
+    },
+    {
+      "role": "user",
+      "text": "I last had access yesterday at around 4 PM. It broke sometime overnight."
+    },
+    {
+      "role": "agent",
+      "text": "Thought it was a network policy blocking traffic. Verified with `kubectl get networkpolicies -A` - no relevant policies. Must be at the application or infrastructure layer."
+    },
+    {
+      "role": "user",
+      "text": "I have a meeting in 30 minutes and I need this working before then."
+    },
+    {
+      "role": "agent",
+      "text": "Apologies for the false start. Revised hypothesis based on new data. Proceeding with alternative fix."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2 SRE. Paging on-call: @sre-oncall. Sharing diagnostic data via incident channel #inc-919."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "user",
+      "text": "It's now been 25 minutes. I need a concrete update with an ETA."
+    },
+    {
+      "role": "agent",
+      "text": "Progress: root cause identified (see above). Fix deployed to staging, verified. Now deploying to production via rolling update. Watching `kubectl rollout status deployment/$SERVICE` - 2/4 pods updated. ETA: 3 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: `UserSessionCache` class uses `ConcurrentHashMap<String, SessionObject>` with no eviction policy. After 6h uptime: 847,291 entries, RSS=3.8GB (heap dump analysis via `jmap -dump:live,format=b,file=/tmp/heap.hprof`). Fix in v2.3.2: replaced with Caffeine cache (`Caffeine.newBuilder().maximumSize(10000).expireAfterAccess(Duration.ofHours(1)).build()`). Deploying via rolling update: `kubectl rollout restart deployment/user-service`. Monitoring RSS via Prometheus `process_resident_memory_bytes`."
+    },
+    {
+      "role": "user",
+      "text": "Verified. The service is back up. Metrics look healthy."
+    },
+    {
+      "role": "agent",
+      "text": "Verified. All health checks passing. `curl -s http://localhost:8080/health | jq .status` returns 'UP'. Prometheus alerts cleared. Closing incident. Post-mortem scheduled for tomorrow 10:00 UTC."
+    },
+    {
+      "role": "agent",
+      "text": "Preventive measures deployed: 1) Prometheus alert rule: `rate(http_requests_total{status=~'5..'}[5m]) > 0.05` (fires at 5% error rate). 2) Added to CI integration tests. 3) Implemented circuit breaker pattern (Resilience4j, threshold=50%, wait=30s). 4) Updated runbook: `docs/runbooks/RB-047-connection-pool-exhaustion.md`."
+    },
+    {
+      "role": "user",
+      "text": "Thanks. Close the ticket."
+    }
+  ],
+  "resolution_time_minutes": 63,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 1
+}

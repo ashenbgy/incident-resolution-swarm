@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00963",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0747",
+  "agent_id": "EMP-0349",
+  "user_tone": "direct",
+  "agent_style": "professional",
+  "conversation_length": 18,
+  "timestamp": "2024-07-22T21:43:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "user-service memory usage has grown from 512MB to 3.8GB over the past 6 hours. Classic memory leak pattern. It'll OOM within the hour."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reaching out to Zuu Crew AI IT Support. I'll be happy to help you with this. Let me pull up your account details."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "The server name is prod-cache-01. It's in ap-south-1."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "It's affecting my entire team, not just me. At least 5 people have the same issue."
+    },
+    {
+      "role": "agent",
+      "text": "I apologize - I was looking at the wrong time window in the logs. Let me re-examine with the correct timestamps."
+    },
+    {
+      "role": "user",
+      "text": "This is taking too long. Can you escalate this?"
+    },
+    {
+      "role": "agent",
+      "text": "I apologize for the delay. I know this is frustrating. I've identified a different approach that should resolve this more quickly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "My manager is asking for a status. What do I tell them?"
+    },
+    {
+      "role": "agent",
+      "text": "Quick update: I've narrowed it down to a configuration issue. Applying the fix now. Should be resolved within 3-4 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Found the issue on prod-web-02. A log rotation cron job spawned 47 parallel gzip processes at once (the `--max-procs` flag was missing from the xargs command). Each gzip process is consuming 2% CPU. I'm killing them now with `pkill -f 'gzip.*access.log'`. CPU should drop immediately. I'm also fixing the cron to limit parallelism to 2 processes and adding `nice -n 19` so it doesn't impact production workloads even if it runs during peak hours."
+    },
+    {
+      "role": "user",
+      "text": "Confirmed working. Thank you."
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "agent",
+      "text": "I've updated our runbook with the steps I took today so that if this happens again, any engineer can resolve it quickly. I've also added this scenario to our automated testing suite."
+    },
+    {
+      "role": "user",
+      "text": "Good. Let me know if you need anything else from me for the post-mortem."
+    }
+  ],
+  "resolution_time_minutes": 44,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

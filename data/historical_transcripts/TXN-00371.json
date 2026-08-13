@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00371",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0234",
+  "agent_id": "EMP-0731",
+  "user_tone": "rude",
+  "agent_style": "technical",
+  "conversation_length": 13,
+  "timestamp": "2024-08-25T03:30:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "The ENTIRE engineering team has been blocked for HOURS because CI takes 52 minutes. Nobody can deploy. Nobody can merge. This is costing us an entire day of productivity."
+    },
+    {
+      "role": "agent",
+      "text": "Roger. Checking the observability stack. Give me 30 seconds to correlate the data."
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "user",
+      "text": "Employee ID EMP-0234. Sales division. How do you not have this information already?"
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "agent",
+      "text": "Initial hypothesis: stale DNS cache. Ran `systemd-resolve --flush-caches` but issue persists. Moving to hypothesis 2: upstream resolver misconfiguration. Checking `/etc/resolv.conf` and CoreDNS configmap."
+    },
+    {
+      "role": "user",
+      "text": "It's been 15 MINUTES. Are you actually doing anything or just sitting there?"
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2 SRE. Paging on-call: @sre-oncall. Sharing diagnostic data via incident channel #inc-792."
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: sequential scan on `orders` table (12.4M rows, 2.1GB). Query: `SELECT * FROM orders WHERE user_id = $1 ORDER BY created_at DESC LIMIT 10`. EXPLAIN shows Seq Scan (cost=0.00..458291.12). Fix: `CREATE INDEX CONCURRENTLY idx_orders_user_created ON orders(user_id, created_at DESC)`. Index build ETA: ~3 min (non-blocking). Post-index EXPLAIN should show Index Scan (cost=0.43..8.45). P95 latency target: <200ms."
+    },
+    {
+      "role": "user",
+      "text": "Yeah it's back. But this better not happen again."
+    },
+    {
+      "role": "agent",
+      "text": "Verified. All health checks passing. `curl -s http://localhost:8080/health | jq .status` returns 'UP'. Prometheus alerts cleared. Closing incident. Post-mortem scheduled for tomorrow 10:00 UTC."
+    },
+    {
+      "role": "user",
+      "text": "About time. I expect a post-mortem and a plan to prevent this. This was unacceptable."
+    }
+  ],
+  "resolution_time_minutes": 39,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}

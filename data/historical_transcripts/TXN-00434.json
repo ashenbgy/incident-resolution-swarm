@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00434",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0637",
+  "agent_id": "EMP-0629",
+  "user_tone": "rude",
+  "agent_style": "filler_heavy",
+  "conversation_length": 8,
+  "timestamp": "2024-11-27T11:44:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Locked out of Grafana in the middle of a P1 investigation. Are you kidding me? This is actively making an outage WORSE."
+    },
+    {
+      "role": "agent",
+      "text": "Hey there! Um, so let me, uh, take a look at what's going on here. Just give me a moment to, you know, pull up the right dashboard..."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "user",
+      "text": "The error says 'OOMKilled'. It's been like this for 30 minutes. Would've been nice if your monitoring caught it BEFORE I had to report it."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, I figured it out. Your account was, uh, accidentally flagged by a security scan that ran last night. It, you know, flags accounts without recent activity and yours got caught up in it. So I've, um, removed you from the deny list and added you to the right group. You should be able to, uh, connect now. I also whitelisted you so it won't, you know, happen again."
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "user",
+      "text": "It works. But I'm still filing a complaint about the response time. This should have been fixed in 5 minutes, not 30."
+    }
+  ],
+  "resolution_time_minutes": 7,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 2
+}

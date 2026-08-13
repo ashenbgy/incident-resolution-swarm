@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00275",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0086",
+  "agent_id": "EMP-0643",
+  "user_tone": "slang",
+  "agent_style": "professional",
+  "conversation_length": 13,
+  "timestamp": "2024-11-08T17:52:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "elasticsearch disks almost full gonna go read-only soon \ud83d\udc80 two nodes at 95%"
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reaching out to Zuu Crew AI IT Support. I'll be happy to help you with this. Let me pull up your account details."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "server is prod-web-02 in ap-south-1 if that helps"
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "agent",
+      "text": "I thought I found the issue - it looked like a configuration mismatch - but after testing, the problem persists. Let me try a different approach."
+    },
+    {
+      "role": "user",
+      "text": "got a meeting in 30 need this fixed before then"
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "agent",
+      "text": "The search indexing delay is caused by a stuck Elasticsearch reindex task (task_id: xK4mB2nRQ). It's been running for 3 hours on a single thread and is only 12% complete. I'm cancelling it and restarting with `slices=auto` for parallel processing across all data nodes. The new reindex should complete in approximately 8 minutes. I'm also adding a monitoring alert for reindex tasks that exceed 30 minutes."
+    },
+    {
+      "role": "user",
+      "text": "works now lol thanks fam"
+    },
+    {
+      "role": "agent",
+      "text": "Perfect. I've verified the fix is stable. I'll schedule a brief post-mortem to ensure we prevent this from recurring. You'll receive a summary via email within 24 hours."
+    },
+    {
+      "role": "user",
+      "text": "nice one bro. we good now \u270c\ufe0f"
+    }
+  ],
+  "resolution_time_minutes": 28,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

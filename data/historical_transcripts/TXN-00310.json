@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00310",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0513",
+  "agent_id": "EMP-0390",
+  "user_tone": "direct",
+  "agent_style": "filler_heavy",
+  "conversation_length": 8,
+  "timestamp": "2024-04-28T04:10:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Mouse left-click is double-clicking on single clicks. Makes everything unusable. Need replacement ASAP."
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Okay so, um, I see your request here. Let me just, uh, check a few things. Bear with me for a sec..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "It's affecting my entire team, not just me. At least 5 people have the same issue."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, I've approved your monitor request. Based on, uh, your role and the design work, I'm getting you a Dell U2723QE which is, you know, 27 inches, 4K, USB-C. It's our, um, standard for design roles. I've submitted the, uh, purchase order and it should ship in like 2 days. I'll, you know, send you the tracking number when it does."
+    },
+    {
+      "role": "agent",
+      "text": "Oh great! Yeah I can, um, confirm on my end too - all the metrics are, you know, back to normal. I'll keep, uh, monitoring for a while just to make sure it stays stable. Is there, um, anything else I can help with?"
+    },
+    {
+      "role": "user",
+      "text": "Appreciated. Make sure this is documented so it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 16,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 2
+}

@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00148",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0215",
+  "agent_id": "EMP-0610",
+  "user_tone": "slang",
+  "agent_style": "technical",
+  "conversation_length": 13,
+  "timestamp": "2024-05-06T16:59:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "dns is completely broken nothing resolves. every service timing out. absolute chaos rn"
+    },
+    {
+      "role": "agent",
+      "text": "Understood. Querying Grafana dashboards and Elasticsearch logs for the relevant timeframe."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "user",
+      "text": "server is prod-queue-01 in eu-west-1 if that helps"
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "agent",
+      "text": "First attempt: restarted the pod. Pod came back but same error. This isn't a transient failure. Checking the underlying persistent volume and config maps for corruption."
+    },
+    {
+      "role": "user",
+      "text": "is there someone else who can look at this lol"
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2 SRE. Paging on-call: @sre-oncall. Sharing diagnostic data via incident channel #inc-1098."
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "agent",
+      "text": "CONFIRMED: postgres-primary connection exhaustion.\n`SELECT count(*) FROM pg_stat_activity`: 100 active (max_connections=100).\n`SELECT count(*) FROM pg_stat_activity WHERE state='idle in transaction'`: 87 (!!)\nRoot cause: checkout-service v3.1.0 payment retry loop opens new connection per retry without closing.\nFix:\n1. `SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE state='idle in transaction' AND query_start < now() - interval '5 min'` (kills 87 leaked connections)\n2. `kubectl rollout undo deployment/checkout-service` (reverts to v3.0.9)\n3. Verify: `SELECT count(*) FROM pg_stat_activity WHERE state='active'` should drop to <20\n4. Monitor: `pg_stat_activity` and connection pool metrics in Grafana."
+    },
+    {
+      "role": "user",
+      "text": "yooo its working now nice \ud83d\ude4f"
+    },
+    {
+      "role": "agent",
+      "text": "Verified. All health checks passing. `curl -s http://localhost:8080/health | jq .status` returns 'UP'. Prometheus alerts cleared. Closing incident. Post-mortem scheduled for tomorrow 10:00 UTC."
+    },
+    {
+      "role": "user",
+      "text": "legend. thanks g \ud83d\ude4f"
+    }
+  ],
+  "resolution_time_minutes": 22,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

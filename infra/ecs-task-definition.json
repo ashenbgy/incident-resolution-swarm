@@ -1,0 +1,108 @@
+{
+  "family": "zuucrew-incident-swarm",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "2048",
+  "executionRoleArn": "TASK_EXECUTION_ROLE_ARN",
+  "taskRoleArn": "TASK_ROLE_ARN",
+  "containerDefinitions": [
+    {
+      "name": "api",
+      "image": "ECR_IMAGE",
+      "essential": true,
+      "portMappings": [{"containerPort": 8000, "protocol": "tcp"}],
+      "environment": [
+        {"name": "APP_ENV", "value": "production"},
+        {"name": "AWS_REGION", "value": "AWS_REGION_VALUE"},
+        {"name": "S3_PREFIX", "value": "historical-transcripts/"},
+        {"name": "MAX_TOOL_RETRIES", "value": "3"},
+        {"name": "ALLOW_REMEDIATION", "value": "false"}
+      ],
+      "secrets": [
+        {"name": "S3_BUCKET", "valueFrom": "/zuucrew/prod/s3-bucket"},
+        {"name": "QDRANT_URL", "valueFrom": "/zuucrew/prod/qdrant-url"},
+        {"name": "QDRANT_API_KEY", "valueFrom": "/zuucrew/prod/qdrant-api-key"},
+        {"name": "OPENAI_API_KEY", "valueFrom": "/zuucrew/prod/openai-api-key"},
+        {"name": "LANGFUSE_PUBLIC_KEY", "valueFrom": "/zuucrew/prod/langfuse-public-key"},
+        {"name": "LANGFUSE_SECRET_KEY", "valueFrom": "/zuucrew/prod/langfuse-secret-key"},
+        {"name": "LANGFUSE_HOST", "valueFrom": "/zuucrew/prod/langfuse-host"}
+      ],
+      "healthCheck": {
+        "command": ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\" || exit 1"],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 30
+      },
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/zuucrew-incident-swarm",
+          "awslogs-region": "AWS_REGION_VALUE",
+          "awslogs-stream-prefix": "api"
+        }
+      }
+    },
+    {
+      "name": "memory-worker",
+      "image": "ECR_IMAGE",
+      "essential": true,
+      "command": ["python", "-m", "app.worker"],
+      "environment": [
+        {"name": "APP_ENV", "value": "production"},
+        {"name": "AWS_REGION", "value": "AWS_REGION_VALUE"},
+        {"name": "S3_PREFIX", "value": "historical-transcripts/"},
+        {"name": "INGESTION_INTERVAL_SECONDS", "value": "3600"}
+      ],
+      "secrets": [
+        {"name": "S3_BUCKET", "valueFrom": "/zuucrew/prod/s3-bucket"},
+        {"name": "QDRANT_URL", "valueFrom": "/zuucrew/prod/qdrant-url"},
+        {"name": "QDRANT_API_KEY", "valueFrom": "/zuucrew/prod/qdrant-api-key"},
+        {"name": "OPENAI_API_KEY", "valueFrom": "/zuucrew/prod/openai-api-key"},
+        {"name": "DISTILLATION_MODEL", "valueFrom": "/zuucrew/prod/distillation-model"}
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/zuucrew-incident-swarm",
+          "awslogs-region": "AWS_REGION_VALUE",
+          "awslogs-stream-prefix": "memory-worker"
+        }
+      }
+    },
+    {
+      "name": "voice-worker",
+      "image": "ECR_IMAGE",
+      "essential": true,
+      "command": ["python", "-m", "app.voice", "start"],
+      "environment": [
+        {"name": "APP_ENV", "value": "production"},
+        {"name": "AWS_REGION", "value": "AWS_REGION_VALUE"},
+        {"name": "MAX_TOOL_RETRIES", "value": "3"},
+        {"name": "VOICE_STT_MODEL", "value": "gpt-4o-mini-transcribe"},
+        {"name": "VOICE_TTS_MODEL", "value": "gpt-4o-mini-tts"},
+        {"name": "VOICE_TTS_VOICE", "value": "alloy"}
+      ],
+      "secrets": [
+        {"name": "QDRANT_URL", "valueFrom": "/zuucrew/prod/qdrant-url"},
+        {"name": "QDRANT_API_KEY", "valueFrom": "/zuucrew/prod/qdrant-api-key"},
+        {"name": "OPENAI_API_KEY", "valueFrom": "/zuucrew/prod/openai-api-key"},
+        {"name": "LIVEKIT_URL", "valueFrom": "/zuucrew/prod/livekit-url"},
+        {"name": "LIVEKIT_API_KEY", "valueFrom": "/zuucrew/prod/livekit-api-key"},
+        {"name": "LIVEKIT_API_SECRET", "valueFrom": "/zuucrew/prod/livekit-api-secret"},
+        {"name": "LANGFUSE_PUBLIC_KEY", "valueFrom": "/zuucrew/prod/langfuse-public-key"},
+        {"name": "LANGFUSE_SECRET_KEY", "valueFrom": "/zuucrew/prod/langfuse-secret-key"},
+        {"name": "LANGFUSE_HOST", "valueFrom": "/zuucrew/prod/langfuse-host"}
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/zuucrew-incident-swarm",
+          "awslogs-region": "AWS_REGION_VALUE",
+          "awslogs-stream-prefix": "voice-worker"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00694",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0338",
+  "agent_id": "EMP-0435",
+  "user_tone": "indirect",
+  "agent_style": "professional",
+  "conversation_length": 15,
+  "timestamp": "2024-03-02T12:28:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey so I was doing the weekly backup verification and something looks really wrong? Like the last 3 daily backups are all 0 bytes. That means we don't have any recent backups if something goes wrong..."
+    },
+    {
+      "role": "agent",
+      "text": "I can see this is critical. I'm escalating immediately and pulling in the on-call team. Let me start investigating while they join."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "Oh god, so like how bad is this exactly? Like how many people are affected? Should I be panicking?"
+    },
+    {
+      "role": "agent",
+      "text": "I understand your concern. Let me give you a clear picture of what's happening and what we're doing about it."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "agent",
+      "text": "Update: I'm making progress. I've identified the component causing the issue and I'm now working on the fix. ETA approximately 5 more minutes."
+    },
+    {
+      "role": "user",
+      "text": "So um, it's been quite a while now and my manager is asking me what's going on... do you have any kind of timeline I can give them?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "agent",
+      "text": "CRITICAL INCIDENT - AUTH SERVICE:\n1. Confirmed: auth-api pods OOMKilled (memory limit: 512MB, actual usage peaked at 1.2GB before kernel kill).\n2. Zero replicas currently running. 100% of authentication requests failing.\n3. IMMEDIATE ACTIONS:\n   - Scaling to 4 replicas with increased memory limit: `kubectl set resources deployment auth-api -c auth --limits=memory=2Gi`\n   - `kubectl scale deployment auth-api --replicas=4`\n   - Pods should be healthy within 45 seconds.\n4. ROOT CAUSE: The auth service loads the entire user permission matrix into memory on startup. With our recent user growth (50K -> 75K users), this now exceeds 512MB.\n5. PERMANENT FIX NEEDED: Lazy-load permissions or use Redis-backed permission cache. Filing engineering ticket."
+    },
+    {
+      "role": "user",
+      "text": "Let me check... oh nice, yeah I can get in now! And it seems fast too!"
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "agent",
+      "text": "I'm scheduling a post-mortem for this incident. We'll review: 1) Timeline of events, 2) Root cause analysis, 3) Why monitoring didn't catch it sooner, 4) Action items to prevent recurrence. You'll receive the post-mortem document within 48 hours."
+    },
+    {
+      "role": "user",
+      "text": "Oh great, thanks so much for all your help! Sorry for being a pain about it. Have a good rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 17,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 3
+}

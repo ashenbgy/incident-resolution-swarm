@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00369",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0229",
+  "agent_id": "EMP-0059",
+  "user_tone": "rude",
+  "agent_style": "dismissive",
+  "conversation_length": 13,
+  "timestamp": "2025-02-03T12:19:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "WE'RE UNDER DDOS ATTACK AND THE SITE IS DOWN. 2.3 MILLION requests per second. Why don't we have DDoS protection? Why wasn't this caught IMMEDIATELY?"
+    },
+    {
+      "role": "agent",
+      "text": "Got it. One sec."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "user",
+      "text": "The server is prod-db-01 in ap-south-1. This information is in the ticket. Did you even read it?"
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "agent",
+      "text": "Hmm. First fix didn't work. Checking another angle."
+    },
+    {
+      "role": "user",
+      "text": "Get someone who actually knows what they're doing. This is ridiculous."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "agent",
+      "text": "Redis OOM because eviction was set to noeviction. Fixing config and restarting. Back in 90 seconds."
+    },
+    {
+      "role": "user",
+      "text": "Working. But I want a post-mortem on why this took so long."
+    },
+    {
+      "role": "agent",
+      "text": "All good. Ticket closed."
+    },
+    {
+      "role": "user",
+      "text": "It works. But I'm still filing a complaint about the response time. This should have been fixed in 5 minutes, not 30."
+    }
+  ],
+  "resolution_time_minutes": 26,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}

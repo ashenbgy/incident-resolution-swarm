@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-01023",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0008",
+  "agent_id": "EMP-0358",
+  "user_tone": "direct",
+  "agent_style": "professional",
+  "conversation_length": 13,
+  "timestamp": "2024-05-13T12:21:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "CI/CD pipeline went from 8-minute builds to 52 minutes overnight. The entire engineering team is blocked. Nobody can merge or deploy."
+    },
+    {
+      "role": "agent",
+      "text": "Hi there! I can see your request. Let me look into this right away for you."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "user",
+      "text": "The error message says: 'CrashLoopBackOff'. Started happening about an hour."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "agent",
+      "text": "I thought I found the issue - it looked like a configuration mismatch - but after testing, the problem persists. Let me try a different approach."
+    },
+    {
+      "role": "user",
+      "text": "This is taking too long. Can you escalate this?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "agent",
+      "text": "I've identified the root cause. The checkout API slowness is caused by a missing database index. The query that fetches user cart items is doing a full table scan on the `orders` table (12M rows) instead of using an index. I'm creating the index now: `CREATE INDEX CONCURRENTLY idx_orders_user_created ON orders(user_id, created_at)`. This is a non-blocking operation so there's no downtime. P95 latency should drop from 5.2 seconds back to under 200ms within 5 minutes as the query planner picks up the new index."
+    },
+    {
+      "role": "user",
+      "text": "Confirmed working. Thank you."
+    },
+    {
+      "role": "agent",
+      "text": "Perfect. I've verified the fix is stable. I'll schedule a brief post-mortem to ensure we prevent this from recurring. You'll receive a summary via email within 24 hours."
+    },
+    {
+      "role": "user",
+      "text": "Appreciated. Make sure this is documented so it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 38,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

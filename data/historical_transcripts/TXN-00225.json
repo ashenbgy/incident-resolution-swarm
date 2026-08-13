@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00225",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0456",
+  "agent_id": "EMP-0690",
+  "user_tone": "indirect",
+  "agent_style": "technical",
+  "conversation_length": 8,
+  "timestamp": "2024-06-03T13:38:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey, so I noticed something weird with our caching. The Redis dashboard is showing a really low hit rate compared to yesterday? Like it went from 92% to 38% overnight. I'm not sure what happened but the database seems to be working harder..."
+    },
+    {
+      "role": "agent",
+      "text": "Acknowledged. Pulling up Prometheus metrics and service logs for the affected components."
+    },
+    {
+      "role": "agent",
+      "text": "Checking Prometheus: `rate(http_request_duration_seconds_bucket{service='checkout-api'}[5m])`. Also tailing logs: `kubectl logs -f deployment/checkout-api --since=10m`."
+    },
+    {
+      "role": "user",
+      "text": "Oh and I should mention, it's not just me. Like my colleague next to me has the same problem and I think a few other people on the team too?"
+    },
+    {
+      "role": "agent",
+      "text": "Checking Prometheus: `rate(http_request_duration_seconds_bucket{service='checkout-api'}[5m])`. Also tailing logs: `kubectl logs -f deployment/checkout-api --since=10m`."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: `/etc/cron.d/logrotate` running `find /var/log -name '*.log' | xargs gzip` without `--max-procs`. Spawned 47 parallel gzip processes (one per log file). Each consuming ~2% CPU = 94% total. Fix: `pkill -f 'gzip.*access.log'` (immediate). Permanent fix: `find /var/log -name '*.log' -print0 | xargs -0 -P2 nice -n 19 gzip`. Also adding `ionice -c3` to prevent I/O starvation."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "user",
+      "text": "Perfect, I really appreciate you taking the time to explain everything too. That was really helpful!"
+    }
+  ],
+  "resolution_time_minutes": 31,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

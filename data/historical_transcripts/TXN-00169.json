@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00169",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0672",
+  "agent_id": "EMP-0728",
+  "user_tone": "rude",
+  "agent_style": "professional",
+  "conversation_length": 13,
+  "timestamp": "2024-11-17T03:00:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Your password policy locked me out AGAIN. 3 failed attempts and you lock the whole account? That's insane. Fix this immediately."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reaching out to Zuu Crew AI IT Support. I'll be happy to help you with this. Let me pull up your account details."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "user",
+      "text": "It's not just me, it's my ENTIRE TEAM. 5+ people affected. This is a systemic failure, not a user error."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "agent",
+      "text": "I thought I found the issue - it looked like a configuration mismatch - but after testing, the problem persists. Let me try a different approach."
+    },
+    {
+      "role": "user",
+      "text": "It's been 15 MINUTES. Are you actually doing anything or just sitting there?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "agent",
+      "text": "I've identified the issue. Your VPN session had a stale token from a previous connection that wasn't properly terminated. I've cleared the stale session from the RADIUS server and reset your client certificate. Please disconnect your VPN client completely, wait 10 seconds, and reconnect. The new session should establish within 30 seconds. I've also set a 24-hour session timeout to prevent this from happening again."
+    },
+    {
+      "role": "user",
+      "text": "Fine. It's working now. Took long enough."
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 10,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 3
+}

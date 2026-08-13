@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00459",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0410",
+  "agent_id": "EMP-0259",
+  "user_tone": "rude",
+  "agent_style": "professional",
+  "conversation_length": 15,
+  "timestamp": "2025-03-26T10:06:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Search has been broken for 45 MINUTES. The merchandising team is furious. Customers can't find products. This is directly costing us money RIGHT NOW."
+    },
+    {
+      "role": "agent",
+      "text": "I can see this is critical. I'm escalating immediately and pulling in the on-call team. Let me start investigating while they join."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "user",
+      "text": "HOW DID THIS HAPPEN? Who was on call? Why didn't monitoring catch this?"
+    },
+    {
+      "role": "agent",
+      "text": "I understand your concern. Let me give you a clear picture of what's happening and what we're doing about it."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "agent",
+      "text": "Quick update: I've narrowed it down to a configuration issue. Applying the fix now. Should be resolved within 3-4 minutes."
+    },
+    {
+      "role": "user",
+      "text": "25 MINUTES. My manager is on my back. Give me an ETA or I'm escalating to the CTO."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "agent",
+      "text": "The search indexing delay is caused by a stuck Elasticsearch reindex task (task_id: xK4mB2nRQ). It's been running for 3 hours on a single thread and is only 12% complete. I'm cancelling it and restarting with `slices=auto` for parallel processing across all data nodes. The new reindex should complete in approximately 8 minutes. I'm also adding a monitoring alert for reindex tasks that exceed 30 minutes."
+    },
+    {
+      "role": "user",
+      "text": "Fine. It's working now. Took long enough."
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "agent",
+      "text": "I'm scheduling a post-mortem for this incident. We'll review: 1) Timeline of events, 2) Root cause analysis, 3) Why monitoring didn't catch it sooner, 4) Action items to prevent recurrence. You'll receive the post-mortem document within 48 hours."
+    },
+    {
+      "role": "user",
+      "text": "About time. I expect a post-mortem and a plan to prevent this. This was unacceptable."
+    }
+  ],
+  "resolution_time_minutes": 65,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 1
+}

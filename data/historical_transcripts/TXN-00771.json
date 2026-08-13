@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00771",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0319",
+  "agent_id": "EMP-0269",
+  "user_tone": "indirect",
+  "agent_style": "dismissive",
+  "conversation_length": 13,
+  "timestamp": "2024-08-16T08:53:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey so um, I've been trying to connect to the VPN since like 8 AM and it keeps timing out? I'm not sure if it's my internet or the server or what. I restarted my router and everything but it's still not working..."
+    },
+    {
+      "role": "agent",
+      "text": "Alright, looking into it."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "user",
+      "text": "So the error message is something like 'ECONNREFUSED 127.0.0.1:5432'? I'm not sure if I'm reading it right. It started maybe 30 minutes or so?"
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "agent",
+      "text": "Hmm. First fix didn't work. Checking another angle."
+    },
+    {
+      "role": "user",
+      "text": "So I have this meeting coming up in about 30 minutes and I kind of need this to be working by then... is that possible?"
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "agent",
+      "text": "SSH keys added to all prod servers. You're good."
+    },
+    {
+      "role": "user",
+      "text": "Okay so I just tested it and it looks like it's working? Yeah the response times are back to normal I think!"
+    },
+    {
+      "role": "agent",
+      "text": "All good. Ticket closed."
+    },
+    {
+      "role": "user",
+      "text": "Perfect, I really appreciate you taking the time to explain everything too. That was really helpful!"
+    }
+  ],
+  "resolution_time_minutes": 16,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

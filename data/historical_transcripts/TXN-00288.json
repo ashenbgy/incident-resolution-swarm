@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00288",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0190",
+  "agent_id": "EMP-0708",
+  "user_tone": "direct",
+  "agent_style": "filler_heavy",
+  "conversation_length": 8,
+  "timestamp": "2024-03-22T14:30:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "I need SSH access to prod-web-01 through prod-web-03. My team lead approved it last week but nothing happened."
+    },
+    {
+      "role": "agent",
+      "text": "Hey! So, uh, I got your ticket. Let me, um, see what's happening on our end. One moment..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "user",
+      "text": "Yes, my employee ID is EMP-0190. I'm in the Product division."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "agent",
+      "text": "So, uh, the issue was that your Active Directory account had, um, some old Kerberos tickets that were conflicting with your new password. It's a, you know, a common thing that happens after password changes. I've, um, purged the old tickets and forced a sync. Your new password should, uh, work everywhere now - Jenkins, Grafana, all of it."
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "user",
+      "text": "Good. Let me know if you need anything else from me for the post-mortem."
+    }
+  ],
+  "resolution_time_minutes": 10,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

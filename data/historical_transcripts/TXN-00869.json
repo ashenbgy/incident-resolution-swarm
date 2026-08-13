@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00869",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0452",
+  "agent_id": "EMP-0426",
+  "user_tone": "polite",
+  "agent_style": "filler_heavy",
+  "conversation_length": 18,
+  "timestamp": "2024-11-12T07:58:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hello! I was wondering if you could help me with SSH access. My team lead mentioned it was approved, but I haven't received any credentials yet. I understand these things take time, just wanted to check in."
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Okay so, um, I see your request here. Let me just, uh, check a few things. Bear with me for a sec..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "user",
+      "text": "I should mention that it seems to be affecting several people on my team as well, not just me. At least 5 of us have reported the same issue."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "user",
+      "text": "I've already tried restarting and clearing my cache, just to save you some troubleshooting time. Unfortunately neither helped."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, my first idea didn't work. I tried, uh, restarting the service but the problem is still there. So it must be, you know, something deeper. Let me, um, check something else..."
+    },
+    {
+      "role": "user",
+      "text": "I completely understand these things take time, but I'm wondering if there's any way to expedite this? I have a time-sensitive task."
+    },
+    {
+      "role": "agent",
+      "text": "I'm, um, really sorry about the wait. I know this is frustrating. I've, uh, found a different approach that should work better."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "I know you're working hard on this. Is there anything I can do on my end to help speed things up?"
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, quick update for you. I've, uh, found what's causing this and I'm working on the fix now. Should be, you know, about 5 more minutes or so. Getting closer!"
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, I figured it out. Your account was, uh, accidentally flagged by a security scan that ran last night. It, you know, flags accounts without recent activity and yours got caught up in it. So I've, um, removed you from the deny list and added you to the right group. You should be able to, uh, connect now. I also whitelisted you so it won't, you know, happen again."
+    },
+    {
+      "role": "user",
+      "text": "I just tested it and everything looks great! Response times are back to normal. I really appreciate your quick work!"
+    },
+    {
+      "role": "agent",
+      "text": "Oh great! Yeah I can, um, confirm on my end too - all the metrics are, you know, back to normal. I'll keep, uh, monitoring for a while just to make sure it stays stable. Is there, um, anything else I can help with?"
+    },
+    {
+      "role": "agent",
+      "text": "Oh and also, um, I've added a monitoring alert so that if this, you know, starts happening again we'll catch it much earlier. Like before it actually, uh, impacts anyone."
+    },
+    {
+      "role": "user",
+      "text": "That's perfect, thank you! I'm very grateful for how thoroughly you handled this. Please don't hesitate to reach out if you need anything from me."
+    }
+  ],
+  "resolution_time_minutes": 24,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

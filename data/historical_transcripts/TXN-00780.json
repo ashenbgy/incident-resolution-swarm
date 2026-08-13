@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00780",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0234",
+  "agent_id": "EMP-0270",
+  "user_tone": "direct",
+  "agent_style": "filler_heavy",
+  "conversation_length": 15,
+  "timestamp": "2024-12-13T22:03:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Search indexing is 45 minutes behind. New products added this morning aren't showing up. The merchandising team is escalating."
+    },
+    {
+      "role": "agent",
+      "text": "Oh, um, okay this is, uh, this is serious. Let me, um, let me get the right people involved immediately. I'm, uh, I'm looking at it now..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "user",
+      "text": "What's our RPO and RTO here? Are we going to lose data?"
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I understand this is stressful. Let me, uh, explain what's happening and what we're doing..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, quick update for you. I've, uh, found what's causing this and I'm working on the fix now. Should be, you know, about 5 more minutes or so. Getting closer!"
+    },
+    {
+      "role": "user",
+      "text": "It's now been 25 minutes. I need a concrete update with an ETA."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "agent",
+      "text": "So I found the, uh, memory leak. It's in the UserSessionCache - there's a HashMap that, um, never evicts entries. Over 6 hours it accumulated like, uh, 847,000 sessions taking up 3.2GB. I'm deploying a, you know, hotfix that adds a TTL and max size. Rolling restart is, um, in progress. Should stabilize in about 10 minutes."
+    },
+    {
+      "role": "user",
+      "text": "Checking now... okay, I can access it. Response times look normal."
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to schedule a post-mortem for this. We'll, you know, go through the whole timeline and figure out why our monitoring didn't, uh, catch it sooner. You'll get the, um, the document within like 48 hours."
+    },
+    {
+      "role": "user",
+      "text": "Good. Let me know if you need anything else from me for the post-mortem."
+    }
+  ],
+  "resolution_time_minutes": 41,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

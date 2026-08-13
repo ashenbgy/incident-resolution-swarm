@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00326",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0704",
+  "agent_id": "EMP-0190",
+  "user_tone": "direct",
+  "agent_style": "professional",
+  "conversation_length": 15,
+  "timestamp": "2024-11-21T23:40:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Checkout API P95 latency jumped from 200ms to 5.2 seconds in the last hour. Customers are abandoning carts. This needs immediate attention."
+    },
+    {
+      "role": "agent",
+      "text": "I can see this is critical. I'm escalating immediately and pulling in the on-call team. Let me start investigating while they join."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "How bad is this? What's the blast radius? How many users are affected?"
+    },
+    {
+      "role": "agent",
+      "text": "I understand your concern. Let me give you a clear picture of what's happening and what we're doing about it."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "agent",
+      "text": "Update: I'm making progress. I've identified the component causing the issue and I'm now working on the fix. ETA approximately 5 more minutes."
+    },
+    {
+      "role": "user",
+      "text": "This is blocking 3 other tasks. Every minute counts."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed memory leak in user-service. The root cause is an unbounded HashMap in the UserSessionCache class that stores session objects but never evicts them. Over 6 hours, it accumulated 847,000 entries consuming 3.2GB. I'm deploying hotfix v2.3.2 which adds a TTL of 3600 seconds and a max size of 10,000 entries to the cache. Rolling restart in progress - pods will cycle one at a time with zero downtime. Memory should stabilize within 10 minutes."
+    },
+    {
+      "role": "user",
+      "text": "Checking now... okay, I can access it. Response times look normal."
+    },
+    {
+      "role": "agent",
+      "text": "Perfect. I've verified the fix is stable. I'll schedule a brief post-mortem to ensure we prevent this from recurring. You'll receive a summary via email within 24 hours."
+    },
+    {
+      "role": "agent",
+      "text": "This incident warrants a full post-mortem. I'll be documenting the timeline, root cause, and corrective actions. Key question to address: why did this get past our staging environment? I'll share findings with all stakeholders by end of week."
+    },
+    {
+      "role": "user",
+      "text": "Good. Let me know if you need anything else from me for the post-mortem."
+    }
+  ],
+  "resolution_time_minutes": 36,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

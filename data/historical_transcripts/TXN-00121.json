@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00121",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0172",
+  "agent_id": "EMP-0444",
+  "user_tone": "indirect",
+  "agent_style": "dismissive",
+  "conversation_length": 13,
+  "timestamp": "2024-05-03T03:30:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey, so my laptop is getting really really slow. Like it takes forever to boot up in the morning and when I try to run Docker and VS Code at the same time it just freezes completely. I've had it for a while now so maybe it's just old?"
+    },
+    {
+      "role": "agent",
+      "text": "Alright, looking into it."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "user",
+      "text": "So the error message is something like 'Connection timed out'? I'm not sure if I'm reading it right. It started maybe an hour or so?"
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "agent",
+      "text": "Hmm. First fix didn't work. Checking another angle."
+    },
+    {
+      "role": "user",
+      "text": "Hey so I don't want to be pushy but it's been like 15 minutes and I'm not sure if anything is happening? Just wanted to check..."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "agent",
+      "text": "Dock firmware is outdated. I'll replace it. Come grab the new one from IT."
+    },
+    {
+      "role": "user",
+      "text": "Oh let me try... okay yeah it seems to be working now! That's great!"
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed on our end too. Done."
+    },
+    {
+      "role": "user",
+      "text": "Oh great, thanks so much for all your help! Sorry for being a pain about it. Have a good rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 22,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

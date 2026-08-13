@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00685",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0193",
+  "agent_id": "EMP-0716",
+  "user_tone": "polite",
+  "agent_style": "dismissive",
+  "conversation_length": 18,
+  "timestamp": "2025-01-02T08:08:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hello! Some users are reporting intermittent 503 errors from the API. It seems to affect about 15% of requests randomly. I wanted to make sure you're aware. Would you be able to look into it?"
+    },
+    {
+      "role": "agent",
+      "text": "Alright, looking into it."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "user",
+      "text": "I've already tried restarting and clearing my cache, just to save you some troubleshooting time. Unfortunately neither helped."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "The error message reads: 'OOMKilled'. I first noticed it about since this morning. I hope that helps narrow it down!"
+    },
+    {
+      "role": "agent",
+      "text": "Nope, not that. Hold on."
+    },
+    {
+      "role": "user",
+      "text": "I don't want to rush you, but would it be possible to get a quick status update? I have a meeting coming up."
+    },
+    {
+      "role": "agent",
+      "text": "Sorry about that. Trying something else."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "user",
+      "text": "I really appreciate your efforts. I just wanted to mention that this is blocking several other tasks for my team."
+    },
+    {
+      "role": "agent",
+      "text": "Still working on it. Almost there."
+    },
+    {
+      "role": "agent",
+      "text": "Stuck reindex job. Cancelled and restarted it properly. 8 minutes to catch up."
+    },
+    {
+      "role": "user",
+      "text": "Let me verify... wonderful! It's working perfectly now. Thank you so much for your help!"
+    },
+    {
+      "role": "agent",
+      "text": "Good. Closing ticket. Let us know if it breaks again."
+    },
+    {
+      "role": "agent",
+      "text": "Updated the runbook. Should be faster to fix if it happens again."
+    },
+    {
+      "role": "user",
+      "text": "That's perfect, thank you! I'm very grateful for how thoroughly you handled this. Please don't hesitate to reach out if you need anything from me."
+    }
+  ],
+  "resolution_time_minutes": 68,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

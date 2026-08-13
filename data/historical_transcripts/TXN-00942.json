@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00942",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0071",
+  "agent_id": "EMP-0299",
+  "user_tone": "rude",
+  "agent_style": "professional",
+  "conversation_length": 18,
+  "timestamp": "2024-12-07T11:58:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "403 on the wiki AGAIN. I need the Redis runbook RIGHT NOW because we have a production issue. Your access control is a joke."
+    },
+    {
+      "role": "agent",
+      "text": "Hi there! I can see your request. Let me look into this right away for you."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "user",
+      "text": "Employee ID EMP-0071. Human Resources division. How do you not have this information already?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "user",
+      "text": "The server is staging-web-01 in eu-west-1. This information is in the ticket. Did you even read it?"
+    },
+    {
+      "role": "agent",
+      "text": "Okay, so my first hypothesis was incorrect. The service restart didn't resolve it. There's something more fundamental going on here. Let me escalate to L2."
+    },
+    {
+      "role": "user",
+      "text": "Get someone who actually knows what they're doing. This is ridiculous."
+    },
+    {
+      "role": "agent",
+      "text": "I apologize for the delay. I know this is frustrating. I've identified a different approach that should resolve this more quickly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "user",
+      "text": "25 MINUTES. My manager is on my back. Give me an ETA or I'm escalating to the CTO."
+    },
+    {
+      "role": "agent",
+      "text": "Status update: The fix is being deployed. It's a rolling update so there will be zero downtime. You should see improvement within 2-3 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Found it. Your account was in the staging database's deny list because of a security scan that ran last night and flagged accounts without recent activity. I've removed you from the deny list and added you to the `staging-readwrite` group. You should be able to connect now using your standard credentials at `staging-db.internal:5432`. I've also whitelisted your employee ID so the scan won't flag you again."
+    },
+    {
+      "role": "user",
+      "text": "Working. But I want a post-mortem on why this took so long."
+    },
+    {
+      "role": "agent",
+      "text": "Perfect. I've verified the fix is stable. I'll schedule a brief post-mortem to ensure we prevent this from recurring. You'll receive a summary via email within 24 hours."
+    },
+    {
+      "role": "agent",
+      "text": "I've updated our runbook with the steps I took today so that if this happens again, any engineer can resolve it quickly. I've also added this scenario to our automated testing suite."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 19,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 1
+}

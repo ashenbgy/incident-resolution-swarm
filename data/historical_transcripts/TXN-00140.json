@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00140",
+  "ticket_type": "critical_outage",
+  "channel": "chat",
+  "employee_id": "EMP-0534",
+  "agent_id": "EMP-0622",
+  "user_tone": "direct",
+  "agent_style": "professional",
+  "conversation_length": 15,
+  "timestamp": "2025-01-20T18:43:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "CRITICAL: postgres-primary is completely unresponsive. Connection count maxed out. All services dependent on the primary DB are failing. This is a P0."
+    },
+    {
+      "role": "agent",
+      "text": "ACKNOWLEDGED - This is a P0 incident. I'm activating the incident response protocol. Starting immediate investigation."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "user",
+      "text": "How bad is this? What's the blast radius? How many users are affected?"
+    },
+    {
+      "role": "agent",
+      "text": "I understand your concern. Let me give you a clear picture of what's happening and what we're doing about it."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "agent",
+      "text": "Status update: The fix is being deployed. It's a rolling update so there will be zero downtime. You should see improvement within 2-3 minutes."
+    },
+    {
+      "role": "user",
+      "text": "This is blocking 3 other tasks. Every minute counts."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "agent",
+      "text": "IMMEDIATE ACTIONS TAKEN:\n1. Confirmed Redis prod-cache-01 is OOMing (used_memory: 8.1GB, maxmemory: 8GB, eviction policy: noeviction - THIS IS THE BUG).\n2. Killing the OOM process now.\n3. Setting eviction policy to allkeys-lru and reducing maxmemory to 6GB to leave headroom.\n4. Restarting Redis with the corrected configuration.\n\nETA to recovery: 90 seconds for Redis restart, then 2-3 minutes for the application layer to reconnect and resume serving requests. I'm monitoring the error rate dashboard - it should start dropping immediately after Redis comes back.\n\nROOT CAUSE: Someone changed the eviction policy from allkeys-lru to noeviction during last week's maintenance window (commit SHA: a4f7b2c). This meant when memory filled up, Redis rejected all new writes instead of evicting old keys. I'll file a post-mortem ticket."
+    },
+    {
+      "role": "user",
+      "text": "Let me test... yes, it's working now. Confirmed."
+    },
+    {
+      "role": "agent",
+      "text": "Perfect. I've verified the fix is stable. I'll schedule a brief post-mortem to ensure we prevent this from recurring. You'll receive a summary via email within 24 hours."
+    },
+    {
+      "role": "agent",
+      "text": "This incident warrants a full post-mortem. I'll be documenting the timeline, root cause, and corrective actions. Key question to address: why did this get past our staging environment? I'll share findings with all stakeholders by end of week."
+    },
+    {
+      "role": "user",
+      "text": "Appreciated. Make sure this is documented so it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 21,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

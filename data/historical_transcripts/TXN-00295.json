@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00295",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0585",
+  "agent_id": "EMP-0323",
+  "user_tone": "indirect",
+  "agent_style": "technical",
+  "conversation_length": 8,
+  "timestamp": "2024-11-21T01:28:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey so I've been getting reports from the frontend team that the checkout page is really slow? Like customers are saying it takes forever to load and some of them are just leaving. I checked and the API response times look way higher than normal..."
+    },
+    {
+      "role": "agent",
+      "text": "Roger. Checking the observability stack. Give me 30 seconds to correlate the data."
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "user",
+      "text": "So the error message is something like 'SSL_ERROR_HANDSHAKE_FAILURE'? I'm not sure if I'm reading it right. It started maybe about 15 minutes or so?"
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: sequential scan on `orders` table (12.4M rows, 2.1GB). Query: `SELECT * FROM orders WHERE user_id = $1 ORDER BY created_at DESC LIMIT 10`. EXPLAIN shows Seq Scan (cost=0.00..458291.12). Fix: `CREATE INDEX CONCURRENTLY idx_orders_user_created ON orders(user_id, created_at DESC)`. Index build ETA: ~3 min (non-blocking). Post-index EXPLAIN should show Index Scan (cost=0.43..8.45). P95 latency target: <200ms."
+    },
+    {
+      "role": "agent",
+      "text": "Verified. All health checks passing. `curl -s http://localhost:8080/health | jq .status` returns 'UP'. Prometheus alerts cleared. Closing incident. Post-mortem scheduled for tomorrow 10:00 UTC."
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 23,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

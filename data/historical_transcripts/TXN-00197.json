@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00197",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0645",
+  "agent_id": "EMP-0683",
+  "user_tone": "polite",
+  "agent_style": "filler_heavy",
+  "conversation_length": 13,
+  "timestamp": "2024-09-06T23:53:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hello! I noticed that prod-web-02 seems to have unusually high CPU usage compared to the other nodes. It's at about 94%. I thought I should flag it before it becomes a bigger issue."
+    },
+    {
+      "role": "agent",
+      "text": "Hey there! Um, so let me, uh, take a look at what's going on here. Just give me a moment to, you know, pull up the right dashboard..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "I should mention that it seems to be affecting several people on my team as well, not just me. At least 5 of us have reported the same issue."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, my first idea didn't work. I tried, uh, restarting the service but the problem is still there. So it must be, you know, something deeper. Let me, um, check something else..."
+    },
+    {
+      "role": "user",
+      "text": "I'm sorry to ask, but do you have an estimate on how much longer this might take? I have a deadline approaching."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, the issue on prod-web-02 is a, uh, log rotation cron that spawned like 47 gzip processes at once. Each one is eating CPU. I'm, you know, killing them all now. CPU should drop, um, immediately. I'm also fixing the cron config to, uh, limit it to 2 processes at a time so this doesn't, you know, happen again."
+    },
+    {
+      "role": "user",
+      "text": "Let me verify... wonderful! It's working perfectly now. Thank you so much for your help!"
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "user",
+      "text": "Thank you so much for all your help today! I really appreciate your patience and expertise. Have a wonderful rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 35,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

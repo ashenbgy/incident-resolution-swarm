@@ -1,0 +1,37 @@
+{
+  "transcript_id": "TXN-00107",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0611",
+  "agent_id": "EMP-0163",
+  "user_tone": "direct",
+  "agent_style": "filler_heavy",
+  "conversation_length": 5,
+  "timestamp": "2024-06-24T05:25:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "I need access to the staging database immediately. I have a deployment at 3 PM and I can't test without it."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Right, so, um, I'm going to look into this for you. Just, uh, let me get the right tools open here..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "agent",
+      "text": "So, uh, the issue was that your Active Directory account had, um, some old Kerberos tickets that were conflicting with your new password. It's a, you know, a common thing that happens after password changes. I've, um, purged the old tickets and forced a sync. Your new password should, uh, work everywhere now - Jenkins, Grafana, all of it."
+    },
+    {
+      "role": "user",
+      "text": "Thanks. Close the ticket."
+    }
+  ],
+  "resolution_time_minutes": 6,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 2
+}

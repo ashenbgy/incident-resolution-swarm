@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00653",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0702",
+  "agent_id": "EMP-0236",
+  "user_tone": "slang",
+  "agent_style": "technical",
+  "conversation_length": 15,
+  "timestamp": "2024-02-25T16:39:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "dns is completely broken nothing resolves. every service timing out. absolute chaos rn"
+    },
+    {
+      "role": "agent",
+      "text": "P0 confirmed. Initiating incident response. Checking: pod status, resource metrics, recent deployments, and network health simultaneously."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "user",
+      "text": "should i page the vp?? this seems really bad"
+    },
+    {
+      "role": "agent",
+      "text": "Acknowledged. Providing situation report now."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "agent",
+      "text": "Progress: root cause identified (see above). Fix deployed to staging, verified. Now deploying to production via rolling update. Watching `kubectl rollout status deployment/$SERVICE` - 2/4 pods updated. ETA: 3 minutes."
+    },
+    {
+      "role": "user",
+      "text": "bro its been 25 min my manager asking whats up. eta??"
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "agent",
+      "text": "CONFIRMED: postgres-primary connection exhaustion.\n`SELECT count(*) FROM pg_stat_activity`: 100 active (max_connections=100).\n`SELECT count(*) FROM pg_stat_activity WHERE state='idle in transaction'`: 87 (!!)\nRoot cause: checkout-service v3.1.0 payment retry loop opens new connection per retry without closing.\nFix:\n1. `SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE state='idle in transaction' AND query_start < now() - interval '5 min'` (kills 87 leaked connections)\n2. `kubectl rollout undo deployment/checkout-service` (reverts to v3.0.9)\n3. Verify: `SELECT count(*) FROM pg_stat_activity WHERE state='active'` should drop to <20\n4. Monitor: `pg_stat_activity` and connection pool metrics in Grafana."
+    },
+    {
+      "role": "user",
+      "text": "yooo its working now nice \ud83d\ude4f"
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "agent",
+      "text": "Post-mortem initiated (PM-2847). Template: https://internal.wiki/pm-template. Preliminary timeline documented. Key investigation areas: 1) Change management gap (config change without review), 2) Monitoring blind spot (no alert on eviction policy change), 3) Capacity planning (maxmemory too close to actual usage). Blameless review scheduled: tomorrow 10:00 UTC, #incident-review Slack channel."
+    },
+    {
+      "role": "user",
+      "text": "ur a lifesaver fr fr. appreciate it"
+    }
+  ],
+  "resolution_time_minutes": 27,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 3
+}

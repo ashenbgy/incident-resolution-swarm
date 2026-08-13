@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00180",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0631",
+  "agent_id": "EMP-0293",
+  "user_tone": "direct",
+  "agent_style": "filler_heavy",
+  "conversation_length": 8,
+  "timestamp": "2024-03-07T23:58:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Checkout API P95 latency jumped from 200ms to 5.2 seconds in the last hour. Customers are abandoning carts. This needs immediate attention."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Right, so, um, I'm going to look into this for you. Just, uh, let me get the right tools open here..."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "user",
+      "text": "Yes, my employee ID is EMP-0631. I'm in the Human Resources division."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I found the problem. It's a, uh, missing database index. The query that fetches cart items is doing a, you know, full table scan on like 12 million rows instead of using an index. So I'm, um, creating the index now. It's a, uh, concurrent operation so there's no downtime. The latency should, you know, come back down to normal in about 5 minutes once the, um, query planner picks up the new index."
+    },
+    {
+      "role": "agent",
+      "text": "Oh great! Yeah I can, um, confirm on my end too - all the metrics are, you know, back to normal. I'll keep, uh, monitoring for a while just to make sure it stays stable. Is there, um, anything else I can help with?"
+    },
+    {
+      "role": "user",
+      "text": "Appreciated. Make sure this is documented so it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 38,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

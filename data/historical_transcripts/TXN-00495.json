@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00495",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0232",
+  "agent_id": "EMP-0123",
+  "user_tone": "slang",
+  "agent_style": "dismissive",
+  "conversation_length": 18,
+  "timestamp": "2025-02-14T21:42:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "auth crashed lmaooo (not actually funny) zero replicas nobody can login. were cooked"
+    },
+    {
+      "role": "agent",
+      "text": "Okay. Let me check."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "its not just me btw like 5 ppl on my team got the same thing"
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "user",
+      "text": "its not just me btw like 5 ppl on my team got the same thing"
+    },
+    {
+      "role": "agent",
+      "text": "Hmm. First fix didn't work. Checking another angle."
+    },
+    {
+      "role": "user",
+      "text": "got a meeting in 30 need this fixed before then"
+    },
+    {
+      "role": "agent",
+      "text": "Sorry about that. Trying something else."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "been patient but fr need this done soon"
+    },
+    {
+      "role": "agent",
+      "text": "Still working on it. Almost there."
+    },
+    {
+      "role": "agent",
+      "text": "DB connection leak from the latest deploy. Rolling back and killing stale connections. 5 minutes."
+    },
+    {
+      "role": "user",
+      "text": "works now lol thanks fam"
+    },
+    {
+      "role": "agent",
+      "text": "Good. Closing ticket. Let us know if it breaks again."
+    },
+    {
+      "role": "agent",
+      "text": "Added an alert so we catch it earlier next time."
+    },
+    {
+      "role": "user",
+      "text": "nice one bro. we good now \u270c\ufe0f"
+    }
+  ],
+  "resolution_time_minutes": 41,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00046",
+  "ticket_type": "critical_outage",
+  "channel": "chat",
+  "employee_id": "EMP-0010",
+  "agent_id": "EMP-0281",
+  "user_tone": "polite",
+  "agent_style": "professional",
+  "conversation_length": 15,
+  "timestamp": "2025-05-06T14:58:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hi there, I'm sorry to report that RabbitMQ appears to be in a split-brain state. Order processing has stopped. I believe this needs immediate attention from someone with RabbitMQ expertise."
+    },
+    {
+      "role": "agent",
+      "text": "I can see this is critical. I'm escalating immediately and pulling in the on-call team. Let me start investigating while they join."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "user",
+      "text": "Should I activate the incident bridge? I want to make sure we have the right people involved."
+    },
+    {
+      "role": "agent",
+      "text": "I understand your concern. Let me give you a clear picture of what's happening and what we're doing about it."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "agent",
+      "text": "Quick update: I've narrowed it down to a configuration issue. Applying the fix now. Should be resolved within 3-4 minutes."
+    },
+    {
+      "role": "user",
+      "text": "I know you're working hard on this. Is there anything I can do on my end to help speed things up?"
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "agent",
+      "text": "IMMEDIATE ACTIONS TAKEN:\n1. Confirmed Redis prod-cache-01 is OOMing (used_memory: 8.1GB, maxmemory: 8GB, eviction policy: noeviction - THIS IS THE BUG).\n2. Killing the OOM process now.\n3. Setting eviction policy to allkeys-lru and reducing maxmemory to 6GB to leave headroom.\n4. Restarting Redis with the corrected configuration.\n\nETA to recovery: 90 seconds for Redis restart, then 2-3 minutes for the application layer to reconnect and resume serving requests. I'm monitoring the error rate dashboard - it should start dropping immediately after Redis comes back.\n\nROOT CAUSE: Someone changed the eviction policy from allkeys-lru to noeviction during last week's maintenance window (commit SHA: a4f7b2c). This meant when memory filled up, Redis rejected all new writes instead of evicting old keys. I'll file a post-mortem ticket."
+    },
+    {
+      "role": "user",
+      "text": "I just tested it and everything looks great! Response times are back to normal. I really appreciate your quick work!"
+    },
+    {
+      "role": "agent",
+      "text": "Excellent! I can confirm on my end as well - all metrics are back to normal. I'll keep monitoring for the next hour to ensure stability. Is there anything else I can help you with?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm scheduling a post-mortem for this incident. We'll review: 1) Timeline of events, 2) Root cause analysis, 3) Why monitoring didn't catch it sooner, 4) Action items to prevent recurrence. You'll receive the post-mortem document within 48 hours."
+    },
+    {
+      "role": "user",
+      "text": "That's perfect, thank you! I'm very grateful for how thoroughly you handled this. Please don't hesitate to reach out if you need anything from me."
+    }
+  ],
+  "resolution_time_minutes": 24,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 2
+}

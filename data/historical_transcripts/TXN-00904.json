@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00904",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0432",
+  "agent_id": "EMP-0020",
+  "user_tone": "rude",
+  "agent_style": "technical",
+  "conversation_length": 13,
+  "timestamp": "2024-07-02T15:41:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "DNS IS BROKEN. NOTHING WORKS. Every service is timing out. How does DNS just BREAK? This should be the MOST stable part of our infrastructure."
+    },
+    {
+      "role": "agent",
+      "text": "Roger. Checking the observability stack. Give me 30 seconds to correlate the data."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "user",
+      "text": "It was working YESTERDAY. It broke OVERNIGHT. Which means YOUR team broke it during maintenance."
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "agent",
+      "text": "Initial hypothesis: stale DNS cache. Ran `systemd-resolve --flush-caches` but issue persists. Moving to hypothesis 2: upstream resolver misconfiguration. Checking `/etc/resolv.conf` and CoreDNS configmap."
+    },
+    {
+      "role": "user",
+      "text": "It's been 15 MINUTES. Are you actually doing anything or just sitting there?"
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2 SRE. Paging on-call: @sre-oncall. Sharing diagnostic data via incident channel #inc-953."
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "agent",
+      "text": "CONFIRMED: postgres-primary connection exhaustion.\n`SELECT count(*) FROM pg_stat_activity`: 100 active (max_connections=100).\n`SELECT count(*) FROM pg_stat_activity WHERE state='idle in transaction'`: 87 (!!)\nRoot cause: checkout-service v3.1.0 payment retry loop opens new connection per retry without closing.\nFix:\n1. `SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE state='idle in transaction' AND query_start < now() - interval '5 min'` (kills 87 leaked connections)\n2. `kubectl rollout undo deployment/checkout-service` (reverts to v3.0.9)\n3. Verify: `SELECT count(*) FROM pg_stat_activity WHERE state='active'` should drop to <20\n4. Monitor: `pg_stat_activity` and connection pool metrics in Grafana."
+    },
+    {
+      "role": "user",
+      "text": "Yeah it's back. But this better not happen again."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "user",
+      "text": "It works. But I'm still filing a complaint about the response time. This should have been fixed in 5 minutes, not 30."
+    }
+  ],
+  "resolution_time_minutes": 23,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

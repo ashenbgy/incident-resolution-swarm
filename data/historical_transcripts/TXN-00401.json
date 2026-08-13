@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00401",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0702",
+  "agent_id": "EMP-0447",
+  "user_tone": "direct",
+  "agent_style": "professional",
+  "conversation_length": 18,
+  "timestamp": "2024-07-31T15:22:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Locked out of Grafana. I was in the middle of investigating a production issue."
+    },
+    {
+      "role": "agent",
+      "text": "Hi there! I can see your request. Let me look into this right away for you."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "I last had access yesterday at around 4 PM. It broke sometime overnight."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "user",
+      "text": "I've already tried restarting. Didn't help. Also cleared cache."
+    },
+    {
+      "role": "agent",
+      "text": "I thought I found the issue - it looked like a configuration mismatch - but after testing, the problem persists. Let me try a different approach."
+    },
+    {
+      "role": "user",
+      "text": "It's been 15 minutes. What's the status?"
+    },
+    {
+      "role": "agent",
+      "text": "I apologize for the delay. I know this is frustrating. I've identified a different approach that should resolve this more quickly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "My manager is asking for a status. What do I tell them?"
+    },
+    {
+      "role": "agent",
+      "text": "Update: I'm making progress. I've identified the component causing the issue and I'm now working on the fix. ETA approximately 5 more minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Got it sorted. Your MFA token was desynchronized because of a server-side clock drift on our TOTP validation server (it was 47 seconds ahead). I've corrected the server time, regenerated your TOTP seed, and I'm sending a new QR code to your registered email. Please scan it with your authenticator app. Your old codes are now invalidated."
+    },
+    {
+      "role": "user",
+      "text": "Verified. The service is back up. Metrics look healthy."
+    },
+    {
+      "role": "agent",
+      "text": "Perfect. I've verified the fix is stable. I'll schedule a brief post-mortem to ensure we prevent this from recurring. You'll receive a summary via email within 24 hours."
+    },
+    {
+      "role": "agent",
+      "text": "I've updated our runbook with the steps I took today so that if this happens again, any engineer can resolve it quickly. I've also added this scenario to our automated testing suite."
+    },
+    {
+      "role": "user",
+      "text": "Appreciated. Make sure this is documented so it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 17,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

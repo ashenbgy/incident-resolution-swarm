@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00668",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0050",
+  "agent_id": "EMP-0241",
+  "user_tone": "direct",
+  "agent_style": "professional",
+  "conversation_length": 18,
+  "timestamp": "2025-01-04T18:22:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "CRITICAL: Backup corruption detected. Last 3 daily backups are 0 bytes. We may have lost our safety net. Need immediate assessment."
+    },
+    {
+      "role": "agent",
+      "text": "Good day! I've received your ticket and I'm prioritizing it now. Let me check our systems."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "I've already tried restarting. Didn't help. Also cleared cache."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "I last had access yesterday at around 4 PM. It broke sometime overnight."
+    },
+    {
+      "role": "agent",
+      "text": "Hmm, I initially thought this was a permissions issue, but looking more closely at the logs, I can see it's actually something different. Let me dig deeper."
+    },
+    {
+      "role": "user",
+      "text": "Is there someone more senior who can look at this?"
+    },
+    {
+      "role": "agent",
+      "text": "I apologize for the delay. I know this is frustrating. I've identified a different approach that should resolve this more quickly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "user",
+      "text": "This is blocking 3 other tasks. Every minute counts."
+    },
+    {
+      "role": "agent",
+      "text": "Quick update: I've narrowed it down to a configuration issue. Applying the fix now. Should be resolved within 3-4 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "IMMEDIATE ACTIONS TAKEN:\n1. Confirmed Redis prod-cache-01 is OOMing (used_memory: 8.1GB, maxmemory: 8GB, eviction policy: noeviction - THIS IS THE BUG).\n2. Killing the OOM process now.\n3. Setting eviction policy to allkeys-lru and reducing maxmemory to 6GB to leave headroom.\n4. Restarting Redis with the corrected configuration.\n\nETA to recovery: 90 seconds for Redis restart, then 2-3 minutes for the application layer to reconnect and resume serving requests. I'm monitoring the error rate dashboard - it should start dropping immediately after Redis comes back.\n\nROOT CAUSE: Someone changed the eviction policy from allkeys-lru to noeviction during last week's maintenance window (commit SHA: a4f7b2c). This meant when memory filled up, Redis rejected all new writes instead of evicting old keys. I'll file a post-mortem ticket."
+    },
+    {
+      "role": "user",
+      "text": "Checking now... okay, I can access it. Response times look normal."
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "agent",
+      "text": "To prevent recurrence, I've implemented three changes: 1) Added a monitoring alert for early detection, 2) Updated the deployment checklist, and 3) Added a circuit breaker to prevent cascade failures."
+    },
+    {
+      "role": "user",
+      "text": "Appreciated. Make sure this is documented so it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 41,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

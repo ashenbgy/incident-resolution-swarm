@@ -1,0 +1,37 @@
+{
+  "transcript_id": "TXN-00430",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0553",
+  "agent_id": "EMP-0373",
+  "user_tone": "indirect",
+  "agent_style": "filler_heavy",
+  "conversation_length": 5,
+  "timestamp": "2025-02-04T20:49:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "So I've noticed that everyone else on my team has two monitors and I'm still on one? I didn't want to be that person who complains but honestly it's really slowing me down when I need to reference docs while coding..."
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Okay so, um, I see your request here. Let me just, uh, check a few things. Bear with me for a sec..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I've looked at your laptop screen issue and yeah, that's definitely, uh, a hardware failure. The spreading dead pixels mean the LCD panel is, you know, degrading. So what I've done is, um, created a ticket for a panel replacement. We have, uh, compatible panels in stock for your model. The technician can, um, come to your desk tomorrow morning, like between 10 and 12? The repair takes about, uh, 45 minutes or so. If you need something in the meantime I can, you know, get you a temporary external monitor?"
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 7,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

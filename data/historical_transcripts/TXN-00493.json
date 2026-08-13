@@ -1,0 +1,37 @@
+{
+  "transcript_id": "TXN-00493",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0475",
+  "agent_id": "EMP-0231",
+  "user_tone": "direct",
+  "agent_style": "technical",
+  "conversation_length": 5,
+  "timestamp": "2024-05-29T09:00:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "My VPN isn't connecting. Employee ID EMP-0475. I've been trying for 20 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Roger. Checking the observability stack. Give me 30 seconds to correlate the data."
+    },
+    {
+      "role": "agent",
+      "text": "Checking Prometheus: `rate(http_request_duration_seconds_bucket{service='checkout-api'}[5m])`. Also tailing logs: `kubectl logs -f deployment/checkout-api --since=10m`."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: stale RADIUS session (session_id: 0x4A7F2B). The previous VPN tunnel wasn't properly torn down, leaving a phantom session that blocked new connections. Fix: `radclient -x disconnect $RADIUS_SERVER:3799 disconnect 'Acct-Session-Id=0x4A7F2B'`. Also reset client cert: `openssl x509 -in /etc/openvpn/client.crt -checkend 0` confirmed cert is valid. Session should establish on next connection attempt."
+    },
+    {
+      "role": "user",
+      "text": "Good. Let me know if you need anything else from me for the post-mortem."
+    }
+  ],
+  "resolution_time_minutes": 6,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

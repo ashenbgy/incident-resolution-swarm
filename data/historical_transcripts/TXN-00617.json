@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00617",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0337",
+  "agent_id": "EMP-0456",
+  "user_tone": "polite",
+  "agent_style": "filler_heavy",
+  "conversation_length": 8,
+  "timestamp": "2025-04-18T01:35:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Good morning! I'm experiencing a login loop with SSO. I've tried clearing cookies and using different browsers. I don't want to waste too much of your time, but I'm stuck. Any guidance would be appreciated!"
+    },
+    {
+      "role": "agent",
+      "text": "Hey! So, uh, I got your ticket. Let me, um, see what's happening on our end. One moment..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "The server is prod-web-02, located in eu-west-1. I hope that helps! Let me know if you need any other details."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, I figured it out. Your account was, uh, accidentally flagged by a security scan that ran last night. It, you know, flags accounts without recent activity and yours got caught up in it. So I've, um, removed you from the deny list and added you to the right group. You should be able to, uh, connect now. I also whitelisted you so it won't, you know, happen again."
+    },
+    {
+      "role": "agent",
+      "text": "Oh great! Yeah I can, um, confirm on my end too - all the metrics are, you know, back to normal. I'll keep, uh, monitoring for a while just to make sure it stays stable. Is there, um, anything else I can help with?"
+    },
+    {
+      "role": "user",
+      "text": "Thank you so much for all your help today! I really appreciate your patience and expertise. Have a wonderful rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 10,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

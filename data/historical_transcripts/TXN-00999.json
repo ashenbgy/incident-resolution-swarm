@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00999",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0309",
+  "agent_id": "EMP-0542",
+  "user_tone": "slang",
+  "agent_style": "filler_heavy",
+  "conversation_length": 13,
+  "timestamp": "2025-02-11T17:30:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "notif service dropped 2000+ emails bruh. users not getting order confirmations. support is drowning"
+    },
+    {
+      "role": "agent",
+      "text": "Hey! So, uh, I got your ticket. Let me, um, see what's happening on our end. One moment..."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "user",
+      "text": "server is staging-web-01 in ap-south-1 if that helps"
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, my first idea didn't work. I tried, uh, restarting the service but the problem is still there. So it must be, you know, something deeper. Let me, um, check something else..."
+    },
+    {
+      "role": "user",
+      "text": "is there someone else who can look at this lol"
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I found the problem. It's a, uh, missing database index. The query that fetches cart items is doing a, you know, full table scan on like 12 million rows instead of using an index. So I'm, um, creating the index now. It's a, uh, concurrent operation so there's no downtime. The latency should, you know, come back down to normal in about 5 minutes once the, um, query planner picks up the new index."
+    },
+    {
+      "role": "user",
+      "text": "ayyy we back. looks good"
+    },
+    {
+      "role": "agent",
+      "text": "Oh great! Yeah I can, um, confirm on my end too - all the metrics are, you know, back to normal. I'll keep, uh, monitoring for a while just to make sure it stays stable. Is there, um, anything else I can help with?"
+    },
+    {
+      "role": "user",
+      "text": "ur a lifesaver fr fr. appreciate it"
+    }
+  ],
+  "resolution_time_minutes": 41,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

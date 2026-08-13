@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00038",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0099",
+  "agent_id": "EMP-0239",
+  "user_tone": "direct",
+  "agent_style": "dismissive",
+  "conversation_length": 8,
+  "timestamp": "2024-04-05T15:30:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "API gateway returning 503 errors for approximately 15% of requests. It's random - no pattern by endpoint or user. Started 30 minutes ago."
+    },
+    {
+      "role": "agent",
+      "text": "Alright, looking into it."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "The server name is prod-web-01. It's in us-east-1."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "agent",
+      "text": "Missing index on the orders table. Adding it now. Should be fast again in 5 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Good. Closing ticket. Let us know if it breaks again."
+    },
+    {
+      "role": "user",
+      "text": "Appreciated. Make sure this is documented so it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 40,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 2
+}

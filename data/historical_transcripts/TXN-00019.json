@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00019",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0400",
+  "agent_id": "EMP-0205",
+  "user_tone": "polite",
+  "agent_style": "filler_heavy",
+  "conversation_length": 13,
+  "timestamp": "2025-02-25T08:34:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hi there! I was wondering if there's a possibility of getting a second monitor? I've noticed it would really help with my workflow. I completely understand if there are budget constraints."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Right, so, um, I'm going to look into this for you. Just, uh, let me get the right tools open here..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "user",
+      "text": "I should mention that it seems to be affecting several people on my team as well, not just me. At least 5 of us have reported the same issue."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I thought it was, uh, a permissions thing but actually looking at it more carefully it's, um, it's something else. Let me, you know, try a different approach here..."
+    },
+    {
+      "role": "user",
+      "text": "I'm sorry to ask, but do you have an estimate on how much longer this might take? I have a deadline approaching."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I've looked at your laptop screen issue and yeah, that's definitely, uh, a hardware failure. The spreading dead pixels mean the LCD panel is, you know, degrading. So what I've done is, um, created a ticket for a panel replacement. We have, uh, compatible panels in stock for your model. The technician can, um, come to your desk tomorrow morning, like between 10 and 12? The repair takes about, uh, 45 minutes or so. If you need something in the meantime I can, you know, get you a temporary external monitor?"
+    },
+    {
+      "role": "user",
+      "text": "I just tested it and everything looks great! Response times are back to normal. I really appreciate your quick work!"
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "user",
+      "text": "Thank you so much for all your help today! I really appreciate your patience and expertise. Have a wonderful rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 35,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 3
+}

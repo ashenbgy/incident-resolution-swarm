@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-01036",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0115",
+  "agent_id": "EMP-0541",
+  "user_tone": "slang",
+  "agent_style": "dismissive",
+  "conversation_length": 13,
+  "timestamp": "2024-12-09T15:49:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "notif service dropped 2000+ emails bruh. users not getting order confirmations. support is drowning"
+    },
+    {
+      "role": "agent",
+      "text": "Okay. Let me check."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "emp id is EMP-0115. im in Product."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "agent",
+      "text": "Hmm. First fix didn't work. Checking another angle."
+    },
+    {
+      "role": "user",
+      "text": "got a meeting in 30 need this fixed before then"
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "agent",
+      "text": "Stuck reindex job. Cancelled and restarted it properly. 8 minutes to catch up."
+    },
+    {
+      "role": "user",
+      "text": "ayyy we back. looks good"
+    },
+    {
+      "role": "agent",
+      "text": "All good. Ticket closed."
+    },
+    {
+      "role": "user",
+      "text": "nice one bro. we good now \u270c\ufe0f"
+    }
+  ],
+  "resolution_time_minutes": 39,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

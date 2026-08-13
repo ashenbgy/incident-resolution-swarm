@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-01092",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0102",
+  "agent_id": "EMP-0401",
+  "user_tone": "indirect",
+  "agent_style": "filler_heavy",
+  "conversation_length": 8,
+  "timestamp": "2024-06-29T14:49:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey so um, I've been trying to connect to the VPN since like 8 AM and it keeps timing out? I'm not sure if it's my internet or the server or what. I restarted my router and everything but it's still not working..."
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Okay so, um, I see your request here. Let me just, uh, check a few things. Bear with me for a sec..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "The server is, um, let me look... I think it's prod-queue-01? In ap-south-1 if that helps?"
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, I figured it out. Your account was, uh, accidentally flagged by a security scan that ran last night. It, you know, flags accounts without recent activity and yours got caught up in it. So I've, um, removed you from the deny list and added you to the right group. You should be able to, uh, connect now. I also whitelisted you so it won't, you know, happen again."
+    },
+    {
+      "role": "agent",
+      "text": "Oh great! Yeah I can, um, confirm on my end too - all the metrics are, you know, back to normal. I'll keep, uh, monitoring for a while just to make sure it stays stable. Is there, um, anything else I can help with?"
+    },
+    {
+      "role": "user",
+      "text": "Perfect, I really appreciate you taking the time to explain everything too. That was really helpful!"
+    }
+  ],
+  "resolution_time_minutes": 13,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 2
+}

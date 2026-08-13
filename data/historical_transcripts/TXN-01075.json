@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-01075",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0348",
+  "agent_id": "EMP-0255",
+  "user_tone": "polite",
+  "agent_style": "dismissive",
+  "conversation_length": 18,
+  "timestamp": "2025-03-23T16:53:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hello! I hope you're well. I was wondering about the process for requesting a monitor upgrade? I've recently moved into more design-focused work and a larger screen would really help. No rush, just wanted to understand the process."
+    },
+    {
+      "role": "agent",
+      "text": "Got it. One sec."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "The error message reads: 'Authentication failed'. I first noticed it about since yesterday. I hope that helps narrow it down!"
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "user",
+      "text": "The server is prod-db-01, located in us-east-1. I hope that helps! Let me know if you need any other details."
+    },
+    {
+      "role": "agent",
+      "text": "Hmm. First fix didn't work. Checking another angle."
+    },
+    {
+      "role": "user",
+      "text": "I'm sorry to ask, but do you have an estimate on how much longer this might take? I have a deadline approaching."
+    },
+    {
+      "role": "agent",
+      "text": "Sorry about that. Trying something else."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "user",
+      "text": "I'm so sorry to keep checking in. My manager is asking for an update. Would you be able to give me a rough ETA?"
+    },
+    {
+      "role": "agent",
+      "text": "Found the issue. Fixing now. Few more minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Dock firmware is outdated. I'll replace it. Come grab the new one from IT."
+    },
+    {
+      "role": "user",
+      "text": "Let me verify... wonderful! It's working perfectly now. Thank you so much for your help!"
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed on our end too. Done."
+    },
+    {
+      "role": "agent",
+      "text": "Updated the runbook. Should be faster to fix if it happens again."
+    },
+    {
+      "role": "user",
+      "text": "That's perfect, thank you! I'm very grateful for how thoroughly you handled this. Please don't hesitate to reach out if you need anything from me."
+    }
+  ],
+  "resolution_time_minutes": 36,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 3
+}

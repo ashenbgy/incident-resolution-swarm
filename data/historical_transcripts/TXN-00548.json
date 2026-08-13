@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00548",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0103",
+  "agent_id": "EMP-0569",
+  "user_tone": "polite",
+  "agent_style": "professional",
+  "conversation_length": 18,
+  "timestamp": "2024-01-30T17:44:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Good afternoon! I changed my password yesterday as required, and now Jenkins seems to not recognize my new credentials. I think it might be a sync issue. Would you mind taking a look?"
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reaching out to Zuu Crew AI IT Support. I'll be happy to help you with this. Let me pull up your account details."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "I've already tried restarting and clearing my cache, just to save you some troubleshooting time. Unfortunately neither helped."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "user",
+      "text": "The server is prod-cache-01, located in ap-south-1. I hope that helps! Let me know if you need any other details."
+    },
+    {
+      "role": "agent",
+      "text": "Hmm, I initially thought this was a permissions issue, but looking more closely at the logs, I can see it's actually something different. Let me dig deeper."
+    },
+    {
+      "role": "user",
+      "text": "Would it be helpful to involve someone else as well? I'm happy to wait, just want to make sure we're making progress."
+    },
+    {
+      "role": "agent",
+      "text": "I apologize for the delay. I know this is frustrating. I've identified a different approach that should resolve this more quickly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "user",
+      "text": "I'm so sorry to keep checking in. My manager is asking for an update. Would you be able to give me a rough ETA?"
+    },
+    {
+      "role": "agent",
+      "text": "Quick update: I've narrowed it down to a configuration issue. Applying the fix now. Should be resolved within 3-4 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "I've identified the issue. Your VPN session had a stale token from a previous connection that wasn't properly terminated. I've cleared the stale session from the RADIUS server and reset your client certificate. Please disconnect your VPN client completely, wait 10 seconds, and reconnect. The new session should establish within 30 seconds. I've also set a 24-hour session timeout to prevent this from happening again."
+    },
+    {
+      "role": "user",
+      "text": "Confirmed working! Thank you for resolving this so efficiently. I'm very grateful."
+    },
+    {
+      "role": "agent",
+      "text": "Excellent! I can confirm on my end as well - all metrics are back to normal. I'll keep monitoring for the next hour to ensure stability. Is there anything else I can help you with?"
+    },
+    {
+      "role": "agent",
+      "text": "I've updated our runbook with the steps I took today so that if this happens again, any engineer can resolve it quickly. I've also added this scenario to our automated testing suite."
+    },
+    {
+      "role": "user",
+      "text": "Wonderful! Thank you for the excellent support. I'll make sure to mention your helpfulness in the feedback survey. Have a great day!"
+    }
+  ],
+  "resolution_time_minutes": 22,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 3
+}

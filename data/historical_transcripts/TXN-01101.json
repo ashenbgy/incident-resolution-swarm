@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-01101",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0674",
+  "agent_id": "EMP-0387",
+  "user_tone": "rude",
+  "agent_style": "dismissive",
+  "conversation_length": 8,
+  "timestamp": "2024-05-17T07:34:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "My screen has been deteriorating for a WEEK and I reported it 3 days ago. Still nothing. The dead pixels are now covering 20% of the display. How am I supposed to work like this?"
+    },
+    {
+      "role": "agent",
+      "text": "Got it. One sec."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "user",
+      "text": "The error says 'SSL_ERROR_HANDSHAKE_FAILURE'. It's been like this for 2 hours. Would've been nice if your monitoring caught it BEFORE I had to report it."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "agent",
+      "text": "Screen's dead. Created a replacement ticket. Tech will come tomorrow."
+    },
+    {
+      "role": "agent",
+      "text": "All good. Ticket closed."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 17,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

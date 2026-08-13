@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00497",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0558",
+  "agent_id": "EMP-0703",
+  "user_tone": "indirect",
+  "agent_style": "professional",
+  "conversation_length": 8,
+  "timestamp": "2024-06-12T13:42:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hi, so I just started as the new DevOps lead last week and I'm trying to set up my access to everything but the deployment pipeline says I don't have permission? I thought my onboarding was supposed to handle all this but apparently not..."
+    },
+    {
+      "role": "agent",
+      "text": "Good day! I've received your ticket and I'm prioritizing it now. Let me check our systems."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "user",
+      "text": "Oh and I should mention, it's not just me. Like my colleague next to me has the same problem and I think a few other people on the team too?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "agent",
+      "text": "I've resolved this. The issue was that your Active Directory account had a stale Kerberos ticket that was conflicting with the new password. I've purged the old tickets, reset your account lockout counter, and forced a password sync across all integrated services. Your new password should now work everywhere - Jenkins, Grafana, SSO, and the wiki. Please try logging in now."
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 9,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

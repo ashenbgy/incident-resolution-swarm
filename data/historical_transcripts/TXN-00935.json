@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00935",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0525",
+  "agent_id": "EMP-0494",
+  "user_tone": "slang",
+  "agent_style": "professional",
+  "conversation_length": 15,
+  "timestamp": "2025-01-10T16:37:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "backups are EMPTY bro. last 3 days of backups are 0 bytes. if we lose the db rn we lose everything \ud83d\ude31"
+    },
+    {
+      "role": "agent",
+      "text": "I understand the severity. I'm declaring this a critical incident and beginning immediate remediation steps."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "how bad is this fr?? how many users affected??"
+    },
+    {
+      "role": "agent",
+      "text": "I understand your concern. Let me give you a clear picture of what's happening and what we're doing about it."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "agent",
+      "text": "Quick update: I've narrowed it down to a configuration issue. Applying the fix now. Should be resolved within 3-4 minutes."
+    },
+    {
+      "role": "user",
+      "text": "this is blocking everything fam need it fixed asap"
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "agent",
+      "text": "IMMEDIATE ACTIONS TAKEN:\n1. Confirmed Redis prod-cache-01 is OOMing (used_memory: 8.1GB, maxmemory: 8GB, eviction policy: noeviction - THIS IS THE BUG).\n2. Killing the OOM process now.\n3. Setting eviction policy to allkeys-lru and reducing maxmemory to 6GB to leave headroom.\n4. Restarting Redis with the corrected configuration.\n\nETA to recovery: 90 seconds for Redis restart, then 2-3 minutes for the application layer to reconnect and resume serving requests. I'm monitoring the error rate dashboard - it should start dropping immediately after Redis comes back.\n\nROOT CAUSE: Someone changed the eviction policy from allkeys-lru to noeviction during last week's maintenance window (commit SHA: a4f7b2c). This meant when memory filled up, Redis rejected all new writes instead of evicting old keys. I'll file a post-mortem ticket."
+    },
+    {
+      "role": "user",
+      "text": "yooo its working now nice \ud83d\ude4f"
+    },
+    {
+      "role": "agent",
+      "text": "Perfect. I've verified the fix is stable. I'll schedule a brief post-mortem to ensure we prevent this from recurring. You'll receive a summary via email within 24 hours."
+    },
+    {
+      "role": "agent",
+      "text": "I'm scheduling a post-mortem for this incident. We'll review: 1) Timeline of events, 2) Root cause analysis, 3) Why monitoring didn't catch it sooner, 4) Action items to prevent recurrence. You'll receive the post-mortem document within 48 hours."
+    },
+    {
+      "role": "user",
+      "text": "legend. thanks g \ud83d\ude4f"
+    }
+  ],
+  "resolution_time_minutes": 18,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 3
+}

@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00662",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0445",
+  "agent_id": "EMP-0432",
+  "user_tone": "direct",
+  "agent_style": "technical",
+  "conversation_length": 8,
+  "timestamp": "2024-10-31T02:11:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Jenkins is rejecting my credentials. I changed my AD password yesterday, maybe that broke it."
+    },
+    {
+      "role": "agent",
+      "text": "Got it. Running diagnostics. Checking pod health, network connectivity, and resource utilization."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "user",
+      "text": "It's affecting my entire team, not just me. At least 5 people have the same issue."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "agent",
+      "text": "Issue: account in pg_hba.conf deny list (added by automated security scan at 02:14 UTC). Fix: removed entry from `/etc/postgresql/14/main/pg_hba.conf`, ran `SELECT pg_reload_conf()`. Also added employee to `staging-readwrite` role: `GRANT staging_readwrite TO \"EMP-0445\"`. Verified with test connection: `psql -h staging-db.internal -U EMP-0445 -d staging -c 'SELECT 1'` - success."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "user",
+      "text": "Good. Let me know if you need anything else from me for the post-mortem."
+    }
+  ],
+  "resolution_time_minutes": 7,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00403",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0277",
+  "agent_id": "EMP-0580",
+  "user_tone": "slang",
+  "agent_style": "dismissive",
+  "conversation_length": 8,
+  "timestamp": "2025-01-14T16:09:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "16gb ram aint enough anymore fam. machine freezes every day when i run our stack"
+    },
+    {
+      "role": "agent",
+      "text": "Yeah, what's the issue?"
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "user",
+      "text": "already restarted everything bro. cleared cache too. nothing works"
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "agent",
+      "text": "Monitor approved. Dell 4K. Ships in 2 days."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed on our end too. Done."
+    },
+    {
+      "role": "user",
+      "text": "nice one bro. we good now \u270c\ufe0f"
+    }
+  ],
+  "resolution_time_minutes": 23,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 3
+}

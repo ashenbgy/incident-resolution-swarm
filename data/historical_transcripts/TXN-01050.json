@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-01050",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0591",
+  "agent_id": "EMP-0732",
+  "user_tone": "slang",
+  "agent_style": "filler_heavy",
+  "conversation_length": 18,
+  "timestamp": "2024-02-20T09:03:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "ssl certs expired on prod \ud83d\udc80\ud83d\udc80\ud83d\udc80 browsers showing warnings. how did nobody notice this lol"
+    },
+    {
+      "role": "agent",
+      "text": "Hey! So, uh, I got your ticket. Let me, um, see what's happening on our end. One moment..."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "user",
+      "text": "was working yesterday afternoon. broke overnight. classic"
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "user",
+      "text": "emp id is EMP-0591. im in Engineering."
+    },
+    {
+      "role": "agent",
+      "text": "So, uh, I was looking at the wrong thing I think. The, um, the error is actually coming from a different component. Let me, you know, redirect my investigation..."
+    },
+    {
+      "role": "user",
+      "text": "yo its been 15 min whats happening"
+    },
+    {
+      "role": "agent",
+      "text": "I'm, um, really sorry about the wait. I know this is frustrating. I've, uh, found a different approach that should work better."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "user",
+      "text": "been patient but fr need this done soon"
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, quick update for you. I've, uh, found what's causing this and I'm working on the fix now. Should be, you know, about 5 more minutes or so. Getting closer!"
+    },
+    {
+      "role": "agent",
+      "text": "Right so, um, the database is completely overwhelmed. There are like, uh, 2,847 connections waiting and all 100 slots are full. The problem is, um, a connection leak in the latest checkout-service deploy - it opens connections but, you know, never closes them. So I'm, uh, killing the stale connections first, then rolling back the deploy. The database should, um, start accepting connections again in about 2 minutes. Full recovery in, uh, about 5 minutes. I'll keep you, you know, updated."
+    },
+    {
+      "role": "user",
+      "text": "works now lol thanks fam"
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "agent",
+      "text": "Oh and also, um, I've added a monitoring alert so that if this, you know, starts happening again we'll catch it much earlier. Like before it actually, uh, impacts anyone."
+    },
+    {
+      "role": "user",
+      "text": "ur a lifesaver fr fr. appreciate it"
+    }
+  ],
+  "resolution_time_minutes": 27,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 3
+}

@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00785",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0484",
+  "agent_id": "EMP-0531",
+  "user_tone": "indirect",
+  "agent_style": "technical",
+  "conversation_length": 13,
+  "timestamp": "2024-07-19T13:30:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey, so the engineering team is complaining that CI builds are taking forever now? Like what used to take 8 minutes is now taking almost an hour. Nobody can merge their PRs. I'm not sure what changed..."
+    },
+    {
+      "role": "agent",
+      "text": "Got it. Running diagnostics. Checking pod health, network connectivity, and resource utilization."
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "user",
+      "text": "I think it was working yesterday afternoon? Like around 4 or 5 PM I was using it fine. Then this morning it just... wasn't working anymore."
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "agent",
+      "text": "Thought it was a network policy blocking traffic. Verified with `kubectl get networkpolicies -A` - no relevant policies. Must be at the application or infrastructure layer."
+    },
+    {
+      "role": "user",
+      "text": "I don't want to be difficult but is there maybe someone else who could also look at this? Just to speed things up?"
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2 SRE. Paging on-call: @sre-oncall. Sharing diagnostic data via incident channel #inc-908."
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: `/etc/cron.d/logrotate` running `find /var/log -name '*.log' | xargs gzip` without `--max-procs`. Spawned 47 parallel gzip processes (one per log file). Each consuming ~2% CPU = 94% total. Fix: `pkill -f 'gzip.*access.log'` (immediate). Permanent fix: `find /var/log -name '*.log' -print0 | xargs -0 -P2 nice -n 19 gzip`. Also adding `ionice -c3` to prevent I/O starvation."
+    },
+    {
+      "role": "user",
+      "text": "Okay so I just tested it and it looks like it's working? Yeah the response times are back to normal I think!"
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "user",
+      "text": "Oh great, thanks so much for all your help! Sorry for being a pain about it. Have a good rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 40,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

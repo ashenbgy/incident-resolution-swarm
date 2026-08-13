@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00560",
+  "ticket_type": "critical_outage",
+  "channel": "chat",
+  "employee_id": "EMP-0001",
+  "agent_id": "EMP-0154",
+  "user_tone": "polite",
+  "agent_style": "professional",
+  "conversation_length": 13,
+  "timestamp": "2025-04-09T02:19:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hi there, I apologize for the urgency but I believe we have a critical database outage. postgres-primary appears to be completely unresponsive and all dependent services are failing. This seems to need immediate escalation."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reaching out to Zuu Crew AI IT Support. I'll be happy to help you with this. Let me pull up your account details."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "I've already tried restarting and clearing my cache, just to save you some troubleshooting time. Unfortunately neither helped."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "agent",
+      "text": "I apologize - I was looking at the wrong time window in the logs. Let me re-examine with the correct timestamps."
+    },
+    {
+      "role": "user",
+      "text": "I completely understand these things take time, but I'm wondering if there's any way to expedite this? I have a time-sensitive task."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "agent",
+      "text": "INCIDENT RESPONSE ACTIVATED:\n1. postgres-primary confirmed unresponsive (max_connections=100, all exhausted, 2,847 connections waiting).\n2. Root cause: connection leak in checkout-service v3.1.0 deployed 2 hours ago (connections opened but never closed in the new payment retry logic).\n3. IMMEDIATE FIX: Terminating idle-in-transaction connections: `SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE state='idle in transaction' AND query_start < now() - interval '5 min'`\n4. Rolling back checkout-service to v3.0.9.\n5. Promoting read replica as temporary primary while we clean up the connection state.\n\nETA: Database accepting connections again in 2 minutes. Full service restoration in 5 minutes. I'll keep you updated every 60 seconds."
+    },
+    {
+      "role": "user",
+      "text": "I just tested it and everything looks great! Response times are back to normal. I really appreciate your quick work!"
+    },
+    {
+      "role": "agent",
+      "text": "Excellent! I can confirm on my end as well - all metrics are back to normal. I'll keep monitoring for the next hour to ensure stability. Is there anything else I can help you with?"
+    },
+    {
+      "role": "user",
+      "text": "That's perfect, thank you! I'm very grateful for how thoroughly you handled this. Please don't hesitate to reach out if you need anything from me."
+    }
+  ],
+  "resolution_time_minutes": 26,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

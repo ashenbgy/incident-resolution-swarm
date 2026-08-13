@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00584",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0104",
+  "agent_id": "EMP-0625",
+  "user_tone": "direct",
+  "agent_style": "professional",
+  "conversation_length": 8,
+  "timestamp": "2024-01-21T17:35:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "CI/CD pipeline went from 8-minute builds to 52 minutes overnight. The entire engineering team is blocked. Nobody can merge or deploy."
+    },
+    {
+      "role": "agent",
+      "text": "Hi there! I can see your request. Let me look into this right away for you."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "user",
+      "text": "I've already tried restarting. Didn't help. Also cleared cache."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "agent",
+      "text": "I've identified the root cause. The checkout API slowness is caused by a missing database index. The query that fetches user cart items is doing a full table scan on the `orders` table (12M rows) instead of using an index. I'm creating the index now: `CREATE INDEX CONCURRENTLY idx_orders_user_created ON orders(user_id, created_at)`. This is a non-blocking operation so there's no downtime. P95 latency should drop from 5.2 seconds back to under 200ms within 5 minutes as the query planner picks up the new index."
+    },
+    {
+      "role": "agent",
+      "text": "Perfect. I've verified the fix is stable. I'll schedule a brief post-mortem to ensure we prevent this from recurring. You'll receive a summary via email within 24 hours."
+    },
+    {
+      "role": "user",
+      "text": "Good. Let me know if you need anything else from me for the post-mortem."
+    }
+  ],
+  "resolution_time_minutes": 24,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 1
+}

@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-01019",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0179",
+  "agent_id": "EMP-0507",
+  "user_tone": "rude",
+  "agent_style": "dismissive",
+  "conversation_length": 13,
+  "timestamp": "2024-10-18T11:05:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "The docking station you gave me 2 months ago is ALREADY broken. What cheap garbage are you procuring? I've wasted 3 hours trying to make it work."
+    },
+    {
+      "role": "agent",
+      "text": "Alright, looking into it."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "user",
+      "text": "Employee ID EMP-0179. Finance division. How do you not have this information already?"
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "agent",
+      "text": "Hmm. First fix didn't work. Checking another angle."
+    },
+    {
+      "role": "user",
+      "text": "Get someone who actually knows what they're doing. This is ridiculous."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "agent",
+      "text": "Got a replacement keyboard ready. Pick it up from IT desk, 3rd floor."
+    },
+    {
+      "role": "user",
+      "text": "Yeah it's back. But this better not happen again."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed on our end too. Done."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 19,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}

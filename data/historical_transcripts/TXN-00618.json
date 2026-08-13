@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00618",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0251",
+  "agent_id": "EMP-0620",
+  "user_tone": "indirect",
+  "agent_style": "dismissive",
+  "conversation_length": 18,
+  "timestamp": "2025-01-23T09:28:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "So I was checking the Elasticsearch dashboard and it's showing yellow status? And two of the data nodes seem to have almost full disks. I'm not sure how urgent this is but it seems like it could become a problem..."
+    },
+    {
+      "role": "agent",
+      "text": "Alright, looking into it."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "user",
+      "text": "The server is, um, let me look... I think it's prod-web-02? In ap-south-1 if that helps?"
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "user",
+      "text": "The server is, um, let me look... I think it's prod-queue-01? In ap-south-1 if that helps?"
+    },
+    {
+      "role": "agent",
+      "text": "Nope, not that. Hold on."
+    },
+    {
+      "role": "user",
+      "text": "So I have this meeting coming up in about 30 minutes and I kind of need this to be working by then... is that possible?"
+    },
+    {
+      "role": "agent",
+      "text": "Sorry about that. Trying something else."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "user",
+      "text": "So um, it's been quite a while now and my manager is asking me what's going on... do you have any kind of timeline I can give them?"
+    },
+    {
+      "role": "agent",
+      "text": "Still working on it. Almost there."
+    },
+    {
+      "role": "agent",
+      "text": "SMTP pool too small for the email volume. Increased it. Backlog draining now."
+    },
+    {
+      "role": "user",
+      "text": "Oh let me try... okay yeah it seems to be working now! That's great!"
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed on our end too. Done."
+    },
+    {
+      "role": "agent",
+      "text": "Updated the runbook. Should be faster to fix if it happens again."
+    },
+    {
+      "role": "user",
+      "text": "Oh great, thanks so much for all your help! Sorry for being a pain about it. Have a good rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 66,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00207",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0006",
+  "agent_id": "EMP-0450",
+  "user_tone": "direct",
+  "agent_style": "professional",
+  "conversation_length": 13,
+  "timestamp": "2024-07-27T10:28:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Keyboard spacebar stopped working entirely. Can't type properly. Need immediate replacement."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reaching out to Zuu Crew AI IT Support. I'll be happy to help you with this. Let me pull up your account details."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "The server name is prod-api-01. It's in us-west-2."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "agent",
+      "text": "Hmm, I initially thought this was a permissions issue, but looking more closely at the logs, I can see it's actually something different. Let me dig deeper."
+    },
+    {
+      "role": "user",
+      "text": "It's been 15 minutes. What's the status?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "agent",
+      "text": "I've ordered a replacement keyboard for you. Since you mentioned the spacebar specifically, this is likely a mechanical failure rather than a software issue. I've allocated a Logitech MX Keys from our inventory (asset tag KB-3921). You can pick it up from the IT desk on the 3rd floor right now, or I can have it delivered to your desk within the hour. Which would you prefer?"
+    },
+    {
+      "role": "user",
+      "text": "Checking now... okay, I can access it. Response times look normal."
+    },
+    {
+      "role": "agent",
+      "text": "Excellent! I can confirm on my end as well - all metrics are back to normal. I'll keep monitoring for the next hour to ensure stability. Is there anything else I can help you with?"
+    },
+    {
+      "role": "user",
+      "text": "Good. Let me know if you need anything else from me for the post-mortem."
+    }
+  ],
+  "resolution_time_minutes": 32,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 3
+}

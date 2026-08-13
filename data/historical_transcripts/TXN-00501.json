@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00501",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0432",
+  "agent_id": "EMP-0446",
+  "user_tone": "direct",
+  "agent_style": "dismissive",
+  "conversation_length": 18,
+  "timestamp": "2025-04-15T18:46:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Search indexing is 45 minutes behind. New products added this morning aren't showing up. The merchandising team is escalating."
+    },
+    {
+      "role": "agent",
+      "text": "Alright, looking into it."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "The error message says: 'ETIMEDOUT'. Started happening about an hour."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "user",
+      "text": "I've already tried restarting. Didn't help. Also cleared cache."
+    },
+    {
+      "role": "agent",
+      "text": "Hmm. First fix didn't work. Checking another angle."
+    },
+    {
+      "role": "user",
+      "text": "This is taking too long. Can you escalate this?"
+    },
+    {
+      "role": "agent",
+      "text": "Sorry about that. Trying something else."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "user",
+      "text": "This is blocking 3 other tasks. Every minute counts."
+    },
+    {
+      "role": "agent",
+      "text": "Deploying fix. Give it 3 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Memory leak in session cache. Deploying a fix. Will stabilize in 10 minutes."
+    },
+    {
+      "role": "user",
+      "text": "Checking now... okay, I can access it. Response times look normal."
+    },
+    {
+      "role": "agent",
+      "text": "All good. Ticket closed."
+    },
+    {
+      "role": "agent",
+      "text": "Added an alert so we catch it earlier next time."
+    },
+    {
+      "role": "user",
+      "text": "Thanks. Close the ticket."
+    }
+  ],
+  "resolution_time_minutes": 61,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

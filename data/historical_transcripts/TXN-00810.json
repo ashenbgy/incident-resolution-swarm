@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00810",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0122",
+  "agent_id": "EMP-0677",
+  "user_tone": "polite",
+  "agent_style": "technical",
+  "conversation_length": 13,
+  "timestamp": "2025-04-28T18:58:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Good morning! I'm experiencing a login loop with SSO. I've tried clearing cookies and using different browsers. I don't want to waste too much of your time, but I'm stuck. Any guidance would be appreciated!"
+    },
+    {
+      "role": "agent",
+      "text": "Got it. Running diagnostics. Checking pod health, network connectivity, and resource utilization."
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "user",
+      "text": "I believe it was last working yesterday afternoon, around 4 PM. Something must have changed overnight."
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "agent",
+      "text": "Thought it was a network policy blocking traffic. Verified with `kubectl get networkpolicies -A` - no relevant policies. Must be at the application or infrastructure layer."
+    },
+    {
+      "role": "user",
+      "text": "I'm sorry to ask, but do you have an estimate on how much longer this might take? I have a deadline approaching."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2 SRE. Paging on-call: @sre-oncall. Sharing diagnostic data via incident channel #inc-54."
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: stale RADIUS session (session_id: 0x4A7F2B). The previous VPN tunnel wasn't properly torn down, leaving a phantom session that blocked new connections. Fix: `radclient -x disconnect $RADIUS_SERVER:3799 disconnect 'Acct-Session-Id=0x4A7F2B'`. Also reset client cert: `openssl x509 -in /etc/openvpn/client.crt -checkend 0` confirmed cert is valid. Session should establish on next connection attempt."
+    },
+    {
+      "role": "user",
+      "text": "I just tested it and everything looks great! Response times are back to normal. I really appreciate your quick work!"
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "user",
+      "text": "Wonderful! Thank you for the excellent support. I'll make sure to mention your helpfulness in the feedback survey. Have a great day!"
+    }
+  ],
+  "resolution_time_minutes": 18,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

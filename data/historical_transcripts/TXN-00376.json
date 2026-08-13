@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00376",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0547",
+  "agent_id": "EMP-0415",
+  "user_tone": "slang",
+  "agent_style": "technical",
+  "conversation_length": 8,
+  "timestamp": "2024-06-30T20:56:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "api throwing 503s randomly for like 15% of requests lol started 30 min ago. no pattern"
+    },
+    {
+      "role": "agent",
+      "text": "Got it. Running diagnostics. Checking pod health, network connectivity, and resource utilization."
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "user",
+      "text": "its not just me btw like 5 ppl on my team got the same thing"
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: `/etc/cron.d/logrotate` running `find /var/log -name '*.log' | xargs gzip` without `--max-procs`. Spawned 47 parallel gzip processes (one per log file). Each consuming ~2% CPU = 94% total. Fix: `pkill -f 'gzip.*access.log'` (immediate). Permanent fix: `find /var/log -name '*.log' -print0 | xargs -0 -P2 nice -n 19 gzip`. Also adding `ionice -c3` to prevent I/O starvation."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "user",
+      "text": "nice one bro. we good now \u270c\ufe0f"
+    }
+  ],
+  "resolution_time_minutes": 24,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

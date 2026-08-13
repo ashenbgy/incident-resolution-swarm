@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00195",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0326",
+  "agent_id": "EMP-0225",
+  "user_tone": "direct",
+  "agent_style": "technical",
+  "conversation_length": 13,
+  "timestamp": "2025-01-14T07:07:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "I need access to the staging database immediately. I have a deployment at 3 PM and I can't test without it."
+    },
+    {
+      "role": "agent",
+      "text": "Acknowledged. Pulling up Prometheus metrics and service logs for the affected components."
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "user",
+      "text": "It's affecting my entire team, not just me. At least 5 people have the same issue."
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "agent",
+      "text": "Thought it was a network policy blocking traffic. Verified with `kubectl get networkpolicies -A` - no relevant policies. Must be at the application or infrastructure layer."
+    },
+    {
+      "role": "user",
+      "text": "Is there someone more senior who can look at this?"
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2 SRE. Paging on-call: @sre-oncall. Sharing diagnostic data via incident channel #inc-208."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "agent",
+      "text": "Issue: account in pg_hba.conf deny list (added by automated security scan at 02:14 UTC). Fix: removed entry from `/etc/postgresql/14/main/pg_hba.conf`, ran `SELECT pg_reload_conf()`. Also added employee to `staging-readwrite` role: `GRANT staging_readwrite TO \"EMP-0326\"`. Verified with test connection: `psql -h staging-db.internal -U EMP-0326 -d staging -c 'SELECT 1'` - success."
+    },
+    {
+      "role": "user",
+      "text": "Confirmed working. Thank you."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "user",
+      "text": "Good. Let me know if you need anything else from me for the post-mortem."
+    }
+  ],
+  "resolution_time_minutes": 16,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

@@ -1,0 +1,37 @@
+{
+  "transcript_id": "TXN-00219",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0244",
+  "agent_id": "EMP-0695",
+  "user_tone": "rude",
+  "agent_style": "professional",
+  "conversation_length": 5,
+  "timestamp": "2024-08-15T13:19:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Your Windows update BROKE my webcam and now I can't join video calls. I have a client presentation tomorrow. Fix this or give me a replacement NOW."
+    },
+    {
+      "role": "agent",
+      "text": "Hi there! I can see your request. Let me look into this right away for you."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "agent",
+      "text": "I've diagnosed the docking station issue. The USB-C port failure on CalDigit docks is a known issue with firmware versions below 1.4.0. I checked your dock's asset record and it's on firmware 1.2.3. I have two options: 1) I can flash the firmware update which may fix it (takes 15 minutes), or 2) I can replace it with a new unit that already has the latest firmware. Which would you prefer?"
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 14,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

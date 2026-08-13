@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00017",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0281",
+  "agent_id": "EMP-0209",
+  "user_tone": "indirect",
+  "agent_style": "professional",
+  "conversation_length": 8,
+  "timestamp": "2024-10-31T21:40:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hi, so I was looking at the monitoring dashboards and prod-web-02 seems to be using way more CPU than the other nodes? Like it's at 94% and the others are at like 30%. I'm not sure if something is wrong with just that one server or what..."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reaching out to Zuu Crew AI IT Support. I'll be happy to help you with this. Let me pull up your account details."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "user",
+      "text": "Oh um, yeah so my employee ID is, let me check... it's EMP-0281. And I'm in the, uh, Sales team."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "agent",
+      "text": "I've traced the notification email drops to an SMTP connection pool exhaustion. The pool was configured for max 10 connections, but the email volume spike (Black Friday prep emails) required 50+. Connections were timing out and emails were being silently dropped. I've increased the pool to max=50, added connection timeout retry logic, and restarted the service. The backlog of 2,000+ emails is now draining at approximately 200 messages per second. All should be sent within 15 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 19,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

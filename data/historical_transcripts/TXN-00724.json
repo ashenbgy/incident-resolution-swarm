@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00724",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0024",
+  "agent_id": "EMP-0138",
+  "user_tone": "indirect",
+  "agent_style": "filler_heavy",
+  "conversation_length": 8,
+  "timestamp": "2025-02-14T11:41:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "So we've been noticing that the user-service pod keeps getting bigger in terms of memory? Like it started the day at 512MB and now it's at almost 4GB. I think it might be leaking memory but I'm not sure where to look..."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Right, so, um, I'm going to look into this for you. Just, uh, let me get the right tools open here..."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "user",
+      "text": "So the error message is something like 'CrashLoopBackOff'? I'm not sure if I'm reading it right. It started maybe about 15 minutes or so?"
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I found the problem. It's a, uh, missing database index. The query that fetches cart items is doing a, you know, full table scan on like 12 million rows instead of using an index. So I'm, um, creating the index now. It's a, uh, concurrent operation so there's no downtime. The latency should, you know, come back down to normal in about 5 minutes once the, um, query planner picks up the new index."
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 24,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 1
+}

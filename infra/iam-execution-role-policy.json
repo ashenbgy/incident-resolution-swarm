@@ -1,0 +1,17 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadRuntimeParameters",
+      "Effect": "Allow",
+      "Action": ["ssm:GetParameter", "ssm:GetParameters"],
+      "Resource": "arn:aws:ssm:AWS_REGION_VALUE:AWS_ACCOUNT_ID:parameter/zuucrew/prod/*"
+    },
+    {
+      "Sid": "DecryptRuntimeParameters",
+      "Effect": "Allow",
+      "Action": "kms:Decrypt",
+      "Resource": "KMS_KEY_ARN"
+    }
+  ]
+}

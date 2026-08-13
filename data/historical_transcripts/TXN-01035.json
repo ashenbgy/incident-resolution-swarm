@@ -1,0 +1,37 @@
+{
+  "transcript_id": "TXN-01035",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0090",
+  "agent_id": "EMP-0229",
+  "user_tone": "rude",
+  "agent_style": "technical",
+  "conversation_length": 5,
+  "timestamp": "2025-04-14T10:38:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "I've been asking for a proper monitor for MONTHS. I'm a senior designer working on a 22-inch 1080p screen in 2025. This is embarrassing. Every other company provides proper equipment."
+    },
+    {
+      "role": "agent",
+      "text": "Roger. Checking the observability stack. Give me 30 seconds to correlate the data."
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "agent",
+      "text": "Approved PO-7834 for Dell U2723QE (IPS, 3840x2160, 60Hz, USB-C 90W PD, DisplayPort 1.4, HDMI 2.0). Color accuracy: Delta E < 2 (factory calibrated). Ships from vendor warehouse (ETA: 2 business days). Will configure color profile on delivery. Current monitor (Dell P2219H, asset AST-0087) to be returned to inventory pool."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 12,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 1
+}

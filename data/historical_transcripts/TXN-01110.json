@@ -1,0 +1,37 @@
+{
+  "transcript_id": "TXN-01110",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0138",
+  "agent_id": "EMP-0679",
+  "user_tone": "direct",
+  "agent_style": "technical",
+  "conversation_length": 5,
+  "timestamp": "2024-09-28T21:55:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "My laptop screen has dead pixels spreading across the left side. It's been getting worse for a week. Need a replacement."
+    },
+    {
+      "role": "agent",
+      "text": "Understood. Querying Grafana dashboards and Elasticsearch logs for the relevant timeframe."
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "agent",
+      "text": "Approved PO-7834 for Dell U2723QE (IPS, 3840x2160, 60Hz, USB-C 90W PD, DisplayPort 1.4, HDMI 2.0). Color accuracy: Delta E < 2 (factory calibrated). Ships from vendor warehouse (ETA: 2 business days). Will configure color profile on delivery. Current monitor (Dell P2219H, asset AST-0087) to be returned to inventory pool."
+    },
+    {
+      "role": "user",
+      "text": "Thanks. Close the ticket."
+    }
+  ],
+  "resolution_time_minutes": 14,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

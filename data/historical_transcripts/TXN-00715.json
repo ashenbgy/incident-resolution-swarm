@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00715",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0652",
+  "agent_id": "EMP-0412",
+  "user_tone": "rude",
+  "agent_style": "filler_heavy",
+  "conversation_length": 13,
+  "timestamp": "2024-07-28T10:02:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "prod-web-02 is about to DIE and nobody is doing anything about it. 94% CPU. Health checks failing. Do you people even look at your dashboards?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Okay so, um, I see your request here. Let me just, uh, check a few things. Bear with me for a sec..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "YES I've already restarted. YES I've cleared cache. I'm not an idiot. The problem is on YOUR end."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "agent",
+      "text": "So, uh, I was looking at the wrong thing I think. The, um, the error is actually coming from a different component. Let me, you know, redirect my investigation..."
+    },
+    {
+      "role": "user",
+      "text": "I have a meeting in 30 minutes. If this isn't fixed by then, I'm going to your manager."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm going to bring in a, uh, senior engineer who knows this component better. They should be able to, you know, get this sorted quickly."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, the issue on prod-web-02 is a, uh, log rotation cron that spawned like 47 gzip processes at once. Each one is eating CPU. I'm, you know, killing them all now. CPU should drop, um, immediately. I'm also fixing the cron config to, uh, limit it to 2 processes at a time so this doesn't, you know, happen again."
+    },
+    {
+      "role": "user",
+      "text": "Working. But I want a post-mortem on why this took so long."
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 27,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 1
+}

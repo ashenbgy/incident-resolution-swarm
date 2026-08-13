@@ -1,0 +1,11 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadTranscriptCorpus",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:ListBucket"],
+      "Resource": ["S3_BUCKET_ARN", "S3_BUCKET_ARN/*"]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00859",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0518",
+  "agent_id": "EMP-0629",
+  "user_tone": "rude",
+  "agent_style": "filler_heavy",
+  "conversation_length": 8,
+  "timestamp": "2024-08-25T02:38:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Elasticsearch is about to go READ-ONLY because you let the disks fill up. This is basic ops. BASIC. How does this happen?"
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Right, so, um, I'm going to look into this for you. Just, uh, let me get the right tools open here..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "user",
+      "text": "The server is prod-api-01 in us-west-2. This information is in the ticket. Did you even read it?"
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "agent",
+      "text": "So I found the, uh, memory leak. It's in the UserSessionCache - there's a HashMap that, um, never evicts entries. Over 6 hours it accumulated like, uh, 847,000 sessions taking up 3.2GB. I'm deploying a, you know, hotfix that adds a TTL and max size. Rolling restart is, um, in progress. Should stabilize in about 10 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 39,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 3
+}

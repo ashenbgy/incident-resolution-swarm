@@ -1,0 +1,38 @@
+{
+  "total_transcripts": 1110,
+  "generated_at": "2026-06-03 15:02:28",
+  "company": "Zuu Crew AI (Pvt) Ltd",
+  "version": "2.0 - Complex Multi-Turn",
+  "statistics": {
+    "avg_messages_per_transcript": 12.3,
+    "min_messages": 5,
+    "max_messages": 18,
+    "transcripts_with_escalation": 578,
+    "transcripts_with_false_starts": 578
+  },
+  "distribution": {
+    "by_ticket_type": {
+      "access_identity": 420,
+      "asset_provisioning": 260,
+      "service_degradation": 270,
+      "critical_outage": 160
+    },
+    "by_channel": {
+      "chat": 647,
+      "voice": 463
+    },
+    "by_user_tone": {
+      "direct": 289,
+      "indirect": 280,
+      "rude": 224,
+      "polite": 202,
+      "slang": 115
+    },
+    "by_agent_style": {
+      "professional": 419,
+      "dismissive": 132,
+      "filler_heavy": 292,
+      "technical": 267
+    }
+  }
+}

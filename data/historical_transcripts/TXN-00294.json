@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00294",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0696",
+  "agent_id": "EMP-0584",
+  "user_tone": "rude",
+  "agent_style": "professional",
+  "conversation_length": 8,
+  "timestamp": "2024-04-18T01:44:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Everyone else has dual monitors. I've asked THREE TIMES. Each time I get 'it's in the queue.' What queue? The queue to nowhere?"
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reporting this. I'll investigate immediately. Can you confirm your employee ID for me?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "user",
+      "text": "It was working YESTERDAY. It broke OVERNIGHT. Which means YOUR team broke it during maintenance."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "agent",
+      "text": "I've diagnosed the docking station issue. The USB-C port failure on CalDigit docks is a known issue with firmware versions below 1.4.0. I checked your dock's asset record and it's on firmware 1.2.3. I have two options: 1) I can flash the firmware update which may fix it (takes 15 minutes), or 2) I can replace it with a new unit that already has the latest firmware. Which would you prefer?"
+    },
+    {
+      "role": "agent",
+      "text": "Excellent! I can confirm on my end as well - all metrics are back to normal. I'll keep monitoring for the next hour to ensure stability. Is there anything else I can help you with?"
+    },
+    {
+      "role": "user",
+      "text": "About time. I expect a post-mortem and a plan to prevent this. This was unacceptable."
+    }
+  ],
+  "resolution_time_minutes": 19,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 2
+}

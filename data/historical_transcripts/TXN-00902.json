@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00902",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0452",
+  "agent_id": "EMP-0636",
+  "user_tone": "slang",
+  "agent_style": "technical",
+  "conversation_length": 8,
+  "timestamp": "2024-12-03T23:57:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "dock usb-c port is cooked. tried everything nothing works. need a new one asap"
+    },
+    {
+      "role": "agent",
+      "text": "Acknowledged. Pulling up Prometheus metrics and service logs for the affected components."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "user",
+      "text": "error says 'ECONNREFUSED 127.0.0.1:5432'. been like this for since yesterday lol"
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "agent",
+      "text": "Approved PO-7834 for Dell U2723QE (IPS, 3840x2160, 60Hz, USB-C 90W PD, DisplayPort 1.4, HDMI 2.0). Color accuracy: Delta E < 2 (factory calibrated). Ships from vendor warehouse (ETA: 2 business days). Will configure color profile on delivery. Current monitor (Dell P2219H, asset AST-0087) to be returned to inventory pool."
+    },
+    {
+      "role": "agent",
+      "text": "Verified. All health checks passing. `curl -s http://localhost:8080/health | jq .status` returns 'UP'. Prometheus alerts cleared. Closing incident. Post-mortem scheduled for tomorrow 10:00 UTC."
+    },
+    {
+      "role": "user",
+      "text": "legend. thanks g \ud83d\ude4f"
+    }
+  ],
+  "resolution_time_minutes": 18,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 1
+}

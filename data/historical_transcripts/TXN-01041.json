@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-01041",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0085",
+  "agent_id": "EMP-0720",
+  "user_tone": "polite",
+  "agent_style": "professional",
+  "conversation_length": 8,
+  "timestamp": "2024-10-22T13:25:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hello! I was wondering if you could help me with SSH access. My team lead mentioned it was approved, but I haven't received any credentials yet. I understand these things take time, just wanted to check in."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reporting this. I'll investigate immediately. Can you confirm your employee ID for me?"
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "user",
+      "text": "Of course! My employee ID is EMP-0085 and I'm in the Human Resources division. Let me know if you need anything else."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "agent",
+      "text": "Got it sorted. Your MFA token was desynchronized because of a server-side clock drift on our TOTP validation server (it was 47 seconds ahead). I've corrected the server time, regenerated your TOTP seed, and I'm sending a new QR code to your registered email. Please scan it with your authenticator app. Your old codes are now invalidated."
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "user",
+      "text": "That's perfect, thank you! I'm very grateful for how thoroughly you handled this. Please don't hesitate to reach out if you need anything from me."
+    }
+  ],
+  "resolution_time_minutes": 12,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 1
+}

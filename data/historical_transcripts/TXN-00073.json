@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00073",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0081",
+  "agent_id": "EMP-0574",
+  "user_tone": "slang",
+  "agent_style": "dismissive",
+  "conversation_length": 15,
+  "timestamp": "2024-04-28T02:32:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "TWO disks failed on primary storage. one more and we lose EVERYTHING. this is terrifying fr"
+    },
+    {
+      "role": "agent",
+      "text": "Got it. Escalating."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "user",
+      "text": "are we losing data rn?? whats the worst case here \ud83d\ude31"
+    },
+    {
+      "role": "agent",
+      "text": "Calm down. I'm on it."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "agent",
+      "text": "Deploying fix. Give it 3 minutes."
+    },
+    {
+      "role": "user",
+      "text": "been patient but fr need this done soon"
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "agent",
+      "text": "Redis OOM because eviction was set to noeviction. Fixing config and restarting. Back in 90 seconds."
+    },
+    {
+      "role": "user",
+      "text": "yooo its working now nice \ud83d\ude4f"
+    },
+    {
+      "role": "agent",
+      "text": "All good. Ticket closed."
+    },
+    {
+      "role": "agent",
+      "text": "Will do a post-mortem. You'll get the doc in a couple days."
+    },
+    {
+      "role": "user",
+      "text": "ur a lifesaver fr fr. appreciate it"
+    }
+  ],
+  "resolution_time_minutes": 29,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

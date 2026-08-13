@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00465",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0358",
+  "agent_id": "EMP-0453",
+  "user_tone": "rude",
+  "agent_style": "professional",
+  "conversation_length": 8,
+  "timestamp": "2025-04-06T03:00:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Everyone else has dual monitors. I've asked THREE TIMES. Each time I get 'it's in the queue.' What queue? The queue to nowhere?"
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reporting this. I'll investigate immediately. Can you confirm your employee ID for me?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "Employee ID EMP-0358. Customer Support division. How do you not have this information already?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "agent",
+      "text": "I've ordered a replacement keyboard for you. Since you mentioned the spacebar specifically, this is likely a mechanical failure rather than a software issue. I've allocated a Logitech MX Keys from our inventory (asset tag KB-3921). You can pick it up from the IT desk on the 3rd floor right now, or I can have it delivered to your desk within the hour. Which would you prefer?"
+    },
+    {
+      "role": "agent",
+      "text": "Perfect. I've verified the fix is stable. I'll schedule a brief post-mortem to ensure we prevent this from recurring. You'll receive a summary via email within 24 hours."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 18,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

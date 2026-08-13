@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00619",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0287",
+  "agent_id": "EMP-0025",
+  "user_tone": "indirect",
+  "agent_style": "professional",
+  "conversation_length": 13,
+  "timestamp": "2025-01-17T19:59:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Good morning, so this is embarrassing but I think I got locked out of my account again? I know the password is right because I have it saved but it keeps saying invalid credentials and now it's saying too many attempts..."
+    },
+    {
+      "role": "agent",
+      "text": "Good day! I've received your ticket and I'm prioritizing it now. Let me check our systems."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "user",
+      "text": "The server is, um, let me look... I think it's prod-queue-01? In ap-south-1 if that helps?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "agent",
+      "text": "I thought I found the issue - it looked like a configuration mismatch - but after testing, the problem persists. Let me try a different approach."
+    },
+    {
+      "role": "user",
+      "text": "So um, it's been a while now and I'm getting a bit worried because I have a deadline coming up... is there any update?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "agent",
+      "text": "Got it sorted. Your MFA token was desynchronized because of a server-side clock drift on our TOTP validation server (it was 47 seconds ahead). I've corrected the server time, regenerated your TOTP seed, and I'm sending a new QR code to your registered email. Please scan it with your authenticator app. Your old codes are now invalidated."
+    },
+    {
+      "role": "user",
+      "text": "Oh let me try... okay yeah it seems to be working now! That's great!"
+    },
+    {
+      "role": "agent",
+      "text": "Perfect. I've verified the fix is stable. I'll schedule a brief post-mortem to ensure we prevent this from recurring. You'll receive a summary via email within 24 hours."
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 9,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}

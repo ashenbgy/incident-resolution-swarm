@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00722",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0289",
+  "agent_id": "EMP-0450",
+  "user_tone": "slang",
+  "agent_style": "professional",
+  "conversation_length": 13,
+  "timestamp": "2024-12-02T18:12:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "search is like 45 min behind lmao new products invisible to customers. merch team is big mad"
+    },
+    {
+      "role": "agent",
+      "text": "Hi there! I can see your request. Let me look into this right away for you."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "error says 'OOMKilled'. been like this for 30 minutes lol"
+    },
+    {
+      "role": "agent",
+      "text": "I've pulled up the monitoring dashboard. I can see the metrics you're describing. Let me dig deeper into what's causing this."
+    },
+    {
+      "role": "agent",
+      "text": "Okay, so my first hypothesis was incorrect. The service restart didn't resolve it. There's something more fundamental going on here. Let me escalate to L2."
+    },
+    {
+      "role": "user",
+      "text": "yo its been 15 min whats happening"
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "agent",
+      "text": "Found the issue on prod-web-02. A log rotation cron job spawned 47 parallel gzip processes at once (the `--max-procs` flag was missing from the xargs command). Each gzip process is consuming 2% CPU. I'm killing them now with `pkill -f 'gzip.*access.log'`. CPU should drop immediately. I'm also fixing the cron to limit parallelism to 2 processes and adding `nice -n 19` so it doesn't impact production workloads even if it runs during peak hours."
+    },
+    {
+      "role": "user",
+      "text": "works now lol thanks fam"
+    },
+    {
+      "role": "agent",
+      "text": "Excellent! I can confirm on my end as well - all metrics are back to normal. I'll keep monitoring for the next hour to ensure stability. Is there anything else I can help you with?"
+    },
+    {
+      "role": "user",
+      "text": "legend. thanks g \ud83d\ude4f"
+    }
+  ],
+  "resolution_time_minutes": 48,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

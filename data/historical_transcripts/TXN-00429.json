@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00429",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0670",
+  "agent_id": "EMP-0330",
+  "user_tone": "direct",
+  "agent_style": "professional",
+  "conversation_length": 8,
+  "timestamp": "2024-07-22T22:06:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Requesting a 27-inch 4K monitor. I'm doing design work and the current 22-inch is inadequate."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reaching out to Zuu Crew AI IT Support. I'll be happy to help you with this. Let me pull up your account details."
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "user",
+      "text": "It's affecting my entire team, not just me. At least 5 people have the same issue."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "agent",
+      "text": "I've diagnosed the docking station issue. The USB-C port failure on CalDigit docks is a known issue with firmware versions below 1.4.0. I checked your dock's asset record and it's on firmware 1.2.3. I have two options: 1) I can flash the firmware update which may fix it (takes 15 minutes), or 2) I can replace it with a new unit that already has the latest firmware. Which would you prefer?"
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "user",
+      "text": "Appreciated. Make sure this is documented so it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 15,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

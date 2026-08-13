@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00386",
+  "ticket_type": "service_degradation",
+  "channel": "chat",
+  "employee_id": "EMP-0517",
+  "agent_id": "EMP-0591",
+  "user_tone": "indirect",
+  "agent_style": "dismissive",
+  "conversation_length": 15,
+  "timestamp": "2024-04-18T11:05:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey, so I noticed something weird with our caching. The Redis dashboard is showing a really low hit rate compared to yesterday? Like it went from 92% to 38% overnight. I'm not sure what happened but the database seems to be working harder..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay. Critical. Looking now."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "user",
+      "text": "Oh god, so like how bad is this exactly? Like how many people are affected? Should I be panicking?"
+    },
+    {
+      "role": "agent",
+      "text": "Calm down. I'm on it."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "agent",
+      "text": "Deploying fix. Give it 3 minutes."
+    },
+    {
+      "role": "user",
+      "text": "I'm sorry to keep asking but it's been like 25 minutes and I'm getting a bit anxious about my deadlines..."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "agent",
+      "text": "Runaway cron job eating CPU. Killed it. Fixed the config so it won't happen again."
+    },
+    {
+      "role": "user",
+      "text": "Let me check... oh nice, yeah I can get in now! And it seems fast too!"
+    },
+    {
+      "role": "agent",
+      "text": "All good. Ticket closed."
+    },
+    {
+      "role": "agent",
+      "text": "Scheduling post-mortem. Will figure out how to prevent this."
+    },
+    {
+      "role": "user",
+      "text": "Oh great, thanks so much for all your help! Sorry for being a pain about it. Have a good rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 52,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

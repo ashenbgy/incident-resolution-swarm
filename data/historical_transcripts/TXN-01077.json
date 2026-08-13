@@ -1,0 +1,37 @@
+{
+  "transcript_id": "TXN-01077",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0401",
+  "agent_id": "EMP-0598",
+  "user_tone": "indirect",
+  "agent_style": "technical",
+  "conversation_length": 5,
+  "timestamp": "2024-10-14T03:15:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "So my keyboard has been acting up for a while now, like some keys need to be pressed really hard, and today the spacebar just completely stopped working. I've been copy-pasting spaces which is... not ideal..."
+    },
+    {
+      "role": "agent",
+      "text": "Understood. Querying Grafana dashboards and Elasticsearch logs for the relevant timeframe."
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed LCD panel failure (IPS panel degradation pattern - spreading dead pixel cluster indicates backlight bleed into liquid crystal layer). Created JIRA HW-4892. Compatible panel: LG LP140QH2-SPB1 (2560x1440 IPS). In stock: 3 units. Technician ETA: tomorrow 10:00-12:00. Repair procedure: ~45 min (disassemble bezel, disconnect LVDS cable, swap panel, reassemble, calibrate). Temporary 24\" monitor available from inventory if needed today."
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 9,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 3
+}

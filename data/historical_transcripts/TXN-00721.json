@@ -1,0 +1,37 @@
+{
+  "transcript_id": "TXN-00721",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0224",
+  "agent_id": "EMP-0286",
+  "user_tone": "rude",
+  "agent_style": "filler_heavy",
+  "conversation_length": 5,
+  "timestamp": "2024-05-31T17:14:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Everyone else has dual monitors. I've asked THREE TIMES. Each time I get 'it's in the queue.' What queue? The queue to nowhere?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Okay so, um, I see your request here. Let me just, uh, check a few things. Bear with me for a sec..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, I've approved your monitor request. Based on, uh, your role and the design work, I'm getting you a Dell U2723QE which is, you know, 27 inches, 4K, USB-C. It's our, um, standard for design roles. I've submitted the, uh, purchase order and it should ship in like 2 days. I'll, you know, send you the tracking number when it does."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 13,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 2
+}

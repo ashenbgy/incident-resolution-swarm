@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00628",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0497",
+  "agent_id": "EMP-0598",
+  "user_tone": "indirect",
+  "agent_style": "technical",
+  "conversation_length": 8,
+  "timestamp": "2025-03-22T10:34:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "So I've noticed that everyone else on my team has two monitors and I'm still on one? I didn't want to be that person who complains but honestly it's really slowing me down when I need to reference docs while coding..."
+    },
+    {
+      "role": "agent",
+      "text": "Got it. Running diagnostics. Checking pod health, network connectivity, and resource utilization."
+    },
+    {
+      "role": "agent",
+      "text": "Checking Prometheus: `rate(http_request_duration_seconds_bucket{service='checkout-api'}[5m])`. Also tailing logs: `kubectl logs -f deployment/checkout-api --since=10m`."
+    },
+    {
+      "role": "user",
+      "text": "So the error message is something like 'FATAL: too many connections for role'? I'm not sure if I'm reading it right. It started maybe an hour or so?"
+    },
+    {
+      "role": "agent",
+      "text": "Checking Prometheus: `rate(http_request_duration_seconds_bucket{service='checkout-api'}[5m])`. Also tailing logs: `kubectl logs -f deployment/checkout-api --since=10m`."
+    },
+    {
+      "role": "agent",
+      "text": "Approved PO-7834 for Dell U2723QE (IPS, 3840x2160, 60Hz, USB-C 90W PD, DisplayPort 1.4, HDMI 2.0). Color accuracy: Delta E < 2 (factory calibrated). Ships from vendor warehouse (ETA: 2 business days). Will configure color profile on delivery. Current monitor (Dell P2219H, asset AST-0087) to be returned to inventory pool."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "user",
+      "text": "Perfect, I really appreciate you taking the time to explain everything too. That was really helpful!"
+    }
+  ],
+  "resolution_time_minutes": 21,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 3
+}

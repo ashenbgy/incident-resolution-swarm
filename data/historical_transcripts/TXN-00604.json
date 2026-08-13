@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00604",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0580",
+  "agent_id": "EMP-0388",
+  "user_tone": "rude",
+  "agent_style": "dismissive",
+  "conversation_length": 8,
+  "timestamp": "2025-03-22T03:49:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "I've been asking for a proper monitor for MONTHS. I'm a senior designer working on a 22-inch 1080p screen in 2025. This is embarrassing. Every other company provides proper equipment."
+    },
+    {
+      "role": "agent",
+      "text": "Got it. One sec."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "user",
+      "text": "Employee ID EMP-0580. Product division. How do you not have this information already?"
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "agent",
+      "text": "Dock firmware is outdated. I'll replace it. Come grab the new one from IT."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed on our end too. Done."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 14,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 2
+}

@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00964",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0412",
+  "agent_id": "EMP-0371",
+  "user_tone": "direct",
+  "agent_style": "dismissive",
+  "conversation_length": 18,
+  "timestamp": "2024-08-10T00:53:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "CRITICAL: Primary storage array RAID-6 has lost 2 disks simultaneously. Array is in degraded state. One more disk failure means total data loss."
+    },
+    {
+      "role": "agent",
+      "text": "Okay. Let me check."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "user",
+      "text": "Yes, my employee ID is EMP-0412. I'm in the DevOps division."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "user",
+      "text": "It's affecting my entire team, not just me. At least 5 people have the same issue."
+    },
+    {
+      "role": "agent",
+      "text": "That wasn't it. Let me try something else."
+    },
+    {
+      "role": "user",
+      "text": "It's been 15 minutes. What's the status?"
+    },
+    {
+      "role": "agent",
+      "text": "Sorry about that. Trying something else."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "user",
+      "text": "This is blocking 3 other tasks. Every minute counts."
+    },
+    {
+      "role": "agent",
+      "text": "Still working on it. Almost there."
+    },
+    {
+      "role": "agent",
+      "text": "Redis OOM because eviction was set to noeviction. Fixing config and restarting. Back in 90 seconds."
+    },
+    {
+      "role": "user",
+      "text": "Let me test... yes, it's working now. Confirmed."
+    },
+    {
+      "role": "agent",
+      "text": "Good. Closing ticket. Let us know if it breaks again."
+    },
+    {
+      "role": "agent",
+      "text": "Added an alert so we catch it earlier next time."
+    },
+    {
+      "role": "user",
+      "text": "Good. Let me know if you need anything else from me for the post-mortem."
+    }
+  ],
+  "resolution_time_minutes": 39,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 4
+}

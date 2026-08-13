@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00379",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0699",
+  "agent_id": "EMP-0628",
+  "user_tone": "indirect",
+  "agent_style": "filler_heavy",
+  "conversation_length": 8,
+  "timestamp": "2025-04-24T10:56:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey there, so the SSO thing has been giving me trouble all day. Like I click login and it takes me to the Microsoft page and then back to our app and then back to Microsoft and it just keeps going in circles. I tried different browsers and incognito mode and everything..."
+    },
+    {
+      "role": "agent",
+      "text": "Hey there! Um, so let me, uh, take a look at what's going on here. Just give me a moment to, you know, pull up the right dashboard..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so I'm, uh, looking at the deployment history and, um, it seems like something changed recently. Let me, you know, check what was deployed and when..."
+    },
+    {
+      "role": "user",
+      "text": "So the error message is something like 'SSL_ERROR_HANDSHAKE_FAILURE'? I'm not sure if I'm reading it right. It started maybe an hour or so?"
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I found the problem. It was, uh, a stale VPN session that wasn't properly, you know, terminated from your last connection. So what I've done is, um, I've cleared that from the RADIUS server and, uh, reset your client certificate. So if you, you know, disconnect completely and wait like 10 seconds and then reconnect, it should, um, it should work now. I also set a, uh, a timeout so this hopefully won't happen again."
+    },
+    {
+      "role": "agent",
+      "text": "Oh great! Yeah I can, um, confirm on my end too - all the metrics are, you know, back to normal. I'll keep, uh, monitoring for a while just to make sure it stays stable. Is there, um, anything else I can help with?"
+    },
+    {
+      "role": "user",
+      "text": "Oh great, thanks so much for all your help! Sorry for being a pain about it. Have a good rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 11,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-00913",
+  "ticket_type": "service_degradation",
+  "channel": "voice",
+  "employee_id": "EMP-0551",
+  "agent_id": "EMP-0196",
+  "user_tone": "slang",
+  "agent_style": "professional",
+  "conversation_length": 13,
+  "timestamp": "2024-02-02T09:04:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "yo checkout api is MAD slow rn like 5 second response times. customers bouncing left and right \ud83d\udc80"
+    },
+    {
+      "role": "agent",
+      "text": "Good day! I've received your ticket and I'm prioritizing it now. Let me check our systems."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "user",
+      "text": "error says 'HTTP 403 Forbidden'. been like this for 30 minutes lol"
+    },
+    {
+      "role": "agent",
+      "text": "I'm reviewing the recent changes and deployment history. Something may have changed that triggered this issue."
+    },
+    {
+      "role": "agent",
+      "text": "Okay, so my first hypothesis was incorrect. The service restart didn't resolve it. There's something more fundamental going on here. Let me escalate to L2."
+    },
+    {
+      "role": "user",
+      "text": "got a meeting in 30 need this fixed before then"
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "agent",
+      "text": "Found the issue on prod-web-02. A log rotation cron job spawned 47 parallel gzip processes at once (the `--max-procs` flag was missing from the xargs command). Each gzip process is consuming 2% CPU. I'm killing them now with `pkill -f 'gzip.*access.log'`. CPU should drop immediately. I'm also fixing the cron to limit parallelism to 2 processes and adding `nice -n 19` so it doesn't impact production workloads even if it runs during peak hours."
+    },
+    {
+      "role": "user",
+      "text": "yooo its working now nice \ud83d\ude4f"
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "user",
+      "text": "legend. thanks g \ud83d\ude4f"
+    }
+  ],
+  "resolution_time_minutes": 56,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

@@ -1,0 +1,69 @@
+{
+  "transcript_id": "TXN-01039",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0684",
+  "agent_id": "EMP-0645",
+  "user_tone": "indirect",
+  "agent_style": "professional",
+  "conversation_length": 13,
+  "timestamp": "2024-11-05T05:43:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey so the storage monitoring is showing something really scary? Like two disks failed at the same time on the primary array. It's RAID-6 so it can survive 2 disk failures but if one more goes we lose everything..."
+    },
+    {
+      "role": "agent",
+      "text": "Hi there! I can see your request. Let me look into this right away for you."
+    },
+    {
+      "role": "agent",
+      "text": "Let me check the configuration files and compare them with the last known good state."
+    },
+    {
+      "role": "user",
+      "text": "So the error message is something like 'ImagePullBackOff'? I'm not sure if I'm reading it right. It started maybe since yesterday or so?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm checking our systems now. I can see your account in the directory. Let me verify the specific permissions and access levels."
+    },
+    {
+      "role": "agent",
+      "text": "Okay, so my first hypothesis was incorrect. The service restart didn't resolve it. There's something more fundamental going on here. Let me escalate to L2."
+    },
+    {
+      "role": "user",
+      "text": "Hey so I don't want to be pushy but it's been like 15 minutes and I'm not sure if anything is happening? Just wanted to check..."
+    },
+    {
+      "role": "agent",
+      "text": "I'm bringing in a senior engineer to assist. They have deeper expertise with this specific component. We'll have this resolved shortly."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "agent",
+      "text": "CRITICAL INCIDENT - AUTH SERVICE:\n1. Confirmed: auth-api pods OOMKilled (memory limit: 512MB, actual usage peaked at 1.2GB before kernel kill).\n2. Zero replicas currently running. 100% of authentication requests failing.\n3. IMMEDIATE ACTIONS:\n   - Scaling to 4 replicas with increased memory limit: `kubectl set resources deployment auth-api -c auth --limits=memory=2Gi`\n   - `kubectl scale deployment auth-api --replicas=4`\n   - Pods should be healthy within 45 seconds.\n4. ROOT CAUSE: The auth service loads the entire user permission matrix into memory on startup. With our recent user growth (50K -> 75K users), this now exceeds 512MB.\n5. PERMANENT FIX NEEDED: Lazy-load permissions or use Redis-backed permission cache. Filing engineering ticket."
+    },
+    {
+      "role": "user",
+      "text": "Let me check... oh nice, yeah I can get in now! And it seems fast too!"
+    },
+    {
+      "role": "agent",
+      "text": "Excellent! I can confirm on my end as well - all metrics are back to normal. I'll keep monitoring for the next hour to ensure stability. Is there anything else I can help you with?"
+    },
+    {
+      "role": "user",
+      "text": "Awesome, yeah everything looks good now. Thanks for sticking with it! I know it was a tricky one."
+    }
+  ],
+  "resolution_time_minutes": 18,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}

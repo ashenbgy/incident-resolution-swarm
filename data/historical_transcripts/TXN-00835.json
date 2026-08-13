@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00835",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0733",
+  "agent_id": "EMP-0304",
+  "user_tone": "indirect",
+  "agent_style": "technical",
+  "conversation_length": 8,
+  "timestamp": "2025-03-19T04:03:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey there, so the SSO thing has been giving me trouble all day. Like I click login and it takes me to the Microsoft page and then back to our app and then back to Microsoft and it just keeps going in circles. I tried different browsers and incognito mode and everything..."
+    },
+    {
+      "role": "agent",
+      "text": "Got it. Running diagnostics. Checking pod health, network connectivity, and resource utilization."
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "user",
+      "text": "So the error message is something like 'Connection timed out'? I'm not sure if I'm reading it right. It started maybe 2 hours or so?"
+    },
+    {
+      "role": "agent",
+      "text": "Running `iostat -x 1 5` on the affected node. Also checking `dmesg | tail -50` for kernel-level errors and `journalctl -u kubelet --since '10 min ago'`."
+    },
+    {
+      "role": "agent",
+      "text": "Root cause: Kerberos ticket cache corruption after AD password change. The krb5cc file contained tickets signed with the old password hash. Fix: `kdestroy -A` to purge all tickets, `kinit EMP-0733@ZUUCREW.AI` to obtain fresh TGT, then `klist` confirms valid tickets. Also ran `net ads testjoin` to verify domain trust. All integrated services (Jenkins, Grafana, SSO) now accepting new credentials."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed. Metrics nominal: P95 latency=180ms (target <200ms), error_rate=0.01% (target <0.1%), CPU=34% (target <70%). Grafana dashboard link: [internal]. Will maintain elevated monitoring for 60 minutes. Post-mortem ticket created: PM-2847."
+    },
+    {
+      "role": "user",
+      "text": "Oh great, thanks so much for all your help! Sorry for being a pain about it. Have a good rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 11,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 2
+}

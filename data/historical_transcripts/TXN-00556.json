@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00556",
+  "ticket_type": "access_identity",
+  "channel": "voice",
+  "employee_id": "EMP-0069",
+  "agent_id": "EMP-0648",
+  "user_tone": "indirect",
+  "agent_style": "professional",
+  "conversation_length": 8,
+  "timestamp": "2024-04-09T04:53:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey there, so the SSO thing has been giving me trouble all day. Like I click login and it takes me to the Microsoft page and then back to our app and then back to Microsoft and it just keeps going in circles. I tried different browsers and incognito mode and everything..."
+    },
+    {
+      "role": "agent",
+      "text": "Hello! Thank you for reporting this. I'll investigate immediately. Can you confirm your employee ID for me?"
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "user",
+      "text": "Oh um, yeah so my employee ID is, let me check... it's EMP-0069. And I'm in the, uh, Customer Support team."
+    },
+    {
+      "role": "agent",
+      "text": "I'm looking at the logs for the affected service. I can see some error patterns forming. Give me another minute to trace the root cause."
+    },
+    {
+      "role": "agent",
+      "text": "I've resolved this. The issue was that your Active Directory account had a stale Kerberos ticket that was conflicting with the new password. I've purged the old tickets, reset your account lockout counter, and forced a password sync across all integrated services. Your new password should now work everywhere - Jenkins, Grafana, SSO, and the wiki. Please try logging in now."
+    },
+    {
+      "role": "agent",
+      "text": "Great to hear! I can see the service is healthy in our monitoring. I'm going to document this incident and create a preventive action item. The ticket will be marked as resolved."
+    },
+    {
+      "role": "user",
+      "text": "Perfect, I really appreciate you taking the time to explain everything too. That was really helpful!"
+    }
+  ],
+  "resolution_time_minutes": 11,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

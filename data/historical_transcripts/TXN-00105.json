@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00105",
+  "ticket_type": "critical_outage",
+  "channel": "chat",
+  "employee_id": "EMP-0638",
+  "agent_id": "EMP-0718",
+  "user_tone": "polite",
+  "agent_style": "dismissive",
+  "conversation_length": 15,
+  "timestamp": "2024-09-08T00:18:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hi there, I apologize for the urgency but I believe we have a critical database outage. postgres-primary appears to be completely unresponsive and all dependent services are failing. This seems to need immediate escalation."
+    },
+    {
+      "role": "agent",
+      "text": "Yeah this is bad. On it. Give me a minute."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "I'm concerned about potential data loss. Could you assess whether our backups are intact?"
+    },
+    {
+      "role": "agent",
+      "text": "Calm down. I'm on it."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "agent",
+      "text": "Deploying fix. Give it 3 minutes."
+    },
+    {
+      "role": "user",
+      "text": "I know you're working hard on this. Is there anything I can do on my end to help speed things up?"
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "agent",
+      "text": "Redis OOM because eviction was set to noeviction. Fixing config and restarting. Back in 90 seconds."
+    },
+    {
+      "role": "user",
+      "text": "I just tested it and everything looks great! Response times are back to normal. I really appreciate your quick work!"
+    },
+    {
+      "role": "agent",
+      "text": "All good. Ticket closed."
+    },
+    {
+      "role": "agent",
+      "text": "Scheduling post-mortem. Will figure out how to prevent this."
+    },
+    {
+      "role": "user",
+      "text": "Wonderful! Thank you for the excellent support. I'll make sure to mention your helpfulness in the feedback survey. Have a great day!"
+    }
+  ],
+  "resolution_time_minutes": 19,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00166",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0429",
+  "agent_id": "EMP-0441",
+  "user_tone": "indirect",
+  "agent_style": "technical",
+  "conversation_length": 18,
+  "timestamp": "2024-02-02T15:26:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hey so RabbitMQ is doing something really weird? Like there are two groups of nodes that can't see each other? And messages that go to one group don't show up in the other. I think it's a split-brain situation..."
+    },
+    {
+      "role": "agent",
+      "text": "Got it. Running diagnostics. Checking pod health, network connectivity, and resource utilization."
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "user",
+      "text": "Oh and I should mention, it's not just me. Like my colleague next to me has the same problem and I think a few other people on the team too?"
+    },
+    {
+      "role": "agent",
+      "text": "Running `kubectl describe pod auth-api-7d4f8b6c9-x2k4m` to check pod events. Also querying `SELECT count(*) FROM pg_stat_activity WHERE state = 'active'` to check DB connections."
+    },
+    {
+      "role": "user",
+      "text": "Yeah so I already tried restarting my computer and clearing the browser cache and stuff but it didn't help. I also tried from my phone and same thing..."
+    },
+    {
+      "role": "agent",
+      "text": "Thought it was a network policy blocking traffic. Verified with `kubectl get networkpolicies -A` - no relevant policies. Must be at the application or infrastructure layer."
+    },
+    {
+      "role": "user",
+      "text": "I don't want to be difficult but is there maybe someone else who could also look at this? Just to speed things up?"
+    },
+    {
+      "role": "agent",
+      "text": "Apologies for the false start. Revised hypothesis based on new data. Proceeding with alternative fix."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2 SRE. Paging on-call: @sre-oncall. Sharing diagnostic data via incident channel #inc-1023."
+    },
+    {
+      "role": "agent",
+      "text": "Querying CloudWatch metrics for the target group health. Running `aws elbv2 describe-target-health --target-group-arn $TG_ARN` to check backend health."
+    },
+    {
+      "role": "user",
+      "text": "I'm sorry to keep asking but it's been like 25 minutes and I'm getting a bit anxious about my deadlines..."
+    },
+    {
+      "role": "agent",
+      "text": "Progress: root cause identified (see above). Fix deployed to staging, verified. Now deploying to production via rolling update. Watching `kubectl rollout status deployment/$SERVICE` - 2/4 pods updated. ETA: 3 minutes."
+    },
+    {
+      "role": "agent",
+      "text": "CONFIRMED: Redis prod-cache-01 OOM.\n`redis-cli INFO memory`: used_memory=8,589,934,592 (8GB), maxmemory=8,589,934,592, maxmemory_policy=noeviction.\nEviction policy should be allkeys-lru. Changed in commit a4f7b2c (2025-05-28, maintenance window).\nFix sequence:\n1. `redis-cli CONFIG SET maxmemory-policy allkeys-lru`\n2. `redis-cli CONFIG SET maxmemory 6442450944` (6GB)\n3. `redis-cli SHUTDOWN NOSAVE && systemctl start redis@prod-cache-01`\n4. Verify: `redis-cli PING` -> PONG\n5. Monitor: `redis-cli INFO stats | grep rejected_connections` should stop incrementing.\nRecovery ETA: 90s for Redis, +120s for app reconnection pool refresh."
+    },
+    {
+      "role": "user",
+      "text": "Let me check... oh nice, yeah I can get in now! And it seems fast too!"
+    },
+    {
+      "role": "agent",
+      "text": "Verified. All health checks passing. `curl -s http://localhost:8080/health | jq .status` returns 'UP'. Prometheus alerts cleared. Closing incident. Post-mortem scheduled for tomorrow 10:00 UTC."
+    },
+    {
+      "role": "agent",
+      "text": "Preventive measures deployed: 1) Prometheus alert rule: `rate(http_requests_total{status=~'5..'}[5m]) > 0.05` (fires at 5% error rate). 2) Added to CI integration tests. 3) Implemented circuit breaker pattern (Resilience4j, threshold=50%, wait=30s). 4) Updated runbook: `docs/runbooks/RB-047-connection-pool-exhaustion.md`."
+    },
+    {
+      "role": "user",
+      "text": "Oh great, thanks so much for all your help! Sorry for being a pain about it. Have a good rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 34,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 5
+}

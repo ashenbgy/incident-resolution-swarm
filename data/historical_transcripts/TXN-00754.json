@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00754",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0024",
+  "agent_id": "EMP-0076",
+  "user_tone": "rude",
+  "agent_style": "technical",
+  "conversation_length": 8,
+  "timestamp": "2024-03-09T05:01:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Everyone else has dual monitors. I've asked THREE TIMES. Each time I get 'it's in the queue.' What queue? The queue to nowhere?"
+    },
+    {
+      "role": "agent",
+      "text": "Acknowledged. Pulling up Prometheus metrics and service logs for the affected components."
+    },
+    {
+      "role": "agent",
+      "text": "Checking `redis-cli INFO memory` output. Also running `redis-cli CLIENT LIST | wc -l` to count active connections and `redis-cli SLOWLOG GET 10` for slow queries."
+    },
+    {
+      "role": "user",
+      "text": "It was working YESTERDAY. It broke OVERNIGHT. Which means YOUR team broke it during maintenance."
+    },
+    {
+      "role": "agent",
+      "text": "Checking Prometheus: `rate(http_request_duration_seconds_bucket{service='checkout-api'}[5m])`. Also tailing logs: `kubectl logs -f deployment/checkout-api --since=10m`."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed LCD panel failure (IPS panel degradation pattern - spreading dead pixel cluster indicates backlight bleed into liquid crystal layer). Created JIRA HW-4892. Compatible panel: LG LP140QH2-SPB1 (2560x1440 IPS). In stock: 3 units. Technician ETA: tomorrow 10:00-12:00. Repair procedure: ~45 min (disassemble bezel, disconnect LVDS cable, swap panel, reassemble, calibrate). Temporary 24\" monitor available from inventory if needed today."
+    },
+    {
+      "role": "agent",
+      "text": "Verified. All health checks passing. `curl -s http://localhost:8080/health | jq .status` returns 'UP'. Prometheus alerts cleared. Closing incident. Post-mortem scheduled for tomorrow 10:00 UTC."
+    },
+    {
+      "role": "user",
+      "text": "Finally. I've lost 2 hours of productivity because of this. Make sure it doesn't happen again."
+    }
+  ],
+  "resolution_time_minutes": 16,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 2
+}

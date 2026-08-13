@@ -1,0 +1,37 @@
+{
+  "transcript_id": "TXN-00589",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0713",
+  "agent_id": "EMP-0487",
+  "user_tone": "slang",
+  "agent_style": "dismissive",
+  "conversation_length": 5,
+  "timestamp": "2024-06-25T01:19:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "still no ssh access lol my lead approved it last week. anyone home??"
+    },
+    {
+      "role": "agent",
+      "text": "Got it. One sec."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "agent",
+      "text": "SSH keys added to all prod servers. You're good."
+    },
+    {
+      "role": "user",
+      "text": "ur a lifesaver fr fr. appreciate it"
+    }
+  ],
+  "resolution_time_minutes": 5,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

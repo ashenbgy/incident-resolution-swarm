@@ -1,0 +1,49 @@
+{
+  "transcript_id": "TXN-00637",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0064",
+  "agent_id": "EMP-0627",
+  "user_tone": "rude",
+  "agent_style": "filler_heavy",
+  "conversation_length": 8,
+  "timestamp": "2024-08-13T12:10:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "My laptop is FIVE YEARS OLD and crashes DAILY. I've submitted 4 upgrade requests in the past 6 months. All ignored. What exactly do I need to do to get a working computer?"
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Okay so, um, I see your request here. Let me just, uh, check a few things. Bear with me for a sec..."
+    },
+    {
+      "role": "agent",
+      "text": "So, um, I'm pulling up your account details and, uh, checking the permissions. It looks like, um, there might be something, you know, misconfigured. Let me verify..."
+    },
+    {
+      "role": "user",
+      "text": "Employee ID EMP-0064. Sales division. How do you not have this information already?"
+    },
+    {
+      "role": "agent",
+      "text": "Right, so I'm, uh, I'm checking the monitoring dashboard and, um, I can see some anomalies. Let me just, you know, correlate this with the, uh, the recent changes..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, I've approved your monitor request. Based on, uh, your role and the design work, I'm getting you a Dell U2723QE which is, you know, 27 inches, 4K, USB-C. It's our, um, standard for design roles. I've submitted the, uh, purchase order and it should ship in like 2 days. I'll, you know, send you the tracking number when it does."
+    },
+    {
+      "role": "agent",
+      "text": "Awesome! Yeah so, um, the service looks healthy in our monitoring now. I'm going to, you know, document this whole thing and make sure we, uh, prevent it from happening again."
+    },
+    {
+      "role": "user",
+      "text": "About time. I expect a post-mortem and a plan to prevent this. This was unacceptable."
+    }
+  ],
+  "resolution_time_minutes": 12,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 1
+}

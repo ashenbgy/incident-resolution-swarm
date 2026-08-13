@@ -1,0 +1,37 @@
+{
+  "transcript_id": "TXN-00026",
+  "ticket_type": "asset_provisioning",
+  "channel": "voice",
+  "employee_id": "EMP-0639",
+  "agent_id": "EMP-0408",
+  "user_tone": "indirect",
+  "agent_style": "filler_heavy",
+  "conversation_length": 5,
+  "timestamp": "2024-04-17T03:07:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hi, so after the Windows update that got pushed last week my webcam just disappeared? Like it's not showing up in Device Manager at all. I tried the troubleshooter thing and rolling back the driver but nothing worked..."
+    },
+    {
+      "role": "agent",
+      "text": "Hi! Okay so, um, I see your request here. Let me just, uh, check a few things. Bear with me for a sec..."
+    },
+    {
+      "role": "agent",
+      "text": "Okay so, um, I'm looking at the, uh, the system logs right now and I can see, um, some things that might be related. Let me, you know, dig a little deeper..."
+    },
+    {
+      "role": "agent",
+      "text": "Right, so, um, I've approved your monitor request. Based on, uh, your role and the design work, I'm getting you a Dell U2723QE which is, you know, 27 inches, 4K, USB-C. It's our, um, standard for design roles. I've submitted the, uh, purchase order and it should ship in like 2 days. I'll, you know, send you the tracking number when it does."
+    },
+    {
+      "role": "user",
+      "text": "Perfect, I really appreciate you taking the time to explain everything too. That was really helpful!"
+    }
+  ],
+  "resolution_time_minutes": 11,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 4
+}

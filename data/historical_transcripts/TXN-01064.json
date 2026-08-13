@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-01064",
+  "ticket_type": "access_identity",
+  "channel": "chat",
+  "employee_id": "EMP-0487",
+  "agent_id": "EMP-0512",
+  "user_tone": "polite",
+  "agent_style": "dismissive",
+  "conversation_length": 18,
+  "timestamp": "2025-01-31T15:09:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Hi! I hope I'm not interrupting anything important. I seem to have lost access to Grafana somehow. I was using it fine yesterday but today it says permission denied. Could you take a look when you have a moment?"
+    },
+    {
+      "role": "agent",
+      "text": "Alright, looking into it."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "user",
+      "text": "The error message reads: 'FATAL: too many connections for role'. I first noticed it about 2 hours. I hope that helps narrow it down!"
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "I believe it was last working yesterday afternoon, around 4 PM. Something must have changed overnight."
+    },
+    {
+      "role": "agent",
+      "text": "Hmm. First fix didn't work. Checking another angle."
+    },
+    {
+      "role": "user",
+      "text": "I don't want to rush you, but would it be possible to get a quick status update? I have a meeting coming up."
+    },
+    {
+      "role": "agent",
+      "text": "Sorry about that. Trying something else."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "Looking at it now."
+    },
+    {
+      "role": "user",
+      "text": "I'm so sorry to keep checking in. My manager is asking for an update. Would you be able to give me a rough ETA?"
+    },
+    {
+      "role": "agent",
+      "text": "Found the issue. Fixing now. Few more minutes."
+    },
+    {
+      "role": "agent",
+      "text": "MFA resynced. New QR code sent to your email. Scan it."
+    },
+    {
+      "role": "user",
+      "text": "Let me verify... wonderful! It's working perfectly now. Thank you so much for your help!"
+    },
+    {
+      "role": "agent",
+      "text": "Good. Closing ticket. Let us know if it breaks again."
+    },
+    {
+      "role": "agent",
+      "text": "Added an alert so we catch it earlier next time."
+    },
+    {
+      "role": "user",
+      "text": "Thank you so much for all your help today! I really appreciate your patience and expertise. Have a wonderful rest of your day!"
+    }
+  ],
+  "resolution_time_minutes": 26,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 3
+}

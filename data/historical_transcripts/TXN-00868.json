@@ -1,0 +1,77 @@
+{
+  "transcript_id": "TXN-00868",
+  "ticket_type": "critical_outage",
+  "channel": "voice",
+  "employee_id": "EMP-0082",
+  "agent_id": "EMP-0095",
+  "user_tone": "direct",
+  "agent_style": "dismissive",
+  "conversation_length": 15,
+  "timestamp": "2024-01-24T19:17:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "CRITICAL: Auth service crashed. OOMKilled. Zero replicas running. 100% of users cannot log in. Revenue impact is immediate."
+    },
+    {
+      "role": "agent",
+      "text": "Okay. Critical. Looking now."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "What's our RPO and RTO here? Are we going to lose data?"
+    },
+    {
+      "role": "agent",
+      "text": "Calm down. I'm on it."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "agent",
+      "text": "Deploying fix. Give it 3 minutes."
+    },
+    {
+      "role": "user",
+      "text": "This is blocking 3 other tasks. Every minute counts."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "agent",
+      "text": "One sec, checking the config."
+    },
+    {
+      "role": "agent",
+      "text": "Auth pods OOMKilled. Scaling up with more memory. Back in 45 seconds."
+    },
+    {
+      "role": "user",
+      "text": "Let me test... yes, it's working now. Confirmed."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed on our end too. Done."
+    },
+    {
+      "role": "agent",
+      "text": "Scheduling post-mortem. Will figure out how to prevent this."
+    },
+    {
+      "role": "user",
+      "text": "Thanks. Close the ticket."
+    }
+  ],
+  "resolution_time_minutes": 22,
+  "was_escalated": false,
+  "had_false_start": false,
+  "satisfaction_score": 5
+}

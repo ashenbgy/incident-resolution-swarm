@@ -1,0 +1,89 @@
+{
+  "transcript_id": "TXN-00848",
+  "ticket_type": "asset_provisioning",
+  "channel": "chat",
+  "employee_id": "EMP-0078",
+  "agent_id": "EMP-0369",
+  "user_tone": "direct",
+  "agent_style": "dismissive",
+  "conversation_length": 18,
+  "timestamp": "2024-04-04T07:55:00Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Docking station USB-C port is dead. None of my peripherals connect. Tried different cables."
+    },
+    {
+      "role": "agent",
+      "text": "Alright, looking into it."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "Yes, my employee ID is EMP-0078. I'm in the Human Resources division."
+    },
+    {
+      "role": "agent",
+      "text": "Checking."
+    },
+    {
+      "role": "user",
+      "text": "Yes, my employee ID is EMP-0078. I'm in the Marketing division."
+    },
+    {
+      "role": "agent",
+      "text": "Hmm. First fix didn't work. Checking another angle."
+    },
+    {
+      "role": "user",
+      "text": "It's been 15 minutes. What's the status?"
+    },
+    {
+      "role": "agent",
+      "text": "Sorry about that. Trying something else."
+    },
+    {
+      "role": "agent",
+      "text": "Escalating to L2. They'll fix it."
+    },
+    {
+      "role": "agent",
+      "text": "Hold on, pulling up logs."
+    },
+    {
+      "role": "user",
+      "text": "This is blocking 3 other tasks. Every minute counts."
+    },
+    {
+      "role": "agent",
+      "text": "Found the issue. Fixing now. Few more minutes."
+    },
+    {
+      "role": "agent",
+      "text": "Monitor approved. Dell 4K. Ships in 2 days."
+    },
+    {
+      "role": "user",
+      "text": "Checking now... okay, I can access it. Response times look normal."
+    },
+    {
+      "role": "agent",
+      "text": "Confirmed on our end too. Done."
+    },
+    {
+      "role": "agent",
+      "text": "Added an alert so we catch it earlier next time."
+    },
+    {
+      "role": "user",
+      "text": "Thanks. Close the ticket."
+    }
+  ],
+  "resolution_time_minutes": 38,
+  "was_escalated": true,
+  "had_false_start": true,
+  "satisfaction_score": 2
+}
