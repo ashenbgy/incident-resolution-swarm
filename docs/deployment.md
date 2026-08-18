@@ -10,7 +10,7 @@ Create a private bucket in the selected AWS region with public access blocked, d
 python -m scripts.upload_transcripts --bucket "$S3_BUCKET" --region "$AWS_REGION"
 ```
 
-Verify that all 1,111 supplied JSON files exist. The brief says 1,050, but the delivered dataset contains 1,111; the implementation ingests the complete delivered corpus.
+Verify that all 1,111 supplied JSON files exist. The brief says 1,050 transcripts, while the delivered package contains 1,110 transcripts plus `_manifest.json`; the implementation uploads the complete package and excludes the manifest from distillation.
 
 ## 2. Configure Qdrant, Langfuse, and LiveKit
 

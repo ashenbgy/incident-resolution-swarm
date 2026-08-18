@@ -47,7 +47,7 @@ def objects_from_s3(
     paginator = client.get_paginator("list_objects_v2")
     for page in paginator.paginate(Bucket=bucket, Prefix=prefix):
         for item in page.get("Contents", []):
-            if item["Key"].endswith(".json"):
+            if item["Key"].endswith(".json") and not item["Key"].endswith("/_manifest.json"):
                 source = f"s3://{bucket}/{item['Key']}"
                 version = str(item.get("ETag", "")).strip('"') or str(item.get("Size", ""))
                 if store and store.source_processed(source, version):
@@ -126,6 +126,8 @@ def build_memory(records: Iterable[dict[str, Any]], store: MemoryStore) -> int:
     processed_sources: list[tuple[str, str]] = []
     count = 0
     for transcript in records:
+        if not transcript.get("transcript_id") or not transcript.get("messages"):
+            continue
         source = transcript.get(
             "_source_uri", f"transcript://{transcript.get('transcript_id', 'unknown')}"
         )

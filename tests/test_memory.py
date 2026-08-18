@@ -43,6 +43,17 @@ class MemoryTest(unittest.TestCase):
                 recreated.source_processed("s3://test/transcript.json", "etag-1")
             )
 
+    def test_distillation_ignores_corpus_manifest(self) -> None:
+        manifest = {
+            "total_transcripts": 1110,
+            "_source_uri": "s3://test/_manifest.json",
+            "_source_version": "manifest-etag",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            store = MemoryStore(Path(directory))
+            self.assertEqual(build_memory([manifest], store), 0)
+            self.assertEqual(store.records("procedural"), [])
+
 
 if __name__ == "__main__":
     unittest.main()
