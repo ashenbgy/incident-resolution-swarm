@@ -190,7 +190,9 @@ class IncidentSwarm:
         context = " ".join(turn.get("text", "") for turn in state.metadata.get("prior_turns", []))
         query = f"{context} {state.message}"
         state.memories = self.ticketing.recent_incidents(query)
+        state.memories.extend(self.memory.search("episodic", query, limit=3))
         state.memories.extend(self.memory.search("procedural", query, limit=3))
+        state.memories.sort(key=lambda item: float(item.get("score", 0)), reverse=True)
 
     def _resolve(self, state: IncidentState) -> None:
         if state.requires_human and not state.service:
@@ -241,7 +243,11 @@ class IncidentSwarm:
         else:
             state.proposed_actions.append("Apply the cited runbook after engineer approval")
         evidence_summary = state.evidence[-1]["result"] if state.evidence else {}
-        memory_note = state.memories[0].get("resolution_notes", "No close precedent found") if state.memories else "No close precedent found"
+        memory_note = (
+            state.memories[0].get("resolution_notes")
+            or state.memories[0].get("resolution")
+            or "No close precedent found"
+        ) if state.memories else "No close precedent found"
         escalation = " I have paged an L3 engineer for approval." if state.requires_human else ""
         state.response = (
             f"Classified as {state.ticket_type.replace('_', ' ')} ({state.severity}). "

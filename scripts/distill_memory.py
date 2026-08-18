@@ -4,18 +4,23 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
 import time
+import warnings
 from collections import Counter, defaultdict
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
+from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
 from app.memory import MemoryStore, QdrantMemoryStore
+
+load_dotenv()
 
 
 class ExtractedProcedure(BaseModel):
@@ -26,18 +31,31 @@ class ExtractedProcedure(BaseModel):
     resolution: str = Field(min_length=3)
 
 
-def objects_from_s3(bucket: str, prefix: str, region: str) -> Iterable[dict[str, Any]]:
-    """Yield transcripts directly from S3; production ingestion never reads local files."""
+def objects_from_s3(
+    bucket: str,
+    prefix: str,
+    region: str,
+    store: MemoryStore | None = None,
+) -> Iterable[dict[str, Any]]:
+    """Yield only new S3 object versions, avoiding repeat downloads and LLM calls."""
     import boto3
 
+    # The console-login credential provider creates an internal AWS client while
+    # refreshing temporary credentials and needs a process-wide default region.
+    os.environ.setdefault("AWS_DEFAULT_REGION", region)
     client = boto3.client("s3", region_name=region)
     paginator = client.get_paginator("list_objects_v2")
     for page in paginator.paginate(Bucket=bucket, Prefix=prefix):
         for item in page.get("Contents", []):
             if item["Key"].endswith(".json"):
+                source = f"s3://{bucket}/{item['Key']}"
+                version = str(item.get("ETag", "")).strip('"') or str(item.get("Size", ""))
+                if store and store.source_processed(source, version):
+                    continue
                 body = client.get_object(Bucket=bucket, Key=item["Key"])["Body"].read()
                 transcript = json.loads(body)
-                transcript["_source_uri"] = f"s3://{bucket}/{item['Key']}"
+                transcript["_source_uri"] = source
+                transcript["_source_version"] = version
                 yield transcript
 
 
@@ -72,16 +90,20 @@ def distill_with_llm(transcript: dict[str, Any]) -> dict[str, Any]:
     completion = None
     for attempt in range(3):
         try:
-            completion = OpenAI().responses.parse(
-                model=os.getenv("DISTILLATION_MODEL", "gpt-4o-mini"),
-                instructions=(
-                    "Extract an IT support procedure using only facts explicitly present in the "
-                    "transcript. Never invent commands, causes, or outcomes. Use 'not explicitly "
-                    "stated' when the root cause is absent."
-                ),
-                input=json.dumps(transcript),
-                text_format=ExtractedProcedure,
-            )
+            with warnings.catch_warnings():
+                warnings.filterwarnings(
+                    "ignore", message="Pydantic serializer warnings:.*", category=UserWarning
+                )
+                completion = OpenAI().responses.parse(
+                    model=os.getenv("DISTILLATION_MODEL", "gpt-4o-mini"),
+                    instructions=(
+                        "Extract an IT support procedure using only facts explicitly present in the "
+                        "transcript. Never invent commands, causes, or outcomes. Use 'not explicitly "
+                        "stated' when the root cause is absent."
+                    ),
+                    input=json.dumps(transcript),
+                    text_format=ExtractedProcedure,
+                )
             break
         except Exception:  # noqa: BLE001 - SDK/network errors are retried then safely degraded
             if attempt == 2:
@@ -101,14 +123,39 @@ def distill_with_llm(transcript: dict[str, Any]) -> dict[str, Any]:
 
 
 def build_memory(records: Iterable[dict[str, Any]], store: MemoryStore) -> int:
-    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    problem_signatures: Counter[str] = Counter()
+    processed_sources: list[tuple[str, str]] = []
     count = 0
     for transcript in records:
+        source = transcript.get(
+            "_source_uri", f"transcript://{transcript.get('transcript_id', 'unknown')}"
+        )
+        version = transcript.get("_source_version") or hashlib.sha256(
+            json.dumps(transcript, sort_keys=True).encode("utf-8")
+        ).hexdigest()
+        if store.source_processed(source, version):
+            continue
         record = distill_with_llm(transcript)
         store.put("procedural", record)
-        grouped[record["ticket_type"]].append(record)
-        problem = record["problem"].lower()
+        processed_sources.append((source, version))
+        count += 1
+        if len(processed_sources) >= 10:
+            store.mark_sources_processed(processed_sources)
+            processed_sources.clear()
+        if count % 25 == 0:
+            print(f"distillation_progress={count}", flush=True)
+    store.mark_sources_processed(processed_sources)
+
+    # Rebuild aggregates from the complete durable procedural tier. This also
+    # finishes CAG/long-term output after a previously interrupted run.
+    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    problem_signatures: Counter[str] = Counter()
+    by_source: dict[str, dict[str, Any]] = {}
+    for index, record in enumerate(store.records("procedural")):
+        key = str(record.get("source") or record.get("transcript_id") or index)
+        by_source[key] = record
+    for record in by_source.values():
+        grouped[str(record.get("ticket_type") or "unknown")].append(record)
+        problem = str(record.get("problem") or "").lower()
         for signature, terms in {
             "vpn_reset": ("vpn", "connect"),
             "mfa_failure": ("mfa", "token", "totp", "code"),
@@ -117,7 +164,6 @@ def build_memory(records: Iterable[dict[str, Any]], store: MemoryStore) -> int:
         }.items():
             if any(term in problem for term in terms):
                 problem_signatures[signature] += 1
-        count += 1
     reviewed_answers = {
         "vpn_reset": ("how to reset vpn", "Verify your identity, disconnect the stale VPN session, then reconnect and complete MFA. If that fails, open an access ticket."),
         "mfa_failure": ("my mfa token is not working", "Check device time sync, retry one fresh code, then request TOTP re-enrollment after identity verification."),
@@ -149,13 +195,15 @@ def build_memory(records: Iterable[dict[str, Any]], store: MemoryStore) -> int:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--bucket", required=True)
+    parser.add_argument("--bucket", default=os.getenv("S3_BUCKET"))
     parser.add_argument("--prefix", default="historical-transcripts/")
-    parser.add_argument("--region", default="ap-south-1")
+    parser.add_argument("--region", default=os.getenv("AWS_REGION", "ap-south-1"))
     parser.add_argument("--memory-path", type=Path, default=Path("memory_store"))
     parser.add_argument("--qdrant-url", default=os.getenv("QDRANT_URL", ""))
     args = parser.parse_args()
+    if not args.bucket:
+        parser.error("--bucket or S3_BUCKET is required")
     store = (QdrantMemoryStore(args.memory_path, args.qdrant_url, os.getenv("QDRANT_API_KEY", ""))
              if args.qdrant_url else MemoryStore(args.memory_path))
-    total = build_memory(objects_from_s3(args.bucket, args.prefix, args.region), store)
+    total = build_memory(objects_from_s3(args.bucket, args.prefix, args.region, store), store)
     print(f"distilled={total}")

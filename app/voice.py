@@ -105,7 +105,7 @@ def create_livekit_server() -> Any:
         session = AgentSession(
             stt=openai.STT(model=os.getenv("VOICE_STT_MODEL", "gpt-4o-mini-transcribe")),
             tts=openai.TTS(
-                model=os.getenv("VOICE_TTS_MODEL", "gpt-4o-mini-tts"),
+                model=os.getenv("VOICE_TTS_MODEL", "tts-1"),
                 voice=os.getenv("VOICE_TTS_VOICE", "alloy"),
             ),
             max_tool_steps=3,

@@ -17,10 +17,12 @@ Verify that all 1,111 supplied JSON files exist. The brief says 1,050, but the d
 Create the three projects and place their URL/key values in `.env` for local validation. Run the one-time distillation:
 
 ```bash
-python -m scripts.distill_memory --bucket "$S3_BUCKET" --region "$AWS_REGION" --qdrant-url "$QDRANT_URL"
+python -m scripts.distill_memory --bucket YOUR_BUCKET --region ap-south-1
 ```
 
 Confirm Qdrant collections `zuucrew_long_term`, `zuucrew_episodic`, and `zuucrew_procedural`. Submit “How to reset VPN?” and verify `cache_hit=true`. Submit a Redis OOM report and confirm the cited runbook and procedural memory.
+
+Also confirm `zuucrew_cag` and `zuucrew_ingestion` exist. The ingestion collection stores each S3 URI and ETag only after its batch completes, so recurring workers skip unchanged objects before downloading or invoking the model. Run the distiller a second time and confirm it prints `distilled=0`.
 
 Start `python -m app.voice dev`, join the LiveKit room, report “database is down,” interrupt the response, and confirm the stored assistant turn starts with `[interrupted]`. Check the `voice_pipeline` span for latency metadata.
 

@@ -1,6 +1,8 @@
 """ASGI integration tests for the deployed HTTP path."""
 
 import unittest
+from dataclasses import replace
+from pathlib import Path
 
 try:
     import httpx
@@ -8,12 +10,25 @@ try:
 except ImportError as exc:  # standard-library-only smoke suite
     raise unittest.SkipTest("API test dependencies are not installed") from exc
 
-from app.api import app
+import app.api as api_module
+from app.config import settings
+from app.factory import build_swarm
 
 
 @pytest.mark.asyncio
-async def test_console_health_and_incident_flow() -> None:
-    transport = httpx.ASGITransport(app=app)
+async def test_console_health_and_incident_flow(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    local_config = replace(
+        settings,
+        database_path=tmp_path / "api.db",
+        memory_path=tmp_path / "memory",
+        qdrant_url="",
+    )
+    monkeypatch.setattr(api_module, "build_swarm", lambda: build_swarm(local_config))
+    monkeypatch.delenv("LANGFUSE_PUBLIC_KEY", raising=False)
+    monkeypatch.delenv("LANGFUSE_SECRET_KEY", raising=False)
+    transport = httpx.ASGITransport(app=api_module.app)
     async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
         console = await client.get("/")
         health = await client.get("/health")

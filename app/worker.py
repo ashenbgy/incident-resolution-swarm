@@ -31,7 +31,10 @@ def run_once() -> int:
         else MemoryStore(settings.memory_path)
     )
     return build_memory(
-        objects_from_s3(settings.s3_bucket, settings.s3_prefix, settings.aws_region), store
+        objects_from_s3(
+            settings.s3_bucket, settings.s3_prefix, settings.aws_region, store
+        ),
+        store,
     )
 
 

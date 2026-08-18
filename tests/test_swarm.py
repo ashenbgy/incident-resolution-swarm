@@ -86,6 +86,18 @@ class SwarmTest(unittest.TestCase):
         recreated = MemoryStore(self.memory.root, self.memory.runbooks_dir)
         self.assertEqual(recreated.conversation("persist-1")[0]["text"], "auth api is failing")
 
+    def test_similar_incident_reuses_episodic_resolution(self) -> None:
+        self.memory.put("episodic", {
+            "session_id": "prior-checkout",
+            "problem": "checkout-api latency from exhausted connection pool",
+            "classification": "service_degradation",
+            "resolution": "Increase the checkout connection pool after approval",
+            "status": "resolved",
+            "source": "runbooks/service-degradation.md",
+        })
+        result = self.swarm.handle(IncidentState(message="checkout-api connection pool is slow"))
+        self.assertIn("Increase the checkout connection pool", result.response)
+
     def test_action_rejects_insufficient_clearance(self) -> None:
         result = self.swarm.actions.execute("restart_service", "redis-cluster", clearance=2, approved=True)
         self.assertEqual(result["reason"], "insufficient_clearance")

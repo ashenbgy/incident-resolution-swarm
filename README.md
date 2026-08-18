@@ -52,16 +52,16 @@ The brief requires runtime ingestion from S3. First upload the provided JSON fil
 
 ```bash
 python -m scripts.upload_transcripts --bucket YOUR_BUCKET --region ap-south-1
-python -m scripts.distill_memory --bucket YOUR_BUCKET --region ap-south-1 --qdrant-url "$QDRANT_URL"
+python -m scripts.distill_memory --bucket YOUR_BUCKET --region ap-south-1
 ```
 
-The uploader uses SHA-256 metadata for idempotence. The distiller pages S3 directly, uses typed GPT-4o-mini output to extract problem/root-cause/resolution records, and retries model failures at most three times. It writes procedural records and long-term aggregates to Qdrant, retains exact S3 source URIs, and selects reviewed CAG questions from observed Tier-1 frequencies. The local lexical store implements the same interface for offline operation.
+The uploader uses SHA-256 metadata for idempotence. The distiller pages S3 directly, uses typed GPT-4o-mini output to extract problem/root-cause/resolution records, and retries model failures at most three times. Durable Qdrant checkpoints skip unchanged S3 object versions before download or model use. It writes procedural records and long-term aggregates to Qdrant, retains exact S3 source URIs, and publishes reviewed CAG questions to a shared Qdrant collection used by every API and worker container. The local lexical store implements the same interface for offline operation.
 
 ## MCP and voice
 
 The three independent MCP processes are in `app/mcp/` and can be run with `python -m app.mcp.ticketing_server` (or `observability_server` / `action_server`). Verify all registered tools with `python -m scripts.smoke_mcp`. Separation prevents diagnostics from silently acquiring mutation permission.
 
-The runnable LiveKit `AgentServer` uses `gpt-4o-mini-transcribe` STT and `gpt-4o-mini-tts`. It reuses the deterministic graph, accepts interruptions, measures `voice_pipeline` latency, and stores LiveKit's actual playout transcript. Interrupted assistant messages are tagged `[interrupted]`; unsaid generated text is never saved.
+The runnable LiveKit `AgentServer` uses `gpt-4o-mini-transcribe` STT and `tts-1`. It reuses the deterministic graph, accepts interruptions, measures `voice_pipeline` latency, and stores LiveKit's actual playout transcript. Interrupted assistant messages are tagged `[interrupted]`; unsaid generated text is never saved.
 
 Test the voice pipeline locally with a microphone:
 
