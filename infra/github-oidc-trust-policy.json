@@ -14,7 +14,9 @@
         "StringLike": {
           "token.actions.githubusercontent.com:sub": [
             "repo:ashenbgy/finalhackathon:environment:production",
-            "repo:ashenbgy/finalhackathon:ref:refs/heads/main"
+            "repo:ashenbgy/finalhackathon:ref:refs/heads/main",
+            "repo:ashenbgy@43198468/finalhackathon@1332746616:environment:production",
+            "repo:ashenbgy@43198468/finalhackathon@1332746616:ref:refs/heads/main"
           ]
         }
       }
