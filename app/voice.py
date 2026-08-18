@@ -9,6 +9,9 @@ from pathlib import Path
 from time import perf_counter
 from typing import Any
 
+from livekit.agents import Agent, AgentServer, AgentSession, JobContext, ModelSettings, llm
+from livekit.plugins import openai
+
 from app.factory import build_swarm
 from app.models import IncidentState
 
@@ -56,76 +59,75 @@ class VoiceIncidentHandler:
             pass  # voice response must not fail because trace storage is unavailable
 
 
-def create_livekit_server() -> Any:
-    """Create the runnable LiveKit AgentServer without connecting at import time."""
-    from livekit.agents import Agent, AgentServer, AgentSession, JobContext, ModelSettings, llm
-    from livekit.plugins import openai
+class IncidentVoiceAgent(Agent):
+    """LiveKit agent backed by the deterministic incident swarm."""
 
-    server = AgentServer()
-
-    class IncidentVoiceAgent(Agent):
-        def __init__(self, handler: VoiceIncidentHandler, session_id: str) -> None:
-            super().__init__(
-                instructions=(
-                    "You are Zuu Crew's voice incident responder. Replies come from the bounded "
-                    "incident swarm and must remain concise when spoken."
-                ),
-                llm=None,
-                allow_interruptions=True,
-            )
-            self.handler = handler
-            self.session_id = session_id
-
-        async def on_enter(self) -> None:
-            await self.session.say(
-                "Zuu Crew incident response is ready. Please describe the affected service and symptom.",
-                allow_interruptions=True,
-            )
-
-        async def llm_node(
-            self,
-            chat_ctx: llm.ChatContext,
-            tools: list[llm.Tool],
-            model_settings: ModelSettings,
-        ) -> str:
-            del tools, model_settings
-            user_messages = [item for item in chat_ctx.items if getattr(item, "role", None) == "user"]
-            transcript = user_messages[-1].text_content if user_messages else ""
-            if not transcript.strip():
-                return "I did not hear an incident description. Please try again."
-            result = await asyncio.to_thread(
-                self.handler.respond, transcript, self.session_id, None
-            )
-            return result["text"]
-
-    @server.rtc_session(agent_name="zuucrew-incident-swarm")
-    async def livekit_entrypoint(ctx: JobContext) -> None:
-        handler = VoiceIncidentHandler()
-        session_id = ctx.room.name
-        session = AgentSession(
-            stt=openai.STT(model=os.getenv("VOICE_STT_MODEL", "gpt-4o-mini-transcribe")),
-            tts=openai.TTS(
-                model=os.getenv("VOICE_TTS_MODEL", "tts-1"),
-                voice=os.getenv("VOICE_TTS_VOICE", "alloy"),
+    def __init__(self, handler: VoiceIncidentHandler, session_id: str) -> None:
+        super().__init__(
+            instructions=(
+                "You are Zuu Crew's voice incident responder. Replies come from the bounded "
+                "incident swarm and must remain concise when spoken."
             ),
-            max_tool_steps=3,
-            min_endpointing_delay=0.25,
+            llm=None,
             allow_interruptions=True,
-            preemptive_generation=True,
+        )
+        self.handler = handler
+        self.session_id = session_id
+
+    async def on_enter(self) -> None:
+        await self.session.say(
+            "Zuu Crew incident response is ready. Please describe the affected service and symptom.",
+            allow_interruptions=True,
         )
 
-        @session.on("conversation_item_added")
-        def on_conversation_item(event: Any) -> None:
-            item = event.item
-            if getattr(item, "role", None) == "assistant":
-                handler.record_delivered(
-                    session_id,
-                    getattr(item, "text_content", ""),
-                    bool(getattr(item, "interrupted", False)),
-                )
+    async def llm_node(
+        self,
+        chat_ctx: llm.ChatContext,
+        tools: list[llm.Tool],
+        model_settings: ModelSettings,
+    ) -> str:
+        del tools, model_settings
+        user_messages = [item for item in chat_ctx.items if getattr(item, "role", None) == "user"]
+        transcript = user_messages[-1].text_content if user_messages else ""
+        if not transcript.strip():
+            return "I did not hear an incident description. Please try again."
+        result = await asyncio.to_thread(self.handler.respond, transcript, self.session_id, None)
+        return result["text"]
 
-        await session.start(agent=IncidentVoiceAgent(handler, session_id), room=ctx.room)
 
+async def livekit_entrypoint(ctx: JobContext) -> None:
+    """Start one voice session; module scope keeps it forkserver-pickleable."""
+    handler = VoiceIncidentHandler()
+    session_id = ctx.room.name
+    session = AgentSession(
+        stt=openai.STT(model=os.getenv("VOICE_STT_MODEL", "gpt-4o-mini-transcribe")),
+        tts=openai.TTS(
+            model=os.getenv("VOICE_TTS_MODEL", "tts-1"),
+            voice=os.getenv("VOICE_TTS_VOICE", "alloy"),
+        ),
+        max_tool_steps=3,
+        min_endpointing_delay=0.25,
+        allow_interruptions=True,
+        preemptive_generation=True,
+    )
+
+    @session.on("conversation_item_added")
+    def on_conversation_item(event: Any) -> None:
+        item = event.item
+        if getattr(item, "role", None) == "assistant":
+            handler.record_delivered(
+                session_id,
+                getattr(item, "text_content", ""),
+                bool(getattr(item, "interrupted", False)),
+            )
+
+    await session.start(agent=IncidentVoiceAgent(handler, session_id), room=ctx.room)
+
+
+def create_livekit_server() -> Any:
+    """Create the runnable LiveKit AgentServer without connecting at import time."""
+    server = AgentServer()
+    server.rtc_session(agent_name="zuucrew-incident-swarm")(livekit_entrypoint)
     return server
 
 

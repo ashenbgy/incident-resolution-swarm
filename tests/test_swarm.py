@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import pickle
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +13,7 @@ from app.memory import MemoryStore
 from app.models import IncidentState
 from app.orchestrator import IncidentSwarm
 from app.tools import ActionTools, ObservabilityTools, TicketingTools
+from app.voice import livekit_entrypoint
 
 SCHEMA = """
 CREATE TABLE employees(id TEXT PRIMARY KEY, name TEXT, role TEXT, division_id TEXT, clearance_level INT, is_active BOOL);
@@ -80,6 +82,9 @@ class SwarmTest(unittest.TestCase):
     def test_barge_in_tags_delivered_content(self) -> None:
         self.memory.add_turn("voice-1", "assistant", "partial answer", interrupted=True)
         self.assertEqual(self.memory.conversation("voice-1")[0]["text"], "[interrupted] partial answer")
+
+    def test_livekit_entrypoint_is_spawn_pickleable(self) -> None:
+        self.assertTrue(pickle.dumps(livekit_entrypoint))
 
     def test_session_memory_survives_store_recreation(self) -> None:
         self.memory.add_turn("persist-1", "user", "auth api is failing")
