@@ -4,6 +4,14 @@ This repository implements the complete software deliverable described in the fi
 
 The service is intentionally useful without external credentials. SQLite, JSONL memory, lexical retrieval, local traces, and mock operations provide a deterministic demo/test mode. S3, Qdrant, Langfuse, LiveKit, and model credentials activate production integrations without changing the agent contract.
 
+## Live deployment
+
+- Console: [ZuuCrew on AWS](http://zuucrew-alb-2073660593.ap-south-1.elb.amazonaws.com/)
+- Health: [service health](http://zuucrew-alb-2073660593.ap-south-1.elb.amazonaws.com/health)
+- API documentation: [OpenAPI UI](http://zuucrew-alb-2073660593.ap-south-1.elb.amazonaws.com/docs)
+
+The production service runs on ECS Fargate behind an internet-facing Application Load Balancer in `ap-south-1`. One task contains the API, idempotent memory worker, and LiveKit voice worker; secrets are resolved from SSM Parameter Store at task startup.
+
 ## Architecture
 
 ```mermaid
