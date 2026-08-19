@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import os
 from pathlib import Path
 from time import perf_counter
@@ -14,6 +15,8 @@ from livekit.plugins import openai
 
 from app.factory import build_swarm
 from app.models import IncidentState
+
+logger = logging.getLogger(__name__)
 
 
 class VoiceIncidentHandler:
@@ -88,11 +91,30 @@ class IncidentVoiceAgent(Agent):
     ) -> str:
         del tools, model_settings
         user_messages = [item for item in chat_ctx.items if getattr(item, "role", None) == "user"]
-        transcript = user_messages[-1].text_content if user_messages else ""
+        transcript = (user_messages[-1].text_content or "") if user_messages else ""
         if not transcript.strip():
             return "I did not hear an incident description. Please try again."
-        result = await asyncio.to_thread(self.handler.respond, transcript, self.session_id, None)
-        return result["text"]
+        logger.info("processing voice incident for session %s", self.session_id)
+        try:
+            result = await asyncio.to_thread(
+                self.handler.respond, transcript, self.session_id, None
+            )
+            response = str(result.get("text", "")).strip()
+            if not response:
+                logger.error("voice incident returned an empty response")
+                return "I completed the investigation but could not produce a spoken response."
+            logger.info(
+                "voice response ready for session %s in %s ms",
+                self.session_id,
+                result.get("latency_ms", "unknown"),
+            )
+            return response
+        except Exception:
+            logger.exception("voice incident processing failed for session %s", self.session_id)
+            return (
+                "I could not complete the automated investigation safely. "
+                "A human engineer has been notified."
+            )
 
 
 async def livekit_entrypoint(ctx: JobContext) -> None:
@@ -108,7 +130,9 @@ async def livekit_entrypoint(ctx: JobContext) -> None:
         max_tool_steps=3,
         min_endpointing_delay=0.25,
         allow_interruptions=True,
-        preemptive_generation=True,
+        # Interim STT hypotheses can cancel deterministic work before its text reaches TTS.
+        # Waiting for the committed user turn makes every spoken incident produce one reply.
+        preemptive_generation=False,
     )
 
     @session.on("conversation_item_added")
