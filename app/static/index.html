@@ -24,10 +24,12 @@
     form { display:grid; grid-template-columns:1fr 160px auto; gap:10px; padding:18px }
     input,button { border:1px solid #303844; background:#090c10; color:#fff; padding:13px 14px; font:inherit; outline:none } input:focus { border-color:var(--red) } button { background:var(--red); border-color:var(--red); font-weight:800; cursor:pointer } button:disabled { opacity:.55;cursor:wait }
     .examples { padding:0 18px 18px; display:flex; flex-wrap:wrap; gap:8px }.examples button { background:#171c23;border-color:#2b333e;padding:7px 10px;font-size:12px;font-weight:500 }
-    #result { border-top:1px solid var(--line); display:none; padding:22px }.result-head { display:flex; justify-content:space-between; gap:12px; margin-bottom:18px }.badge { color:#ffaba7; background:#3d1818; padding:4px 8px; text-transform:uppercase; font-size:11px; letter-spacing:.1em }
-    .path { display:flex; flex-wrap:wrap; gap:6px; margin-top:18px }.hop { color:#c4cad3; border:1px solid #303844; padding:5px 8px; font-size:11px }.hop:not(:last-child):after { content:" →"; color:var(--red) }
-    #answer { color:#d5d9df }.error { color:#ff8b86 } footer { color:#687280; margin-top:18px; font-size:12px; text-align:right }
-    @media(max-width:760px){.hero{grid-template-columns:1fr;gap:20px}.stats{grid-template-columns:repeat(4,1fr)}form{grid-template-columns:1fr}header{margin-bottom:30px}.stat{padding:10px}.stat b{font-size:18px}}
+    #result { border-top:1px solid var(--line); display:none; padding:22px }.result-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px }.badge { color:#ffaba7; background:#3d1818; border:1px solid #6a2828; padding:4px 8px; text-transform:uppercase; font-size:11px; letter-spacing:.1em }
+    .overview { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px }.metric { background:#0b0e12; border:1px solid var(--line); padding:11px 12px; min-width:0 }.metric span { display:block; color:var(--muted); font-size:10px; letter-spacing:.12em; text-transform:uppercase }.metric b { display:block; margin-top:3px; overflow-wrap:anywhere; font-size:13px }
+    .answer-card,.detail { background:#0b0e12; border:1px solid var(--line); padding:15px; }.answer-card { border-left:3px solid var(--red); margin-bottom:12px }.section-title { color:#8995a5; font-size:10px; font-weight:800; letter-spacing:.14em; margin:0 0 9px; text-transform:uppercase }.answer-card p { color:#e2e6eb; margin:0; white-space:pre-wrap }
+    .details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }.detail { min-height:94px }.items { display:grid; gap:8px }.item { border-top:1px solid #202731; padding-top:8px; overflow-wrap:anywhere }.item:first-child { border-top:0; padding-top:0 }.item strong { display:block; color:#dfe3e8; font-size:13px }.item small,.empty { color:var(--muted) }.item pre { color:#aeb8c5; font:11px/1.5 ui-monospace,monospace; margin:5px 0 0; white-space:pre-wrap; word-break:break-word }
+    .path { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px }.hop { color:#c4cad3; border:1px solid #303844; padding:5px 8px; font-size:11px }.arrow { color:var(--red) }.error { color:#ff8b86 } footer { color:#687280; margin-top:18px; font-size:12px; text-align:right }
+    @media(max-width:760px){.hero{grid-template-columns:1fr;gap:20px}.stats,.overview{grid-template-columns:repeat(2,1fr)}.details{grid-template-columns:1fr}form{grid-template-columns:1fr}header{margin-bottom:30px}.stat{padding:10px}.stat b{font-size:18px}}
   </style>
 </head>
 <body><main>
@@ -37,13 +39,39 @@
   <section class="console"><div class="bar"><span>INCIDENT COMMAND CONSOLE</span><span>TRACE ENABLED</span></div>
     <form id="form"><input id="message" required minlength="3" placeholder="Report an incident…" value="Redis is out of memory and down on prod-cache-01"><input id="employee" pattern="EMP-\d{4}" placeholder="EMP-0010" value="EMP-0010"><button id="submit">INVESTIGATE</button></form>
     <div class="examples"><button data-q="How to reset VPN?">CAG: VPN reset</button><button data-q="The auth-api is returning 502 errors">Auth 502</button><button data-q="My laptop screen is broken">Broken asset</button><button data-q="Something weird is happening">Fallback</button></div>
-    <div id="result"><div class="result-head"><strong id="classification"></strong><span class="badge" id="status"></span></div><div id="answer"></div><div class="path" id="path"></div></div>
+    <div id="result" aria-live="polite">
+      <div class="result-head"><strong id="classification"></strong><span class="badge" id="status"></span></div>
+      <div class="overview"><div class="metric"><span>Service / asset</span><b id="target">—</b></div><div class="metric"><span>Response path</span><b id="route">—</b></div><div class="metric"><span>Latency</span><b id="latency">—</b></div><div class="metric"><span>Safety</span><b id="safety">—</b></div></div>
+      <section class="answer-card"><h2 class="section-title">Resolution summary</h2><p id="answer"></p></section>
+      <div class="details">
+        <section class="detail"><h2 class="section-title">Diagnostic evidence</h2><div class="items" id="evidence"></div></section>
+        <section class="detail"><h2 class="section-title">Runbook sources</h2><div class="items" id="runbooks"></div></section>
+        <section class="detail"><h2 class="section-title">Similar incident memory</h2><div class="items" id="memories"></div></section>
+        <section class="detail"><h2 class="section-title">Actions &amp; approval</h2><div class="items" id="actions"></div></section>
+      </div>
+      <section class="detail" style="margin-top:10px"><h2 class="section-title">Agent workflow</h2><div class="path" id="path"></div></section>
+    </div>
   </section><footer>Source-cited responses · approval-gated actions · persistent memory</footer>
 </main><script>
-const form=document.querySelector('#form'),message=document.querySelector('#message'),employee=document.querySelector('#employee'),submit=document.querySelector('#submit'),result=document.querySelector('#result');
+const $=selector=>document.querySelector(selector),form=$('#form'),message=$('#message'),employee=$('#employee'),submit=$('#submit'),result=$('#result');
+const human=value=>String(value??'—').replaceAll('_',' ');
+const empty=(node,label='No matching records')=>{node.replaceChildren();const item=document.createElement('span');item.className='empty';item.textContent=label;node.append(item)};
+const addItem=(node,title,detail)=>{const item=document.createElement('div'),heading=document.createElement('strong');item.className='item';heading.textContent=title;item.append(heading);if(detail){const body=document.createElement('pre');body.textContent=detail;item.append(body)}node.append(item)};
+const compact=value=>{if(value==null)return'';if(typeof value!=='object')return String(value);return Object.entries(value).filter(([,v])=>v!==null&&v!==''&&(!Array.isArray(v)||v.length)).map(([k,v])=>`${human(k)}: ${typeof v==='object'?JSON.stringify(v):v}`).join('\n')};
+function renderList(selector,items,renderer,emptyLabel){const node=$(selector);node.replaceChildren();if(!items?.length){empty(node,emptyLabel);return}items.forEach((item,index)=>renderer(node,item,index))}
+function renderResult(data){
+  $('#classification').textContent=`${human(data.ticket_type)} · ${human(data.severity)}`;$('#status').textContent=human(data.status);$('#answer').className='';$('#answer').textContent=data.response;
+  $('#target').textContent=data.service||data.asset||'Not identified';$('#route').textContent=data.cache_hit?'CAG fast path':'L1 → L2 → L3';$('#latency').textContent=data.metadata?.latency_ms!=null?`${Math.round(data.metadata.latency_ms)} ms`:'—';$('#safety').textContent=data.requires_human?'Human approval required':'Automated guidance only';
+  renderList('#evidence',data.evidence,(node,item)=>addItem(node,`${human(item.tool)} · ${human(item.status)}`,`attempt ${item.attempt}\n${compact(item.result)}`),'No tool call required');
+  renderList('#runbooks',data.runbooks,(node,item)=>addItem(node,item.source||'Runbook',item.score!=null?`relevance score: ${Number(item.score).toFixed(2)}`:''),'No sufficiently relevant runbook');
+  renderList('#memories',data.memories?.slice(0,3),(node,item)=>addItem(node,item.problem||item.title||'Prior incident',compact({resolution:item.resolution_notes||item.resolution,source:item.source,score:item.score})),'No close precedent found');
+  const actions=[...(data.proposed_actions||[]).map(action=>({title:'Proposed',detail:human(action)})),...(data.executed_actions||[]).map(action=>({title:`Execution · ${human(action.status)}`,detail:compact(action)}))];
+  renderList('#actions',actions,(node,item)=>addItem(node,item.title,item.detail),data.requires_human?'Waiting for human approval':'No operational action required');
+  const path=$('#path');path.replaceChildren();(data.agent_path||[]).forEach((name,index)=>{if(index){const arrow=document.createElement('span');arrow.className='arrow';arrow.textContent='→';path.append(arrow)}const hop=document.createElement('span');hop.className='hop';hop.textContent=human(name);path.append(hop)});
+}
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{message.value=b.dataset.q;message.focus()});
-form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;submit.textContent='TRIAGING…';result.style.display='block';document.querySelector('#answer').textContent='Running specialist workflow…';
+form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;submit.textContent='TRIAGING…';result.style.display='block';$('#classification').textContent='Investigation in progress';$('#status').textContent='RUNNING';$('#answer').className='';$('#answer').textContent='Running specialist workflow…';['#evidence','#runbooks','#memories','#actions','#path'].forEach(selector=>empty($(selector),'Waiting for results…'));
   try{const body={message:message.value};if(employee.value)body.employee_id=employee.value;const res=await fetch('/v1/incidents',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const data=await res.json();if(!res.ok)throw new Error(data.detail||'Request failed');
-    document.querySelector('#classification').textContent=`${data.ticket_type.replaceAll('_',' ')} · ${data.severity}`;document.querySelector('#status').textContent=data.status;document.querySelector('#answer').textContent=data.response;document.querySelector('#path').innerHTML=data.agent_path.map(x=>`<span class="hop">${x}</span>`).join('');
-  }catch(err){document.querySelector('#answer').innerHTML=`<span class="error">${err.message}</span>`}finally{submit.disabled=false;submit.textContent='INVESTIGATE'}};
+    renderResult(data);
+  }catch(err){$('#classification').textContent='Request failed';$('#status').textContent='ERROR';$('#answer').textContent=err.message;$('#answer').className='error'}finally{submit.disabled=false;submit.textContent='INVESTIGATE'}};
 </script></body></html>

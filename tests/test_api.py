@@ -39,6 +39,8 @@ async def test_console_health_and_incident_flow(
 
     assert console.status_code == 200
     assert "INCIDENT COMMAND CONSOLE" in console.text
+    assert "Diagnostic evidence" in console.text
+    assert "Actions &amp; approval" in console.text
     assert health.json()["status"] == "healthy"
     payload = incident.json()
     assert incident.status_code == 200
