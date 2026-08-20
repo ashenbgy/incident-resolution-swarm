@@ -69,7 +69,7 @@ The uploader uses SHA-256 metadata for idempotence. The distiller pages S3 direc
 
 The three independent MCP processes are in `app/mcp/` and can be run with `python -m app.mcp.ticketing_server` (or `observability_server` / `action_server`). Verify all registered tools with `python -m scripts.smoke_mcp`. Separation prevents diagnostics from silently acquiring mutation permission.
 
-The runnable LiveKit `AgentServer` uses `gpt-4o-mini-transcribe` STT and `tts-1`. It reuses the deterministic graph, accepts interruptions, measures `voice_pipeline` latency, and stores LiveKit's actual playout transcript. Interrupted assistant messages are tagged `[interrupted]`; unsaid generated text is never saved.
+The runnable LiveKit `AgentServer` uses `gpt-4o-mini-transcribe` STT and `tts-1`. A configured `gpt-4o-mini` capability satisfies LiveKit's generation gate, while the overridden node returns the deterministic swarm response without invoking that chat model. It accepts interruptions, measures `voice_pipeline` latency, and stores LiveKit's actual playout transcript. Interrupted assistant messages are tagged `[interrupted]`; unsaid generated text is never saved.
 
 Test the voice pipeline locally with a microphone:
 

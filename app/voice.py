@@ -71,7 +71,10 @@ class IncidentVoiceAgent(Agent):
                 "You are Zuu Crew's voice incident responder. Replies come from the bounded "
                 "incident swarm and must remain concise when spoken."
             ),
-            llm=None,
+            # LiveKit requires a configured LLM before it will invoke even an overridden
+            # llm_node. The custom node below remains the response source, so this model
+            # is only the pipeline capability marker and is not called for incident turns.
+            llm=openai.LLM(model=os.getenv("VOICE_LLM_MODEL", "gpt-4o-mini")),
             allow_interruptions=True,
         )
         self.handler = handler

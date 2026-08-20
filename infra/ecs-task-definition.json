@@ -81,6 +81,7 @@
         {"name": "AWS_REGION", "value": "AWS_REGION_VALUE"},
         {"name": "MAX_TOOL_RETRIES", "value": "3"},
         {"name": "VOICE_STT_MODEL", "value": "gpt-4o-mini-transcribe"},
+        {"name": "VOICE_LLM_MODEL", "value": "gpt-4o-mini"},
         {"name": "VOICE_TTS_MODEL", "value": "tts-1"},
         {"name": "VOICE_TTS_VOICE", "value": "alloy"}
       ],
