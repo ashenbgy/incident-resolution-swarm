@@ -6,6 +6,7 @@ The service is intentionally useful without external credentials. SQLite, JSONL 
 
 ## Live deployment
 
+- Repository: [ashenbgy/finalhackathon](https://github.com/ashenbgy/finalhackathon)
 - Console: [ZuuCrew on AWS](http://zuucrew-alb-2073660593.ap-south-1.elb.amazonaws.com/)
 - Health: [service health](http://zuucrew-alb-2073660593.ap-south-1.elb.amazonaws.com/health)
 - API documentation: [OpenAPI UI](http://zuucrew-alb-2073660593.ap-south-1.elb.amazonaws.com/docs)
