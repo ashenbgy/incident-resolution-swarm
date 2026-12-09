@@ -5,6 +5,7 @@
   <img src="https://img.shields.io/badge/LiveKit_Agents-1.6+-00C853?logo=livekit&logoColor=white" />
   <img src="https://img.shields.io/badge/Qdrant-1.11-DC244C?logo=qdrant&logoColor=white" />
   <img src="https://img.shields.io/badge/AWS-ECS_Fargate-FF9900?logo=amazonaws&logoColor=white" />
+  <img src="https://img.shields.io/badge/License-MIT-yellow" />
 </p>
 
 # Zuu Crew Incident Resolution Swarm
@@ -525,6 +526,6 @@ The suite covers full L1 → L2 → L3 routing, Redis OOM runbook citation, CAG 
 
 ## 📄 License
 
-This project is proprietary software. All rights reserved.
+The source code is released under the [MIT License](LICENSE).
 
-The brief, seed database, and historical transcripts in `data/` belong to Zuu Crew AI (Pvt) Ltd and are included only for the hackathon.
+The MIT License does not cover `data/`: the seed database and historical transcripts belong to Zuu Crew AI (Pvt) Ltd and are included only for the hackathon.
