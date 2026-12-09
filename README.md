@@ -448,7 +448,7 @@ Secrets (OpenAI, Qdrant, Langfuse, LiveKit) are resolved from SSM Parameter Stor
 
 ```
  push / PR ──▶ ruff lint ──▶ pytest ──▶ docker build
-                                             │ (main only)
+                                             │ (manual run on main)
                                              ▼
              GitHub OIDC ──▶ AWS role ──▶ push image to ECR (tag = commit SHA)
                                              │

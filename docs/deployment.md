@@ -40,7 +40,7 @@ The Fargate task runs three required containers from one immutable image:
 
 ## 4. Configure GitHub Actions
 
-Create a GitHub production environment with secret `AWS_DEPLOY_ROLE_ARN` and variables `AWS_REGION`, `ECR_REPOSITORY`, `ECS_CLUSTER`, `ECS_SERVICE`, `TASK_EXECUTION_ROLE_ARN`, and `TASK_ROLE_ARN`. The deploy job assumes the role using GitHub OIDC, pushes a SHA-tagged image, resolves task placeholders, registers the task definition, deploys it, and waits for service stability.
+Create a GitHub production environment with secret `AWS_DEPLOY_ROLE_ARN` and variables `AWS_REGION`, `ECR_REPOSITORY`, `ECS_CLUSTER`, `ECS_SERVICE`, `TASK_EXECUTION_ROLE_ARN`, and `TASK_ROLE_ARN`. Replace `AWS_ACCOUNT_ID` in `infra/github-oidc-trust-policy.json` and `infra/github-deploy-role-policy.json` before creating the role. Deploys are manual: open the Actions tab, choose **CI and ECS deploy**, and click **Run workflow** on `main`. The deploy job assumes the role using GitHub OIDC, pushes a SHA-tagged image, resolves task placeholders, registers the task definition, deploys it, and waits for service stability.
 
 ## 5. Acceptance checks
 
