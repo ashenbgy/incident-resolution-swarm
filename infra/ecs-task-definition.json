@@ -17,7 +17,7 @@
         {"name": "AWS_REGION", "value": "AWS_REGION_VALUE"},
         {"name": "S3_PREFIX", "value": "historical-transcripts/"},
         {"name": "MAX_TOOL_RETRIES", "value": "3"},
-        {"name": "ALLOW_REMEDIATION", "value": "false"}
+        {"name": "ALLOW_REMEDIATION", "value": "true"}
       ],
       "secrets": [
         {"name": "S3_BUCKET", "valueFrom": "/zuucrew/prod/s3-bucket"},

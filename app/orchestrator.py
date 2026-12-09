@@ -313,7 +313,10 @@ class IncidentSwarm:
         if state.ticket_type == "critical_outage":
             action = "restart_service"
             state.proposed_actions.append(f"{action}:{state.service or 'affected service'}")
-            state.executed_actions.append(self.actions.execute(action, state.service or "unknown", clearance))
+            proposal = self.actions.execute(action, state.service or "unknown", clearance)
+            state.executed_actions.append(proposal)
+            if state.service:  # approver clearance is re-checked in approve()
+                state.metadata["pending_action"] = {"action": action, "target": state.service}
             state.requires_human = True
         elif state.ticket_type == "access_identity":
             state.proposed_actions.append("Verify identity and reset the affected session")
@@ -338,4 +341,45 @@ class IncidentSwarm:
         self.memory.put("episodic", {
             "session_id": state.session_id, "problem": state.message, "classification": state.ticket_type,
             "resolution": state.proposed_actions[0], "status": state.status, "source": source,
+            "pending_action": state.metadata.get("pending_action"),
         })
+
+    def approve(self, session_id: str, employee_id: str) -> dict[str, Any]:
+        """Execute a session's pending remediation after a human engineer approves it.
+
+        Only the action L3 proposed for this session can run, the approver's clearance
+        is read from the employee table (never from the request), and each pending
+        action runs at most once.
+
+        Args:
+            session_id: Session whose L3 proposal is being approved.
+            employee_id: Engineer approving the change; needs clearance 4 for restarts.
+
+        Returns:
+            The action tool result, or a rejection with a ``reason``.
+        """
+        records = [record for record in self.memory.records("episodic")
+                   if record.get("session_id") == session_id]
+        pending = [record["pending_action"] for record in records if record.get("pending_action")]
+        if not pending:
+            return {"status": "rejected", "reason": "no_pending_action"}
+        if any(record.get("approved_by") for record in records):
+            return {"status": "rejected", "reason": "already_executed"}
+        action, target = pending[-1]["action"], pending[-1]["target"]
+        employee = self.ticketing.employee_clearance(employee_id)
+        clearance = int(employee["clearance_level"]) if employee and employee["is_active"] else 0
+        trace = TraceRecorder(self.trace_dir)
+        with trace.span("human_approval", agent="L3", session_id=session_id,
+                        approver=employee_id, action=action, target=target):
+            result = self.actions.execute(action, target, clearance, approved=True)
+        trace.event(f"tool.{action}", status=result["status"], result=result)
+        trace.flush(f"{session_id}-approval")
+        if result["status"] == "executed":
+            note = f"{action} on {target} executed after approval by {employee_id}"
+            self.memory.put("episodic", {
+                "session_id": session_id, "problem": f"{action} {target}",
+                "resolution": note, "status": "resolved", "approved_by": employee_id,
+                "source": None,
+            })
+            self.memory.add_turn(session_id, "assistant", note)
+        return result

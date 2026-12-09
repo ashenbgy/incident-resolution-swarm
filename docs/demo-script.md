@@ -10,7 +10,7 @@ Ask “How to reset VPN?” Show `cache_hit=true`, `agent_path=["CAG"]`, and low
 
 ## 0:50–1:30 — Full incident swarm
 
-Report “Redis is out of memory and down on prod-cache-01” as `EMP-0010`. Show critical classification, metrics/log evidence, matching incident memory, `runbooks/redis-oom.md`, L1→L2→L3, and the approval-gated restart proposal.
+Report “Redis is out of memory and down on prod-cache-01” as `EMP-0010`. Show critical classification, metrics/log evidence, matching incident memory, `runbooks/redis-oom.md`, L1→L2→L3, and the approval-gated restart proposal. Then call `POST /v1/incidents/{session_id}/approve` as `EMP-0010` and show the restart executing and the `human_approval` trace.
 
 ## 1:30–1:50 — Safe fallback
 

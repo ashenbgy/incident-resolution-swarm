@@ -29,7 +29,7 @@ flowchart LR
   D --> C
 ```
 
-The L1 → L2 → L3 chain is compiled as a LangGraph `StateGraph` (`app/langgraph_workflow.py`); if LangGraph is not installed, the orchestrator runs the same topology with a built-in sequential runner. `IncidentGraphState` is the explicit schema exchanged between specialists. Each tool attempt is bounded to three retries. Ambiguous input, weak retrieval matches, and failed tools escalate to a human. Critical changes are allowlisted, require clearance 4, and require explicit human approval. Automatic remediation is disabled.
+The L1 → L2 → L3 chain is compiled as a LangGraph `StateGraph` (`app/langgraph_workflow.py`); if LangGraph is not installed, the orchestrator runs the same topology with a built-in sequential runner. `IncidentGraphState` is the explicit schema exchanged between specialists. Each tool attempt is bounded to three retries. Ambiguous input, weak retrieval matches, and failed tools escalate to a human. Critical changes are allowlisted, require clearance 4, and require explicit human approval. Automatic remediation is disabled: L3 records the proposed restart, and an engineer executes it through the approval endpoint.
 
 ## Quick start
 
@@ -51,6 +51,16 @@ curl -s http://localhost:8000/v1/incidents \
 ```
 
 For a zero-host-setup launch, copy `.env.example` to `.env` and run `docker compose up --build`. API documentation is available at `http://localhost:8000/docs`.
+
+Approve the proposed mock restart for that session (needs `ALLOW_REMEDIATION=true` and an approver with clearance 4; the approver's clearance is read from the employee table):
+
+```bash
+curl -s http://localhost:8000/v1/incidents/SESSION_ID/approve \
+  -H 'content-type: application/json' \
+  -d '{"employee_id":"EMP-0010"}'
+```
+
+The endpoint only runs the action L3 proposed for that session, runs it once, and traces it as `human_approval`. It has no authentication, like the rest of the API, so put SSO or JWT in front of it before exposing it publicly.
 
 Shortcuts once the environment is installed: `make init`, `make run`, `make test`, `make compose`.
 

@@ -123,6 +123,20 @@ class SwarmTest(unittest.TestCase):
         self.assertEqual(len(failed_tools), 3)
         self.assertTrue(all(event["status"] == "error" for event in failed_tools))
 
+    def test_approved_restart_executes_once_with_clearance(self) -> None:
+        self.swarm.actions.allow_execution = True
+        self.swarm.handle(IncidentState(message="Redis is down", session_id="approve"))
+        self.assertEqual(self.swarm.approve("approve", "EMP-9999")["reason"],
+                         "insufficient_clearance")
+        result = self.swarm.approve("approve", "EMP-0001")
+        self.assertEqual(result["status"], "executed")
+        status = self.swarm.ticketing.database.query(
+            "SELECT status FROM services WHERE name = 'redis-cluster'")[0]["status"]
+        self.assertEqual(status, "healthy")
+        self.assertEqual(self.swarm.approve("approve", "EMP-0001")["reason"], "already_executed")
+        self.assertEqual(self.swarm.approve("unknown-session", "EMP-0001")["reason"],
+                         "no_pending_action")
+
     def test_earlier_outage_does_not_reclassify_new_message(self) -> None:
         self.swarm.handle(IncidentState(message="Redis is down", session_id="bleed"))
         result = self.swarm.handle(IncidentState(message="My laptop screen cracked",

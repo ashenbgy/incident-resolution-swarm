@@ -22,6 +22,10 @@ class IncidentRequest(BaseModel):
     session_id: str | None = None
 
 
+class ApprovalRequest(BaseModel):
+    employee_id: str = Field(pattern=r"^EMP-\d{4}$")
+
+
 @app.get("/", include_in_schema=False)
 async def console() -> HTMLResponse:
     return HTMLResponse(CONSOLE_HTML)
@@ -41,6 +45,19 @@ async def resolve_incident(request: IncidentRequest) -> dict:
         return build_swarm().handle(state).to_dict()
     except (OSError, ValueError) as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@app.post("/v1/incidents/{session_id}/approve")
+async def approve_remediation(session_id: str, request: ApprovalRequest) -> dict:
+    """Run the remediation L3 proposed for a session once an engineer approves it."""
+    # ponytail: approver identity is taken from the request like the rest of this API;
+    # put real authentication (SSO/JWT) in front of it before exposing it publicly.
+    result = build_swarm().approve(session_id, request.employee_id)
+    codes = {"no_pending_action": 404, "insufficient_clearance": 403, "already_executed": 409,
+             "action_not_allowlisted": 403}
+    if result["status"] == "rejected":
+        raise HTTPException(status_code=codes.get(result["reason"], 409), detail=result)
+    return result
 
 
 @app.get("/v1/sessions/{session_id}")
