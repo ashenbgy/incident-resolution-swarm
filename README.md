@@ -527,5 +527,3 @@ The suite covers full L1 → L2 → L3 routing, Redis OOM runbook citation, CAG 
 ## 📄 License
 
 The source code is released under the [MIT License](LICENSE).
-
-The MIT License does not cover `data/`: the seed database and historical transcripts belong to Zuu Crew AI (Pvt) Ltd and are included only for the hackathon.
