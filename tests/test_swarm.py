@@ -123,6 +123,41 @@ class SwarmTest(unittest.TestCase):
         self.assertEqual(len(failed_tools), 3)
         self.assertTrue(all(event["status"] == "error" for event in failed_tools))
 
+    def test_earlier_outage_does_not_reclassify_new_message(self) -> None:
+        self.swarm.handle(IncidentState(message="Redis is down", session_id="bleed"))
+        result = self.swarm.handle(IncidentState(message="My laptop screen cracked",
+                                                 session_id="bleed"))
+        self.assertEqual(result.ticket_type, "asset_provisioning")
+        self.assertEqual(result.metadata["triage_method"], "keyword")
+
+    def test_ambiguous_follow_up_uses_conversation_history(self) -> None:
+        self.swarm.handle(IncidentState(message="Redis is down", session_id="follow"))
+        result = self.swarm.handle(IncidentState(message="it is still happening",
+                                                 session_id="follow"))
+        self.assertEqual(result.ticket_type, "critical_outage")
+        self.assertEqual(result.metadata["triage_method"], "history")
+
+    def test_keywords_match_whole_words_only(self) -> None:
+        result = self.swarm.handle(IncidentState(message="the download gave feedback"))
+        self.assertTrue(result.requires_human)
+        self.assertIsNone(result.service)
+
+    def test_ambiguous_message_is_routed_to_small_model(self) -> None:
+        calls = []
+
+        def fake_model(message: str, history: str) -> tuple[str, str]:
+            calls.append(message)
+            return "access_identity", "low"
+
+        self.swarm.model_triage = fake_model
+        keyword_hit = self.swarm.handle(IncidentState(message="Redis is down"))
+        result = self.swarm.handle(IncidentState(message="I cannot get into the HR portal"))
+        self.assertEqual(calls, ["I cannot get into the HR portal"])
+        self.assertEqual(keyword_hit.metadata["triage_method"], "keyword")
+        self.assertEqual(result.ticket_type, "access_identity")
+        self.assertEqual(result.metadata["triage_method"], "model")
+        self.assertFalse(result.requires_human)
+
 
 if __name__ == "__main__":
     unittest.main()

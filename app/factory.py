@@ -6,7 +6,7 @@ import os
 from app.config import Settings, settings
 from app.database import OperationsDatabase
 from app.memory import MemoryStore, QdrantMemoryStore
-from app.orchestrator import IncidentSwarm
+from app.orchestrator import IncidentSwarm, llm_triage
 from app.tools import ActionTools, ObservabilityTools, TicketingTools
 
 
@@ -24,4 +24,5 @@ def build_swarm(config: Settings = settings) -> IncidentSwarm:
         memory=memory,
         trace_dir=config.memory_path / "traces",
         max_retries=config.max_tool_retries,
+        model_triage=llm_triage if os.getenv("OPENAI_API_KEY") else None,
     )

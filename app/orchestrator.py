@@ -2,19 +2,86 @@
 
 from __future__ import annotations
 
+import os
+import re
 from collections.abc import Callable
 from dataclasses import fields
 from time import perf_counter
-from typing import Any
+from typing import Any, Literal
 
 from app.memory import MemoryStore
 from app.models import IncidentState
 from app.observability import TraceRecorder
 from app.tools import ActionTools, ObservabilityTools, TicketingTools
 
+TriageResult = tuple[str, str]
 
-def _contains(text: str, *terms: str) -> bool:
-    return any(term in text for term in terms)
+# Checked in order: the first matching class wins, so the most severe class comes first.
+TRIAGE_RULES: tuple[tuple[str, str, tuple[str, ...]], ...] = (
+    ("critical_outage", "critical",
+     ("redis", "outage", "down", "offline", "oom", "out of memory")),
+    ("service_degradation", "high",
+     ("slow", "latency", "degraded", "502", "error rate", "cache hit")),
+    ("asset_provisioning", "medium", ("laptop", "monitor", "hardware", "device", "dock")),
+    ("access_identity", "low", ("vpn", "password", "mfa", "sso", "access", "locked")),
+)
+SEVERITY = {ticket_type: severity for ticket_type, severity, _ in TRIAGE_RULES}
+
+
+def _contains(text: str, *terms: str, prefix: bool = False) -> bool:
+    """Match whole words (optionally plural), or word prefixes when ``prefix`` is set.
+
+    Whole-word matching keeps "down" out of "download" and "db" out of "feedback".
+    """
+    suffix = "" if prefix else r"s?\b"
+    return any(re.search(rf"\b{re.escape(term)}{suffix}", text) for term in terms)
+
+
+def keyword_triage(text: str) -> TriageResult | None:
+    """Classify with deterministic rules; ``None`` means the text is ambiguous."""
+    for ticket_type, severity, terms in TRIAGE_RULES:
+        if _contains(text, *terms):
+            return ticket_type, severity
+    return None
+
+
+def llm_triage(message: str, history: str) -> TriageResult | None:
+    """Ask a small model to classify a message the keyword rules could not.
+
+    Only called on the ambiguous path, so most tickets cost no tokens. Returns
+    ``None`` (escalate to a human) when the model is unsure or the call fails.
+    """
+    from pydantic import BaseModel
+
+    if os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE_SECRET_KEY"):
+        from langfuse.openai import OpenAI
+    else:
+        from openai import OpenAI
+
+    class TriageDecision(BaseModel):
+        ticket_type: Literal["access_identity", "asset_provisioning", "service_degradation",
+                             "critical_outage", "unknown"]
+
+    try:
+        completion = OpenAI(timeout=5, max_retries=1).responses.parse(
+            model=os.getenv("TRIAGE_MODEL", "gpt-4o-mini"),
+            instructions=(
+                "Classify an enterprise IT support message into one ticket type: "
+                "access_identity (VPN, passwords, MFA, SSO, permissions), "
+                "asset_provisioning (laptops, monitors, other hardware), "
+                "service_degradation (slow or erroring services), "
+                "critical_outage (a service or database is down). "
+                "Answer unknown unless the message clearly describes an IT problem."
+            ),
+            input=f"Earlier conversation: {history or 'none'}\nCurrent message: {message}",
+            text_format=TriageDecision,
+        )
+    except Exception:  # noqa: BLE001 - any SDK/network failure falls back to a human
+        return None
+    decision = completion.output_parsed
+    if decision is None or decision.ticket_type == "unknown":
+        return None
+    return decision.ticket_type, SEVERITY[decision.ticket_type]
 
 
 class ToolBudgetExhausted(RuntimeError):
@@ -30,8 +97,10 @@ class IncidentSwarm:
 
     def __init__(self, ticketing: TicketingTools, observability: ObservabilityTools,
                  actions: ActionTools, memory: MemoryStore, trace_dir: Any,
-                 max_retries: int = 3) -> None:
+                 max_retries: int = 3,
+                 model_triage: Callable[[str, str], TriageResult | None] | None = None) -> None:
         self.ticketing = ticketing
+        self.model_triage = model_triage
         self.observability = observability
         self.actions = actions
         self.memory = memory
@@ -118,31 +187,41 @@ class IncidentSwarm:
             trace.flush(state.session_id)
 
     def _triage(self, state: IncidentState) -> None:
-        history = " ".join(turn.get("text", "") for turn in state.metadata.get("prior_turns", []))
-        text = f"{history} {state.message}".lower()
-        if _contains(text, "redis", "outage", "down", "offline", "oom", "database is down"):
-            state.ticket_type, state.severity = "critical_outage", "critical"
-        elif _contains(text, "slow", "latency", "degraded", "502", "error rate", "cache hit"):
-            state.ticket_type, state.severity = "service_degradation", "high"
-        elif _contains(text, "laptop", "monitor", "hardware", "device", "dock"):
-            state.ticket_type, state.severity = "asset_provisioning", "medium"
-        elif _contains(text, "vpn", "password", "mfa", "sso", "access", "locked"):
-            state.ticket_type, state.severity = "access_identity", "low"
-        else:
-            state.ticket_type, state.severity = "service_degradation", "medium"
+        """Route by the current message, then history, then a small model, then a human.
+
+        Earlier turns are only consulted when the current message is ambiguous, so one
+        past mention of "redis" no longer turns every later message into an outage.
+        """
+        message = state.message.lower()
+        history = " ".join(
+            turn.get("text", "") for turn in state.metadata.get("prior_turns", [])
+        ).lower()
+        result, method = keyword_triage(message), "keyword"
+        if result is None and history:
+            result, method = keyword_triage(history), "history"
+        if result is None and self.model_triage is not None:
+            result, method = self.model_triage(state.message, history), "model"
+        if result is None:
+            result, method = ("service_degradation", "medium"), "human"
             state.requires_human = True
+        state.ticket_type, state.severity = result
+        state.metadata["triage_method"] = method
+        state.service = self._detect_service(message) or self._detect_service(history)
+
+    @staticmethod
+    def _detect_service(text: str) -> str | None:
+        """Map free text to a registered service name, preferring exact names."""
         service_names = ("auth-api", "checkout-api", "redis-cluster", "postgres-primary",
                          "vpn-service", "email-service", "identity-provider")
-        state.service = next((name for name in service_names if name in text), None)
-        if state.service is None:
-            if "auth" in text:
-                state.service = "auth-api"
-            elif "redis" in text:
-                state.service = "redis-cluster"
-            elif "database" in text or "db" in text:
-                state.service = "postgres-primary"
-            elif "vpn" in text:
-                state.service = "vpn-service"
+        exact = next((name for name in service_names if name in text), None)
+        if exact:
+            return exact
+        for service, hints in (("auth-api", ("auth",)), ("redis-cluster", ("redis",)),
+                               ("postgres-primary", ("database", "db")),
+                               ("vpn-service", ("vpn",))):
+            if _contains(text, *hints, prefix=True):
+                return service
+        return None
 
     def _retry_tool(self, state: IncidentState, name: str, call: Callable[[], Any]) -> Any:
         error: Exception | None = None
