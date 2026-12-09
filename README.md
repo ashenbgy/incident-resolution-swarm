@@ -4,14 +4,11 @@ This repository implements the complete software deliverable described in the fi
 
 The service is intentionally useful without external credentials. SQLite, JSONL memory, lexical retrieval, local traces, and mock operations provide a deterministic demo/test mode. S3, Qdrant, Langfuse, LiveKit, and model credentials activate production integrations without changing the agent contract.
 
-## Live deployment
+## Deployment
 
 - Repository: [ashenbgy/finalhackathon](https://github.com/ashenbgy/finalhackathon)
-- Console: [ZuuCrew on AWS](http://zuucrew-alb-2073660593.ap-south-1.elb.amazonaws.com/)
-- Health: [service health](http://zuucrew-alb-2073660593.ap-south-1.elb.amazonaws.com/health)
-- API documentation: [OpenAPI UI](http://zuucrew-alb-2073660593.ap-south-1.elb.amazonaws.com/docs)
 
-The production service runs on ECS Fargate behind an internet-facing Application Load Balancer in `ap-south-1`. One task contains the API, idempotent memory worker, and LiveKit voice worker; secrets are resolved from SSM Parameter Store at task startup.
+The service was deployed to ECS Fargate behind an internet-facing Application Load Balancer in `ap-south-1`; that deployment has since been taken down. One task contains the API, idempotent memory worker, and LiveKit voice worker; secrets are resolved from SSM Parameter Store at task startup. See `docs/deployment.md` to redeploy.
 
 ## Architecture
 
@@ -32,7 +29,7 @@ flowchart LR
   D --> C
 ```
 
-`IncidentGraphState` is the explicit schema exchanged between specialists. Each tool attempt is bounded to three retries. Ambiguous input, weak retrieval matches, and failed tools escalate to a human. Critical changes are allowlisted, require clearance 4, and require explicit human approval. Automatic remediation is disabled.
+The L1 → L2 → L3 chain is compiled as a LangGraph `StateGraph` (`app/langgraph_workflow.py`); if LangGraph is not installed, the orchestrator runs the same topology with a built-in sequential runner. `IncidentGraphState` is the explicit schema exchanged between specialists. Each tool attempt is bounded to three retries. Ambiguous input, weak retrieval matches, and failed tools escalate to a human. Critical changes are allowlisted, require clearance 4, and require explicit human approval. Automatic remediation is disabled.
 
 ## Quick start
 
@@ -54,6 +51,8 @@ curl -s http://localhost:8000/v1/incidents \
 ```
 
 For a zero-host-setup launch, copy `.env.example` to `.env` and run `docker compose up --build`. API documentation is available at `http://localhost:8000/docs`.
+
+Shortcuts once the environment is installed: `make init`, `make run`, `make test`, `make compose`.
 
 ## Data pipeline
 
@@ -96,7 +95,7 @@ The tests cover full specialist routing, Redis OOM runbook citation, CAG short-c
 
 ## Submission map
 
-- Agent orchestration: `app/orchestrator.py`, `app/models.py`
+- Agent orchestration: `app/orchestrator.py`, `app/langgraph_workflow.py`, `app/models.py`
 - Three MCP servers: `app/mcp/`
 - Four-tier memory/RAG/CAG: `app/memory.py`, `scripts/distill_memory.py`
 - S3 ingestion: `scripts/upload_transcripts.py`
