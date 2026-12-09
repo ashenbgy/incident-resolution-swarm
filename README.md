@@ -41,6 +41,7 @@ The service runs **with zero external credentials**. SQLite, JSONL memory, lexic
 - [Observability and Cost](#-observability-and-cost)
 - [Testing](#-testing)
 - [Documentation](#-documentation)
+- [License](#-license)
 
 ---
 
@@ -519,3 +520,11 @@ The suite covers full L1 → L2 → L3 routing, Redis OOM runbook citation, CAG 
 | [`docs/deployment.md`](docs/deployment.md) | AWS, SSM, Qdrant, Langfuse, and LiveKit setup |
 | [`docs/demo-script.md`](docs/demo-script.md) | Walkthrough of the demo |
 | [`docs/rubric-checklist.md`](docs/rubric-checklist.md) | Where each grading item is implemented |
+
+---
+
+## 📄 License
+
+This project is proprietary software. All rights reserved.
+
+The brief, seed database, and historical transcripts in `data/` belong to Zuu Crew AI (Pvt) Ltd and are included only for the hackathon.
