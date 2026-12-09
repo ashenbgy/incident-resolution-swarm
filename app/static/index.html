@@ -28,7 +28,7 @@
     .overview { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px }.metric { background:#0b0e12; border:1px solid var(--line); padding:11px 12px; min-width:0 }.metric span { display:block; color:var(--muted); font-size:10px; letter-spacing:.12em; text-transform:uppercase }.metric b { display:block; margin-top:3px; overflow-wrap:anywhere; font-size:13px }
     .answer-card,.detail { background:#0b0e12; border:1px solid var(--line); padding:15px; }.answer-card { border-left:3px solid var(--red); margin-bottom:12px }.section-title { color:#8995a5; font-size:10px; font-weight:800; letter-spacing:.14em; margin:0 0 9px; text-transform:uppercase }.answer-card p { color:#e2e6eb; margin:0; white-space:pre-wrap }
     .details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }.detail { min-height:94px }.items { display:grid; gap:8px }.item { border-top:1px solid #202731; padding-top:8px; overflow-wrap:anywhere }.item:first-child { border-top:0; padding-top:0 }.item strong { display:block; color:#dfe3e8; font-size:13px }.item small,.empty { color:var(--muted) }.item pre { color:#aeb8c5; font:11px/1.5 ui-monospace,monospace; margin:5px 0 0; white-space:pre-wrap; word-break:break-word }
-    .path { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px }.hop { color:#c4cad3; border:1px solid #303844; padding:5px 8px; font-size:11px }.arrow { color:var(--red) }.error { color:#ff8b86 } footer { color:#687280; margin-top:18px; font-size:12px; text-align:right }
+    .path { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px }.hop { color:#c4cad3; border:1px solid #303844; padding:5px 8px; font-size:11px }.arrow { color:var(--red) }.error { color:#ff8b86 } .approve { justify-self:start; margin-top:4px; padding:9px 12px; font-size:12px; letter-spacing:.06em } footer { color:#687280; margin-top:18px; font-size:12px; text-align:right }
     @media(max-width:760px){.hero{grid-template-columns:1fr;gap:20px}.stats,.overview{grid-template-columns:repeat(2,1fr)}.details{grid-template-columns:1fr}form{grid-template-columns:1fr}header{margin-bottom:30px}.stat{padding:10px}.stat b{font-size:18px}}
   </style>
 </head>
@@ -67,8 +67,17 @@ function renderResult(data){
   renderList('#memories',data.memories?.slice(0,3),(node,item)=>addItem(node,item.problem||item.title||'Prior incident',compact({resolution:item.resolution_notes||item.resolution,source:item.source,score:item.score})),'No close precedent found');
   const actions=[...(data.proposed_actions||[]).map(action=>({title:'Proposed',detail:human(action)})),...(data.executed_actions||[]).map(action=>({title:`Execution · ${human(action.status)}`,detail:compact(action)}))];
   renderList('#actions',actions,(node,item)=>addItem(node,item.title,item.detail),data.requires_human?'Waiting for human approval':'No operational action required');
+  const pending=data.metadata?.pending_action;
+  if(pending){const approve=document.createElement('button');approve.type='button';approve.className='approve';approve.textContent=`APPROVE ${human(pending.action).toUpperCase()} · ${pending.target}`;approve.onclick=()=>approveAction(data.session_id,approve);$('#actions').append(approve)}
   const path=$('#path');path.replaceChildren();(data.agent_path||[]).forEach((name,index)=>{if(index){const arrow=document.createElement('span');arrow.className='arrow';arrow.textContent='→';path.append(arrow)}const hop=document.createElement('span');hop.className='hop';hop.textContent=human(name);path.append(hop)});
 }
+async function approveAction(sessionId,button){
+  const node=$('#actions'),approver=employee.value;button.disabled=true;button.textContent='EXECUTING…';
+  try{const res=await fetch(`/v1/incidents/${encodeURIComponent(sessionId)}/approve`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({employee_id:approver})});const data=await res.json();
+    if(!res.ok)throw new Error(human(data.detail?.reason||data.detail?.[0]?.msg||'Approval failed'));
+    if(data.status!=='executed')throw new Error('Remediation is disabled on this server (set ALLOW_REMEDIATION=true)');
+    button.remove();addItem(node,`Approved by ${approver} · executed`,compact(data));$('#status').textContent='resolved';$('#safety').textContent=`Approved by ${approver}`;
+  }catch(err){button.disabled=false;button.textContent='RETRY APPROVAL';addItem(node,'Approval rejected',err.message)}}
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{message.value=b.dataset.q;message.focus()});
 form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;submit.textContent='TRIAGING…';result.style.display='block';$('#classification').textContent='Investigation in progress';$('#status').textContent='RUNNING';$('#answer').className='';$('#answer').textContent='Running specialist workflow…';['#evidence','#runbooks','#memories','#actions','#path'].forEach(selector=>empty($(selector),'Waiting for results…'));
   try{const body={message:message.value};if(employee.value)body.employee_id=employee.value;const res=await fetch('/v1/incidents',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const data=await res.json();if(!res.ok)throw new Error(data.detail||'Request failed');
